@@ -1,0 +1,13 @@
+{
+  "id": "signal-forge_your-name",
+  "name": "Signal Forge",
+  "description": "Logic gate breadboard circuit routing and multi-cycle timing diagram puzzle.",
+  "category": "puzzle",
+  "version": "1.0.0",
+  "author": "Babin Bid",
+  "controls": {
+    "Click & Drag": "Place or wire logic gates",
+    "R": "Rotate selected gate",
+    "Delete / Backspace": "Remove gate or wire"
+  }
+}
