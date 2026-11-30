@@ -1,0 +1,13 @@
+{
+  "id": "prism-foundry_your-name",
+  "name": "Prism Foundry",
+  "description": "Dichroic beam splitting and additive RGB optical laser color mixing lab puzzle.",
+  "category": "puzzle",
+  "version": "1.0.0",
+  "author": "Babin Bid",
+  "controls": {
+    "Click on Optical Cell": "Place or rotate optical component",
+    "1 - 4": "Select Mirror, Dichroic Splitter, Color Filter, or Prism",
+    "U": "Undo step"
+  }
+}
