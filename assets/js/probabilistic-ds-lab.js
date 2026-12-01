@@ -89,7 +89,7 @@ class HyperLogLog {
   }
 
   add(item) {
-    const h = fnv1a32(String(item));
+    const h = murmurMix32(String(item));
     const idx = h >>> (32 - this.b);
     const w = (h << this.b) >>> 0;
     const lz = w === 0 ? (32 - this.b + 1) : (Math.clz32(w) + 1);
