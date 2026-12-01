@@ -3,7 +3,15 @@
   "title": "Volt Vector",
   "description": "High-speed dual-polarity magnetic rail-grinding arcade speedrunner with attraction/repulsion dynamics.",
   "category": "action",
-  "tags": ["speedrunner", "polarity", "magnetism", "runner", "arcade", "canvas"],
-  "author": "Babin Bid",
-  "version": "1.0.0"
+  "tags": [
+    "speedrunner",
+    "polarity",
+    "magnetism",
+    "runner",
+    "arcade",
+    "canvas"
+  ],
+  "author": "Babin",
+  "version": "1.0.0",
+  "github": "Babin123456"
 }
