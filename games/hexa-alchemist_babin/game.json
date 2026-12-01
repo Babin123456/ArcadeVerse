@@ -5,5 +5,7 @@
   "difficulty": "Medium",
   "thumbnail": "assets/images/games/placeholder.png",
   "description": "Turn-based directional elemental transmutation hexagonal strategy and puzzle duel.",
-  "controls": "Click/Tap hexes to place elemental conduits, R: Rotate Conduit Direction, Z: Undo"
+  "controls": "Click/Tap hexes to place elemental conduits, R: Rotate Conduit Direction, Z: Undo",
+  "author": "Babin",
+  "github": "Babin123456"
 }
