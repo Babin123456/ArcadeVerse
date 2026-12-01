@@ -7,5 +7,7 @@
   "controls": {
     "desktop": "Mouse click to rotate optical prisms, mirrors, and wavelength splitters",
     "touch": "Tap grid cells to cycle prism rotation and beam routing"
-  }
+  },
+  "author": "Babin",
+  "github": "Babin123456"
 }
