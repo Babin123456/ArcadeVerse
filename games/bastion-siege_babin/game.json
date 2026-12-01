@@ -3,7 +3,15 @@
   "title": "Bastion Siege",
   "description": "Physics trebuchet trajectory launcher and multi-material structural fortress demolition game with wind dynamics.",
   "category": "action",
-  "tags": ["physics", "demolition", "trebuchet", "trajectory", "destruction", "canvas"],
-  "author": "Babin Bid",
-  "version": "1.0.0"
+  "tags": [
+    "physics",
+    "demolition",
+    "trebuchet",
+    "trajectory",
+    "destruction",
+    "canvas"
+  ],
+  "author": "Babin",
+  "version": "1.0.0",
+  "github": "Babin123456"
 }
