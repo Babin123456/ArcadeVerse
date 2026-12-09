@@ -1,0 +1,10 @@
+{
+  "title": "Prism Breaker",
+  "slug": "prism-breaker",
+  "category": "arcade",
+  "description": "Deflect a glowing energy ball with your paddle to shatter prism bricks across escalating waves.",
+  "controls": "Mouse/Touch drag or A/D / Left/Right arrows to move paddle; R to restart.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
