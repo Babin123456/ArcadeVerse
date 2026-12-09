@@ -1,0 +1,10 @@
+{
+  "title": "Gravity Drop",
+  "slug": "gravity-drop",
+  "category": "arcade",
+  "description": "Catch falling cyan energy cores with your collector tray while dodging red plasma hazards.",
+  "controls": "A/D, Left/Right arrows, or pointer drag to move tray; R to restart.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
