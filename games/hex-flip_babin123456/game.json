@@ -1,0 +1,10 @@
+{
+  "title": "Hex Flip",
+  "slug": "hex-flip",
+  "category": "puzzle",
+  "description": "Toggle cells and their orthogonal neighbors on a 5x5 grid until every light is switched off.",
+  "controls": "Click/Tap any cell or use Arrow keys + Enter/Space to toggle; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
