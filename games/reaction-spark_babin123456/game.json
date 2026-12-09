@@ -1,0 +1,10 @@
+{
+  "title": "Reaction Spark",
+  "slug": "reaction-spark",
+  "category": "arcade",
+  "description": "Test your millisecond reflex speed when the signal turns green while avoiding false starts.",
+  "controls": "Click/Tap the signal pad or press Space / Enter; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
