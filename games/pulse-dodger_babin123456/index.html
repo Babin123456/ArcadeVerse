@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Dodger</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <h1>Pulse Dodger</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Score</span><strong id="score-val">0</strong></div>
+        <div class="stat"><span>Best</span><strong id="best-val">0</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button">Restart</button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="game-canvas" width="420" height="520" aria-label="Pulse Dodger game board"></canvas>
+      <div class="touch-controls">
+        <button id="btn-left" class="btn primary" type="button" aria-label="Move Left">Left (A)</button>
+        <button id="btn-right" class="btn primary" type="button" aria-label="Move Right">Right (D)</button>
+      </div>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="help-title">How to Play — Pulse Dodger</h2><button id="btn-close-help" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body">
+        <p>Switch between three lanes to dodge red energy blocks and collect cyan orbs.</p>
+        <ul><li><strong>Keyboard:</strong> <code>A / D</code> or <code>Left / Right</code> arrows to switch lanes; <code>R</code> to restart.</li><li><strong>Mobile:</strong> Tap the Left / Right buttons below the board.</li></ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

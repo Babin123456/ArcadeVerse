@@ -1,0 +1,10 @@
+{
+  "title": "Pulse Dodger",
+  "slug": "pulse-dodger",
+  "category": "arcade",
+  "description": "Switch across three neon lanes to dodge incoming energy pulses and collect score orbs.",
+  "controls": "Left/Right Arrow or A/D to switch lanes; tap Left/Right buttons on mobile; Space/R to restart.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
