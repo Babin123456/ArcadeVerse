@@ -1,0 +1,10 @@
+{
+  "title": "Cipher Lock",
+  "slug": "cipher-lock",
+  "category": "puzzle",
+  "description": "Crack the hidden 4-digit security code using exact-position and misplaced-digit feedback.",
+  "controls": "Type 4 digits and press Enter or click Check Code; R to start a new lock.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}

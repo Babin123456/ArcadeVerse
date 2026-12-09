@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cipher Lock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        <h1>Cipher Lock</h1>
+      </div>
+      <div class="hud"><div class="stat"><span>Attempts</span><strong id="tries-val">0 / 8</strong></div></div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button">New Lock</button>
+      </div>
+    </header>
+    <main class="stage">
+      <form id="guess-form" class="guess-row">
+        <input id="guess-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4 digits (0-9)" aria-label="4-digit guess" required>
+        <button class="btn primary" type="submit">Check Code</button>
+      </form>
+      <div id="status-banner" class="status-banner">Enter a 4-digit code (digits 0-9).</div>
+      <ul id="history" class="history"></ul>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="help-title">How to Play — Cipher Lock</h2><button id="btn-close-help" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body"><p>Guess the secret 4-digit code within 8 attempts. <strong>Exact</strong> means right digit in the right spot; <strong>Near</strong> means right digit in the wrong spot.</p></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
