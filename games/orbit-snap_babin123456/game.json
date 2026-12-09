@@ -1,0 +1,10 @@
+{
+  "title": "Orbit Snap",
+  "slug": "orbit-snap",
+  "category": "arcade",
+  "description": "Time one-button orbital transfers to snap your satellite onto rotating docking rings.",
+  "controls": "Space / Enter or Tap/Click Snap to jump to the next orbit; R to restart.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
