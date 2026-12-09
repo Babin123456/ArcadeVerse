@@ -1,0 +1,10 @@
+{
+  "title": "Word Scramble",
+  "slug": "word-scramble",
+  "category": "puzzle",
+  "description": "Unscramble arcade and technology terms against your streak counter.",
+  "controls": "Type the unscrambled word and press Enter or Submit; click Skip for next word.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
