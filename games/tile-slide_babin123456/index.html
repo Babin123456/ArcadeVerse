@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tile Slide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="1"></rect><rect x="13" y="3" width="8" height="8" rx="1"></rect>
+          <rect x="3" y="13" width="8" height="8" rx="1"></rect>
+        </svg>
+        <h1>Tile Slide</h1>
+      </div>
+      <div class="hud"><div class="stat"><span>Moves</span><strong id="moves-val">0</strong></div></div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button">Shuffle</button>
+      </div>
+    </header>
+    <main class="stage">
+      <div id="board" class="board" role="grid" aria-label="15-puzzle sliding board"></div>
+      <div id="status-banner" class="status-banner">Arrange tiles 1 through 15 in order.</div>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="help-title">How to Play — Tile Slide</h2><button id="btn-close-help" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body"><p>Slide tiles into the empty space by clicking/tapping adjacent tiles or using Arrow / WASD keys.</p></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

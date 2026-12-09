@@ -1,0 +1,10 @@
+{
+  "title": "Tile Slide",
+  "slug": "tile-slide",
+  "category": "puzzle",
+  "description": "Slide numbered tiles into ascending 1-15 order on a 4x4 grid using arrow keys or touch.",
+  "controls": "Click/Tap adjacent tiles or use Arrow keys / WASD to slide; R to shuffle.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
