@@ -1,0 +1,10 @@
+{
+  "title": "Echo Sequence",
+  "slug": "echo-sequence",
+  "category": "puzzle",
+  "description": "Watch and repeat the growing 4-pad light and tone sequence using keyboard keys 1-4 or touch.",
+  "controls": "Click/Tap pads or press keys 1, 2, 3, 4; Space/Start to begin.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}

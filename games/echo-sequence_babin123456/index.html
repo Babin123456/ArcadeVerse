@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echo Sequence</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <h1>Echo Sequence</h1>
+      </div>
+      <div class="hud"><div class="stat"><span>Round</span><strong id="round-val">0</strong></div><div class="stat"><span>Best</span><strong id="best-val">0</strong></div></div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-start" class="btn primary" type="button">Start</button>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="pads">
+        <button class="pad p0" data-pad="0" type="button" aria-label="Pad 1">1</button>
+        <button class="pad p1" data-pad="1" type="button" aria-label="Pad 2">2</button>
+        <button class="pad p2" data-pad="2" type="button" aria-label="Pad 3">3</button>
+        <button class="pad p3" data-pad="3" type="button" aria-label="Pad 4">4</button>
+      </div>
+      <div id="status-banner" class="status-banner">Press Start to watch the first sequence.</div>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="help-title">How to Play — Echo Sequence</h2><button id="btn-close-help" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body"><p>Repeat the illuminated pad sequence in order. Use mouse/touch or keyboard keys <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>.</p></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
