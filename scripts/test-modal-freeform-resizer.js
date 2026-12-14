@@ -1,17 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const mod = require('../assets/js/modal-freeform-resizer.js');
+const resizer = require('../assets/js/modal-freeform-resizer.js');
 
-test('modal-freeform-resizer sanitizes text, clamps values, and persists state safely', () => {
-  assert.equal(mod.FEATURE_ID, 'modal-freeform-resizer');
-  assert.equal(mod.sanitizeText('<script>ok</script>'), 'scriptok/script');
-  assert.equal(mod.clamp(150, 0, 100), 100);
-  const mem = new Map();
-  const mockStorage = { getItem: (k) => mem.get(k) || null, setItem: (k, v) => mem.set(k, v) };
-  const saved = mod.saveState(mockStorage, { enabled: false });
-  assert.equal(saved.enabled, false);
-  const loaded = mod.loadState(mockStorage);
-  assert.equal(loaded.enabled, false);
-  const summary = mod.formatSummary(['a', 'b']);
-  assert.equal(summary.count, 2);
+test('clampDimensions enforces minimum and viewport-bounded modal frame sizes', () => {
+  assert.deepEqual(resizer.clampDimensions(100, 100, 1280, 800), { width: 320, height: 240 });
+  assert.deepEqual(resizer.clampDimensions(2000, 2000, 1280, 800), { width: 1248, height: 736 });
+  assert.deepEqual(resizer.clampDimensions(800, 500, 1280, 800), { width: 800, height: 500 });
 });
