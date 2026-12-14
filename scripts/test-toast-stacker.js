@@ -1,17 +1,17 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const mod = require('../assets/js/toast-stacker.js');
+const stacker = require('../assets/js/toast-stacker.js');
 
-test('toast-stacker sanitizes text, clamps values, and persists state safely', () => {
-  assert.equal(mod.FEATURE_ID, 'toast-stacker');
-  assert.equal(mod.sanitizeText('<script>ok</script>'), 'scriptok/script');
-  assert.equal(mod.clamp(150, 0, 100), 100);
-  const mem = new Map();
-  const mockStorage = { getItem: (k) => mem.get(k) || null, setItem: (k, v) => mem.set(k, v) };
-  const saved = mod.saveState(mockStorage, { enabled: false });
-  assert.equal(saved.enabled, false);
-  const loaded = mod.loadState(mockStorage);
-  assert.equal(loaded.enabled, false);
-  const summary = mod.formatSummary(['a', 'b']);
-  assert.equal(summary.count, 2);
+test('toast queue bounds visible count and respects pause-on-hover', () => {
+  const q = stacker.createToastQueue(3);
+  const t1 = q.push('First', 'info', 1000);
+  q.push('Second', 'ok', 1000);
+  const t3 = q.push('Third', 'warn', 1000);
+  q.push('Fourth', 'error', 1000);
+  assert.equal(q.list().length, 3);
+  assert.equal(q.list().some((x) => x.id === t1.id), false);
+
+  q.setPaused(t3.id, true);
+  q.tick(1200);
+  assert.deepEqual(q.list().map((x) => x.id), [t3.id]);
 });
