@@ -2,49 +2,26 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
   } else {
-    root.ArcadeVerseFeature_3038 = factory();
+    root.MultiCategoryOr = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'multi-category-or';
-  const STORAGE_KEY = 'av_multi_category_or';
-
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
-  }
-
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
-  }
-
-  function loadState(storage) {
-    try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
-    } catch (_) {
-      return { enabled: true };
-    }
-  }
-
-  function saveState(storage, patch) {
-    try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
+  function toggleCategory(selectedSet, category) {
+    const next = new Set(selectedSet || []);
+    const cat = String(category || '').toLowerCase();
+    if (!cat || cat === 'all') {
+      next.clear();
       return next;
-    } catch (_) {
-      return { enabled: true };
     }
+    if (next.has(cat)) next.delete(cat);
+    else next.add(cat);
+    return next;
   }
 
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
-    return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
-    };
+  function filterByUnion(games, selectedSet) {
+    const active = new Set(Array.from(selectedSet || []).map((c) => String(c).toLowerCase()));
+    if (active.size === 0) return (games || []).slice();
+    return (games || []).filter((g) => active.has(String(g.category || '').toLowerCase()));
   }
 
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return { toggleCategory, filterByUnion };
 }));
