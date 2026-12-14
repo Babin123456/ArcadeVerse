@@ -1,17 +1,17 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const mod = require('../assets/js/a11y-underline-links.js');
+const a11y = require('../assets/js/a11y-underline-links.js');
 
-test('a11y-underline-links sanitizes text, clamps values, and persists state safely', () => {
-  assert.equal(mod.FEATURE_ID, 'a11y-underline-links');
-  assert.equal(mod.sanitizeText('<script>ok</script>'), 'scriptok/script');
-  assert.equal(mod.clamp(150, 0, 100), 100);
+test('a11y underline links toggles class and persists boolean in storage', () => {
   const mem = new Map();
   const mockStorage = { getItem: (k) => mem.get(k) || null, setItem: (k, v) => mem.set(k, v) };
-  const saved = mod.saveState(mockStorage, { enabled: false });
-  assert.equal(saved.enabled, false);
-  const loaded = mod.loadState(mockStorage);
-  assert.equal(loaded.enabled, false);
-  const summary = mod.formatSummary(['a', 'b']);
-  assert.equal(summary.count, 2);
+  const classes = new Set();
+  const mockRoot = { classList: { toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)) } };
+
+  assert.equal(a11y.setEnabled(true, mockRoot, mockStorage), true);
+  assert.equal(classes.has('a11y-underline-links'), true);
+  assert.equal(a11y.loadEnabled(mockStorage), true);
+
+  assert.equal(a11y.setEnabled(false, mockRoot, mockStorage), false);
+  assert.equal(classes.has('a11y-underline-links'), false);
 });
