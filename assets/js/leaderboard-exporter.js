@@ -2,49 +2,40 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
   } else {
-    root.ArcadeVerseFeature_3027 = factory();
+    root.LeaderboardExporter = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'leaderboard-exporter';
-  const STORAGE_KEY = 'av_leaderboard_exporter';
-
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
-  }
-
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
-  }
-
-  function loadState(storage) {
-    try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
-    } catch (_) {
-      return { enabled: true };
+  function escapeCsvCell(val) {
+    const str = String(val ?? '');
+    if (/[",\r\n]/.test(str)) {
+      return `"${str.replace(/"/g, '""')}"`;
     }
+    return str;
   }
 
-  function saveState(storage, patch) {
-    try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
-    } catch (_) {
-      return { enabled: true };
-    }
+  function toCsv(rows) {
+    const header = ['rank', 'github', 'gamesCount', 'categories'];
+    const lines = [header.join(',')];
+    (rows || []).forEach((r, idx) => {
+      const cats = Array.isArray(r.categories) ? r.categories.join(';') : String(r.categories || '');
+      lines.push([
+        escapeCsvCell(r.rank ?? idx + 1),
+        escapeCsvCell(r.github || r.author || ''),
+        escapeCsvCell(r.gamesCount ?? 0),
+        escapeCsvCell(cats)
+      ].join(','));
+    });
+    return lines.join('\r\n');
   }
 
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
-    return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
-    };
+  function toJsonSnapshot(rows, filterQuery = '') {
+    return JSON.stringify({
+      exportedAt: new Date().toISOString(),
+      filterQuery: String(filterQuery || ''),
+      totalContributors: Array.isArray(rows) ? rows.length : 0,
+      roster: rows || []
+    }, null, 2);
   }
 
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return { escapeCsvCell, toCsv, toJsonSnapshot };
 }));

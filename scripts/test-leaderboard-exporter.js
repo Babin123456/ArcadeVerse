@@ -1,17 +1,17 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const mod = require('../assets/js/leaderboard-exporter.js');
+const exp = require('../assets/js/leaderboard-exporter.js');
 
-test('leaderboard-exporter sanitizes text, clamps values, and persists state safely', () => {
-  assert.equal(mod.FEATURE_ID, 'leaderboard-exporter');
-  assert.equal(mod.sanitizeText('<script>ok</script>'), 'scriptok/script');
-  assert.equal(mod.clamp(150, 0, 100), 100);
-  const mem = new Map();
-  const mockStorage = { getItem: (k) => mem.get(k) || null, setItem: (k, v) => mem.set(k, v) };
-  const saved = mod.saveState(mockStorage, { enabled: false });
-  assert.equal(saved.enabled, false);
-  const loaded = mod.loadState(mockStorage);
-  assert.equal(loaded.enabled, false);
-  const summary = mod.formatSummary(['a', 'b']);
-  assert.equal(summary.count, 2);
+test('leaderboard exporter formats RFC 4180 CSV and JSON snapshot cleanly', () => {
+  const csv = exp.toCsv([
+    { rank: 1, github: 'Babin123456', gamesCount: 12, categories: ['arcade', 'puzzle'] },
+    { rank: 2, github: 'dev, "test"', gamesCount: 3, categories: ['rhythm'] }
+  ]);
+  const lines = csv.split('\r\n');
+  assert.equal(lines[0], 'rank,github,gamesCount,categories');
+  assert.equal(lines[2], '2,"dev, ""test""",3,rhythm');
+
+  const snap = JSON.parse(exp.toJsonSnapshot([{ github: 'Babin123456', gamesCount: 12 }], 'babin'));
+  assert.equal(snap.totalContributors, 1);
+  assert.equal(snap.filterQuery, 'babin');
 });
