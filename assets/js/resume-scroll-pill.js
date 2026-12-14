@@ -2,49 +2,51 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
   } else {
-    root.ArcadeVerseFeature_3030 = factory();
+    root.ResumeScrollPill = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'resume-scroll-pill';
-  const STORAGE_KEY = 'av_resume_scroll_pill';
+  const STORAGE_KEY = 'av_last_scroll_y';
 
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
+  function shouldShowPill(savedY, currentY, minSaved = 350) {
+    const s = Number(savedY) || 0;
+    const c = Number(currentY) || 0;
+    return s >= minSaved && Math.abs(c - s) > 120;
   }
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
-  }
-
-  function loadState(storage) {
+  function saveScrollPosition(storage, scrollY) {
+    const y = Math.max(0, Math.round(Number(scrollY) || 0));
     try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
+      (storage || localStorage).setItem(STORAGE_KEY, String(y));
+      return y;
     } catch (_) {
-      return { enabled: true };
+      return 0;
     }
   }
 
-  function saveState(storage, patch) {
+  function loadScrollPosition(storage) {
     try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
+      return Math.max(0, Number((storage || localStorage).getItem(STORAGE_KEY)) || 0);
     } catch (_) {
-      return { enabled: true };
+      return 0;
     }
   }
 
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
-    return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
-    };
+  function mountResumePill() {
+    if (typeof document === 'undefined') return null;
+    const saved = loadScrollPosition(localStorage);
+    if (!shouldShowPill(saved, window.scrollY || 0)) return null;
+
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'av-resume-scroll-pill';
+    pill.textContent = 'Resume Last Scroll Row';
+    pill.addEventListener('click', () => {
+      window.scrollTo({ top: saved, behavior: 'smooth' });
+      pill.remove();
+    });
+    document.body.appendChild(pill);
+    return pill;
   }
 
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return { STORAGE_KEY, shouldShowPill, saveScrollPosition, loadScrollPosition, mountResumePill };
 }));
