@@ -2,49 +2,25 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
   } else {
-    root.ArcadeVerseFeature_3032 = factory();
+    root.MobileAspectHint = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'mobile-aspect-hint';
-  const STORAGE_KEY = 'av_mobile_aspect_hint';
-
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
+  function detectOrientation(width, height) {
+    return Number(width) >= Number(height) ? 'landscape' : 'portrait';
   }
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
+  function shouldShowAspectHint(preferredOrientation, viewportW, viewportH, dismissed) {
+    if (dismissed) return false;
+    if (!preferredOrientation || preferredOrientation === 'any') return false;
+    const current = detectOrientation(viewportW, viewportH);
+    return current !== preferredOrientation;
   }
 
-  function loadState(storage) {
-    try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
-    } catch (_) {
-      return { enabled: true };
-    }
+  function formatHintMessage(preferredOrientation) {
+    return preferredOrientation === 'landscape'
+      ? 'Rotate device to landscape for the best view.'
+      : 'Rotate device to portrait for the best view.';
   }
 
-  function saveState(storage, patch) {
-    try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
-    } catch (_) {
-      return { enabled: true };
-    }
-  }
-
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
-    return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
-    };
-  }
-
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return { detectOrientation, shouldShowAspectHint, formatHintMessage };
 }));
