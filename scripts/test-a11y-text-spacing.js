@@ -1,17 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const mod = require('../assets/js/a11y-text-spacing.js');
+const spacing = require('../assets/js/a11y-text-spacing.js');
 
-test('a11y-text-spacing sanitizes text, clamps values, and persists state safely', () => {
-  assert.equal(mod.FEATURE_ID, 'a11y-text-spacing');
-  assert.equal(mod.sanitizeText('<script>ok</script>'), 'scriptok/script');
-  assert.equal(mod.clamp(150, 0, 100), 100);
-  const mem = new Map();
-  const mockStorage = { getItem: (k) => mem.get(k) || null, setItem: (k, v) => mem.set(k, v) };
-  const saved = mod.saveState(mockStorage, { enabled: false });
-  assert.equal(saved.enabled, false);
-  const loaded = mod.loadState(mockStorage);
-  assert.equal(loaded.enabled, false);
-  const summary = mod.formatSummary(['a', 'b']);
-  assert.equal(summary.count, 2);
+test('WCAG 1.4.12 text spacing clamps bounds and sets CSS custom properties', () => {
+  const props = new Map();
+  const mockRoot = { style: { setProperty: (k, v) => props.set(k, v) } };
+  const res = spacing.applySpacing(mockRoot, { lineHeight: 3.0, letterSpacing: 0.15, wordSpacing: -1 });
+  assert.equal(res.lineHeight, 2.2);
+  assert.equal(res.letterSpacing, 0.15);
+  assert.equal(res.wordSpacing, 0);
+  assert.equal(props.get('--av-line-height'), '2.2');
 });
