@@ -2,49 +2,58 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
   } else {
-    root.ArcadeVerseFeature_3029 = factory();
+    root.DocsHeadingAnchors = factory();
   }
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const FEATURE_ID = 'docs-heading-anchors';
-  const STORAGE_KEY = 'av_docs_heading_anchors';
-
-  function sanitizeText(val) {
-    return String(val || '').replace(/[<>"']/g, '').trim();
+  function slugify(text) {
+    return String(text || '')
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-') || 'section';
   }
 
-  function clamp(num, min, max) {
-    return Math.min(max, Math.max(min, Number(num) || 0));
+  function assignUniqueIds(headings) {
+    const counts = new Map();
+    return (headings || []).map((h) => {
+      const base = h.id || slugify(h.textContent);
+      const seen = counts.get(base) || 0;
+      counts.set(base, seen + 1);
+      const uniqueId = seen === 0 ? base : `${base}-${seen}`;
+      if (h && typeof h === 'object') h.id = uniqueId;
+      return uniqueId;
+    });
   }
 
-  function loadState(storage) {
-    try {
-      const raw = storage ? storage.getItem(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : { enabled: true };
-    } catch (_) {
-      return { enabled: true };
-    }
+  function buildPermalink(baseUrl, id) {
+    const cleanBase = String(baseUrl || '').split('#')[0];
+    return `${cleanBase}#${encodeURIComponent(id)}`;
   }
 
-  function saveState(storage, patch) {
-    try {
-      const next = Object.assign(loadState(storage), patch);
-      const serialized = JSON.stringify(next);
-      if (storage) storage.setItem(STORAGE_KEY, serialized);
-      else localStorage.setItem(STORAGE_KEY, serialized);
-      return next;
-    } catch (_) {
-      return { enabled: true };
-    }
+  function attachHeadingAnchors(rootEl) {
+    if (!rootEl || typeof document === 'undefined') return [];
+    const headings = Array.from(rootEl.querySelectorAll('h2, h3'));
+    const ids = assignUniqueIds(headings);
+    headings.forEach((h, idx) => {
+      if (h.querySelector('.av-heading-anchor')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'av-heading-anchor';
+      btn.textContent = '#';
+      btn.setAttribute('aria-label', `Copy link to ${h.textContent}`);
+      btn.addEventListener('click', () => {
+        const url = buildPermalink(window.location.href, ids[idx]);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => {});
+        }
+        btn.classList.add('copied');
+        setTimeout(() => btn.classList.remove('copied'), 1200);
+      });
+      h.appendChild(btn);
+    });
+    return ids;
   }
 
-  function formatSummary(items) {
-    const list = Array.isArray(items) ? items.filter(Boolean) : [];
-    return {
-      feature: FEATURE_ID,
-      count: list.length,
-      labels: list.map((x) => sanitizeText(x))
-    };
-  }
-
-  return { FEATURE_ID, STORAGE_KEY, sanitizeText, clamp, loadState, saveState, formatSummary };
+  return { slugify, assignUniqueIds, buildPermalink, attachHeadingAnchors };
 }));
