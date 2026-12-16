@@ -33,7 +33,7 @@
         var maxT = friction * c.lambdaN;
         var nextT = Math.max(-maxT, Math.min(maxT, c.lambdaT + dLambdaT));
         var appliedT = nextT - c.lambdaT;
-        c.lambdaT = nextT;
+        c.lambdaT = nextT || 0;
         c.vt += appliedT * c.invMass;
       }
     }
