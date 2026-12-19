@@ -30,3 +30,73 @@ input[type="range"] { width:100%; accent-color:var(--primary); }
 .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
 .modal-header h2 { margin:0; font-size:1.05rem; }
 @media (max-width:900px) { .workspace { grid-template-columns:1fr; } }
+
+/* Extended Telemetry & Workbench Styling */
+.telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.telemetry-box {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.telemetry-box .k {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.telemetry-box .v {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.badge {
+  font-size: 0.74rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  color: var(--muted);
+}
+.badge.ok {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.history-list {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  max-height: 120px;
+  overflow-y: auto;
+}
+.meter-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--panel-alt);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.meter-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
