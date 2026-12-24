@@ -864,3 +864,46 @@
     closeModal: closeModal
   };
 });
+
+
+/* Listener Teardown & destroy() Guard (#5189: bentley-ottmann-sweep) */
+(function initDestroyGuard_5189() {
+  if (typeof globalThis === "undefined") return;
+  const listeners = [];
+  const timers = new Set();
+  const rafIds = new Set();
+  let destroyed = false;
+
+  function trackListener(target, type, handler, options) {
+    if (!target || typeof target.addEventListener !== "function" || typeof handler !== "function") return;
+    target.addEventListener(type, handler, options);
+    listeners.push({ target, type, handler, options });
+  }
+  function trackTimer(id) { if (id != null) timers.add(id); return id; }
+  function trackRaf(id) { if (id != null) rafIds.add(id); return id; }
+  function destroy() {
+    if (destroyed) return { alreadyDestroyed: true };
+    destroyed = true;
+    while (listeners.length > 0) {
+      const rec = listeners.pop();
+      try { rec.target.removeEventListener(rec.type, rec.handler, rec.options); } catch (_) {}
+    }
+    timers.forEach(function (id) {
+      try { clearTimeout(id); } catch (_) {}
+      try { clearInterval(id); } catch (_) {}
+    });
+    timers.clear();
+    rafIds.forEach(function (id) {
+      if (typeof cancelAnimationFrame === "function") { try { cancelAnimationFrame(id); } catch (_) {} }
+    });
+    rafIds.clear();
+    return { alreadyDestroyed: false };
+  }
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    trackListener(window, "message", function (event) {
+      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") destroy();
+    });
+    trackListener(window, "pagehide", destroy, { once: true });
+  }
+  globalThis.__avDestroyGuard_5189 = { trackListener, trackTimer, trackRaf, destroy, isDestroyed: () => destroyed };
+})();
