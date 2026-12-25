@@ -12,11 +12,11 @@
     sunflower: { name: "Sunflower", light: [3, 3], moisture: [1, 2], color: "sun", icon: "sunflower" }
   };
   const ITEMS = [
-    { id: "fern", name: "Fern", detail: "Shade-loving", kind: "plant", icon: "fern" },
-    { id: "orchid", name: "Orchid", detail: "Likes company", kind: "plant", icon: "orchid" },
-    { id: "cactus", name: "Cactus", detail: "Dry climate", kind: "plant", icon: "cactus" },
-    { id: "moss", name: "Moss", detail: "Damp and dim", kind: "plant", icon: "moss" },
-    { id: "sunflower", name: "Sunflower", detail: "Needs bright light", kind: "plant", icon: "sunflower" },
+    { id: "fern", name: "Fern", detail: "L1-2 M2-3 | Companion: Orchid", kind: "plant", icon: "fern" },
+    { id: "orchid", name: "Orchid", detail: "L2-3 M1-2 | Companion: Fern", kind: "plant", icon: "orchid" },
+    { id: "cactus", name: "Cactus", detail: "L2-3 M0-1 | Dry adapted", kind: "plant", icon: "cactus" },
+    { id: "moss", name: "Moss", detail: "L0-1 M2-3 | Likes damp", kind: "plant", icon: "moss" },
+    { id: "sunflower", name: "Sunflower", detail: "L3 M1-2 | Needs bright light", kind: "plant", icon: "sunflower" },
     { id: "water", name: "Water source", detail: "Moisture radius 1", kind: "fixture", icon: "water" },
     { id: "lamp", name: "Grow light", detail: "Light radius 1", kind: "fixture", icon: "lamp" },
     { id: "habitat", name: "Habitat arch", detail: "Buffers nearby stress", kind: "fixture", icon: "habitat" }
@@ -115,7 +115,8 @@
     unlocked: 1,
     completedLevels: new Set(),
     challengeLevels: new Set(),
-    bestDays: Array(levels.length).fill(null)
+    hostPaused: false,
+    terminated: false
   };
   const dom = {
     grid: document.getElementById("garden-grid"),
@@ -142,6 +143,11 @@
   let reducedMotion = readBoolean(MOTION_KEY, false);
   let audioContext = null;
   let toastTimer = 0;
+  const audioTimers = new Set();
+  const progress = loadProgress();
+  state.unlocked = progress.unlocked;
+  state.completedLevels = new Set(progress.completed.map((completed, index) => completed ? index : -1).filter((index) => index >= 0));
+  state.challengeLevels = new Set(progress.challenges.map((completed, index) => completed ? index : -1).filter((index) => index >= 0));
 
   function indexOfCell(x, y) { return y * COLS + x; }
   function coordinates(index) { return { x: index % COLS, y: Math.floor(index / COLS) }; }
@@ -150,6 +156,37 @@
   function readBoolean(key, fallback) {
     try { return localStorage.getItem(key) === "true"; }
     catch (_) { return fallback; }
+  }
+
+  function loadProgress() {
+    const fresh = { unlocked: 1, completed: Array(levels.length).fill(false), challenges: Array(levels.length).fill(false), bestDays: Array(levels.length).fill(null) };
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+      if (!saved || typeof saved !== "object") return fresh;
+      fresh.unlocked = Math.max(1, Math.min(levels.length, Number(saved.unlocked) || 1));
+      if (Array.isArray(saved.completed)) fresh.completed = fresh.completed.map((_, index) => saved.completed[index] === true);
+      if (Array.isArray(saved.challenges)) fresh.challenges = fresh.challenges.map((_, index) => saved.challenges[index] === true);
+      if (Array.isArray(saved.bestDays)) {
+        fresh.bestDays = fresh.bestDays.map((_, index) => {
+          const value = Number(saved.bestDays[index]);
+          return Number.isFinite(value) && value > 0 ? Math.floor(value) : null;
+        });
+      }
+      return fresh;
+    } catch (_) { return fresh; }
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        unlocked: state.unlocked,
+        completed: levels.map((_, index) => state.completedLevels.has(index)),
+        challenges: levels.map((_, index) => state.challengeLevels.has(index)),
+        bestDays: progress.bestDays
+      }));
+    } catch (_) {
+      dom.message.textContent = "Progress could not be saved in this browser.";
+    }
   }
 
   function svgFor(id) {
@@ -207,7 +244,7 @@
     const plantCells = Array.from(state.garden.entries()).filter(([, item]) => item.kind === "plant");
     const uniqueSpecies = new Set(plantCells.map(([, item]) => item.id));
     const comfort = plantCells.filter(([cellIndex, item]) => comfortFor(cellIndex, item.id, dayIndex).comfortable).length;
-    const healthy = plantCells.filter(([cellIndex]) => (state.health.get(cellIndex) || 3) >= 3).length;
+    const healthy = plantCells.filter(([cellIndex]) => (state.health.get(cellIndex) ?? 3) >= 3).length;
     const averageMoisture = plantCells.length
       ? plantCells.reduce((sum, [cellIndex]) => sum + conditionsAt(cellIndex, dayIndex).moisture, 0) / plantCells.length
       : 0;
@@ -223,8 +260,9 @@
     const parts = [`Bed ${x + 1}, ${y + 1}: light ${climate.light}/3, moisture ${climate.moisture}/3.`];
     if (item && item.kind === "plant") {
       const fit = comfortFor(cellIndex, item.id, state.day);
-      const health = state.health.get(cellIndex) || 3;
-      parts.push(`${PLANTS[item.id].name} health ${health}/5; ${fit.comfortable ? "conditions suit it" : "conditions are outside its preferred range"}${fit.companion ? "; nearby companion helps" : ""}${fit.crowded ? "; nearby plants are crowded" : ""}.`);
+      const health = state.health.get(cellIndex) ?? 3;
+      const needs = PLANTS[item.id];
+      parts.push(`${needs.name} health ${health}/5; prefers light ${needs.light[0]}-${needs.light[1]} and moisture ${needs.moisture[0]}-${needs.moisture[1]}; ${fit.comfortable ? "current conditions suit it" : "current conditions are outside its preferred range"}${fit.companion ? "; nearby companion helps" : ""}${fit.crowded ? "; nearby plants are crowded" : ""}.`);
     } else if (item) {
       parts.push(`${itemById(item.id).name} is affecting nearby beds.`);
     }
@@ -236,6 +274,7 @@
     const cell = document.createElement("button");
     cell.type = "button";
     cell.className = "bed-cell";
+    cell.disabled = state.hostPaused || state.terminated || state.failed;
     cell.dataset.cell = String(cellIndex);
     cell.setAttribute("role", "gridcell");
     cell.addEventListener("click", () => onCellClick(cellIndex));
@@ -254,7 +293,7 @@
       if (item) {
         cell.classList.add(item.kind === "plant" ? "plant-cell" : `${item.id}-cell`);
         cell.innerHTML = `${svgFor(item.id)}<span class="plant-name">${item.kind === "plant" ? PLANTS[item.id].name : itemById(item.id).name}</span><span class="condition-label">M${climate.moisture} L${climate.light}</span>`;
-        const health = state.health.get(cellIndex) || 3;
+        const health = state.health.get(cellIndex) ?? 3;
         if (item.kind === "plant") {
           cell.classList.add(comfortFor(cellIndex, item.id, climateDay).comfortable ? "good-cell" : "poor-cell");
           cell.setAttribute("aria-label", `${PLANTS[item.id].name}, health ${health} out of 5, light ${climate.light} out of 3, moisture ${climate.moisture} out of 3. Column ${x + 1}, row ${y + 1}.`);
@@ -278,7 +317,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = `inventory-item${state.selectedItem === item.id && !state.erasing ? " selected" : ""}`;
-      button.disabled = count <= 0;
+      button.disabled = count <= 0 || state.hostPaused || state.terminated || state.failed;
       button.setAttribute("aria-pressed", String(state.selectedItem === item.id && !state.erasing));
       button.setAttribute("aria-label", `${item.name}, ${count} remaining. ${item.detail}.`);
       button.innerHTML = `${svgFor(item.id)}<span class="item-copy"><strong>${item.name}</strong><small>${item.detail}</small></span><b class="item-count">${count}</b>`;
@@ -337,7 +376,7 @@
       button.type = "button";
       button.className = `level-button${index === state.levelIndex ? " current" : ""}${index < state.unlocked ? " unlocked" : ""}${state.completedLevels.has(index) ? " complete" : ""}${state.challengeLevels.has(index) ? " challenge" : ""}`;
       button.textContent = String(index + 1).padStart(2, "0");
-      button.disabled = index >= state.unlocked;
+      button.disabled = index >= state.unlocked || state.hostPaused || state.terminated;
       button.title = button.disabled ? "Complete the previous garden to unlock" : `Garden ${index + 1}: ${campaignLevel.title}`;
       button.setAttribute("aria-label", button.title);
       button.setAttribute("aria-current", index === state.levelIndex ? "step" : "false");
@@ -351,15 +390,24 @@
     dom.description.textContent = level.description;
     dom.number.textContent = `${String(state.levelIndex + 1).padStart(2, "0")} / ${String(levels.length).padStart(2, "0")}`;
     dom.day.textContent = `${state.day} / ${level.maxDays}`;
+    dom.best.textContent = progress.bestDays[state.levelIndex] ? `${progress.bestDays[state.levelIndex]} DAYS` : "--";
     dom.season.textContent = `${level.season.toUpperCase()} · ${currentWeather(state.day).name.toUpperCase()}`;
-    document.getElementById("undo-button").disabled = state.history.length === 0;
-    document.getElementById("advance-button").disabled = state.completed;
+    document.getElementById("undo-button").disabled = state.history.length === 0 || state.hostPaused || state.terminated;
+    document.getElementById("advance-button").disabled = state.completed || state.hostPaused || state.terminated;
     document.getElementById("advance-button").textContent = state.completed ? "Study Complete" : state.failed ? "Restart Study" : "Advance Day";
     document.getElementById("motion-button").textContent = reducedMotion ? "Motion: Reduced" : "Motion: On";
     document.getElementById("motion-button").setAttribute("aria-pressed", String(reducedMotion));
     document.getElementById("sound-button").setAttribute("aria-pressed", String(muted));
     document.getElementById("sound-button").setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
+    document.getElementById("sound-button").innerHTML = muted
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4 5 6m0-6-5 6"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4c2 2 2 4 0 6m3-9c4 4 4 8 0 12"/></svg>';
     document.getElementById("erase-button").setAttribute("aria-pressed", String(state.erasing));
+    document.getElementById("erase-button").disabled = state.hostPaused || state.terminated || state.failed;
+    document.getElementById("reset-button").disabled = state.hostPaused || state.terminated;
+    document.getElementById("hint-button").disabled = state.hostPaused || state.terminated;
+    document.getElementById("help-button").disabled = state.hostPaused || state.terminated;
+    document.getElementById("motion-button").disabled = state.hostPaused || state.terminated;
     renderGrid();
     renderInventory();
     renderObjectives();
@@ -368,7 +416,7 @@
   }
 
   function loadLevel(index) {
-    if (index < 0 || index >= state.unlocked || index >= levels.length) return;
+    if (state.hostPaused || state.terminated || index < 0 || index >= state.unlocked || index >= levels.length) return;
     state.levelIndex = index;
     level = levels[index];
     resetLevel();
@@ -393,6 +441,7 @@
   }
 
   function onCellClick(cellIndex) {
+    if (state.hostPaused || state.terminated || state.failed) return;
     const current = state.garden.get(cellIndex);
     if (state.erasing) {
       if (current) {
@@ -423,6 +472,7 @@
   }
 
   function onCellKey(event, cellIndex) {
+    if (state.hostPaused || state.terminated) return;
     const { x, y } = coordinates(cellIndex);
     const delta = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[event.key];
     if (delta) {
@@ -454,6 +504,7 @@
   }
 
   function advanceDay() {
+    if (state.hostPaused || state.terminated) return;
     if (state.failed) {
       resetLevel();
       return;
@@ -467,7 +518,7 @@
       const companionBonus = fit.companion ? 1 : 0;
       let growth = fit.comfortable ? 1 : (fit.lightOk || fit.moistureOk ? -1 : -2);
       growth += companionBonus - neighborPenalty;
-      state.health.set(cellIndex, Math.max(0, Math.min(5, (state.health.get(cellIndex) || 3) + growth)));
+      state.health.set(cellIndex, Math.max(0, Math.min(5, (state.health.get(cellIndex) ?? 3) + growth)));
     }
     const objective = metrics(state.day);
     const goalsMet = objective.healthy >= level.goals.healthy &&
@@ -491,11 +542,13 @@
     state.completed = true;
     state.streak = level.daysToWin;
     state.completedLevels.add(state.levelIndex);
+    if (!progress.bestDays[state.levelIndex] || state.day < progress.bestDays[state.levelIndex]) progress.bestDays[state.levelIndex] = state.day;
     const finalMetrics = metrics(state.day);
     if (level.challenge && Object.entries(level.challenge).filter(([key]) => key !== "label").every(([key, target]) => finalMetrics[key] >= target)) {
       state.challengeLevels.add(state.levelIndex);
     }
     state.unlocked = Math.min(levels.length, Math.max(state.unlocked, state.levelIndex + 2));
+    saveProgress();
     dom.message.textContent = "Study complete. The garden held its balance through the seasonal cycle.";
     render();
     playSuccess();
@@ -504,6 +557,7 @@
   }
 
   function resetLevel() {
+    if (state.hostPaused || state.terminated) return;
     state.garden.clear();
     state.inventory = { ...level.inventory };
     state.health.clear();
@@ -519,6 +573,7 @@
   }
 
   function undo() {
+    if (state.hostPaused || state.terminated) return;
     const snapshot = state.history.pop();
     if (!snapshot) return;
     state.garden = new Map(snapshot.garden.map(([index, item]) => [index, { ...item }]));
@@ -533,7 +588,7 @@
   }
 
   function playTone(frequency, duration, type) {
-    if (muted) return;
+    if (muted || state.hostPaused || state.terminated) return;
     try {
       const AudioConstructor = window.AudioContext || window.webkitAudioContext;
       if (!AudioConstructor) return;
@@ -555,7 +610,35 @@
   }
 
   function playSuccess() {
-    [392, 494, 587, 784].forEach((frequency, index) => window.setTimeout(() => playTone(frequency, 0.15, "sine"), index * 100));
+    [392, 494, 587, 784].forEach((frequency, index) => {
+      const timer = window.setTimeout(() => {
+        audioTimers.delete(timer);
+        playTone(frequency, 0.15, "sine");
+      }, index * 100);
+      audioTimers.add(timer);
+    });
+  }
+
+  function teardown() {
+    state.hostPaused = true;
+    state.terminated = true;
+    audioTimers.forEach((timer) => window.clearTimeout(timer));
+    audioTimers.clear();
+    window.clearTimeout(toastTimer);
+    if (audioContext) {
+      audioContext.close().catch(() => {});
+      audioContext = null;
+    }
+  }
+
+  function setHostPaused(paused) {
+    if (state.terminated) return;
+    state.hostPaused = paused;
+    if (audioContext) {
+      const operation = paused ? audioContext.suspend() : audioContext.resume();
+      operation.catch(() => {});
+    }
+    render();
   }
 
   function showToast(message) {
@@ -567,6 +650,7 @@
   }
 
   document.getElementById("erase-button").addEventListener("click", (event) => {
+    if (state.hostPaused || state.terminated) return;
     state.erasing = !state.erasing;
     state.selectedItem = null;
     event.currentTarget.setAttribute("aria-pressed", String(state.erasing));
@@ -601,19 +685,14 @@
   });
   window.addEventListener("message", (event) => {
     if (event.source !== window.parent || !event.data || typeof event.data !== "object") return;
-    if (event.data.type === "ARCADEVERSE_PAUSE" && audioContext && audioContext.state === "running") audioContext.suspend().catch(() => {});
-    if (event.data.type === "ARCADEVERSE_RESUME" && audioContext && audioContext.state === "suspended") audioContext.resume().catch(() => {});
-    if (event.data.type === "ARCADEVERSE_TEARDOWN" && audioContext) {
-      audioContext.close().catch(() => {});
-      audioContext = null;
-    }
+    if (event.data.type === "ARCADEVERSE_PAUSE") setHostPaused(true);
+    if (event.data.type === "ARCADEVERSE_RESUME") setHostPaused(false);
+    if (event.data.type === "ARCADEVERSE_TEARDOWN") teardown();
   });
-  window.addEventListener("pagehide", () => {
-    window.clearTimeout(toastTimer);
-    if (audioContext) {
-      audioContext.close().catch(() => {});
-      audioContext = null;
-    }
+  window.addEventListener("pagehide", teardown);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) setHostPaused(true);
+    else if (!state.terminated) setHostPaused(false);
   });
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
