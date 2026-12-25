@@ -12994,5 +12994,65 @@
     "title": "[Chore/Cleanup]: Consolidate Duplicate @media (prefers-reduced-motion) & Ad-Hoc Issue Blocks in pages.css & style.css",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5593",
     "published_at": "2026-12-25T10:00:36.399Z"
+  },
+  {
+    "number": 5594,
+    "title": "[Enhancement/NSOC26]: Replace Static Hero/Docs Stats with Dynamic Registry-Computed NSOC 2026 Platform Counters",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5594",
+    "published_at": "2026-12-25T13:13:43.933Z"
+  },
+  {
+    "number": 5595,
+    "title": "[Enhancement/NSOC26]: Unified NSOC 2026 Program Identity Banner, Contributor Track Card & Event Copy Refresh",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5595",
+    "published_at": "2026-12-25T13:13:49.455Z"
+  },
+  {
+    "number": 5596,
+    "title": "[Enhancement/NSOC26]: Sync OpenGraph, Twitter Cards, Schema.org JSON-LD & PWA Metadata for NSOC 2026",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5596",
+    "published_at": "2026-12-25T13:13:54.932Z"
+  },
+  {
+    "number": 5597,
+    "title": "[Enhancement/NSOC26]: Align CONTRIBUTING.md, README.md, contributing.html & docs.html with Current NSOC 2026 Workflow",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5597",
+    "published_at": "2026-12-25T13:14:00.459Z"
+  },
+  {
+    "number": 5598,
+    "title": "[Enhancement/NSOC26]: Link Game Card Author Chips Directly to Hall of Fame Filtered Profile Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5598",
+    "published_at": "2026-12-25T13:14:05.992Z"
+  },
+  {
+    "number": 5599,
+    "title": "[New Game]: 'Orbit Foundry' — Gravitational Slingshot Factory & Orbital Debris Collector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5599",
+    "published_at": "2026-12-25T13:14:11.568Z"
+  },
+  {
+    "number": 5600,
+    "title": "[New Game]: 'Maglev Switchboard' — High-Speed Rail Junction Router & Signal Dispatcher",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5600",
+    "published_at": "2026-12-25T13:14:17.095Z"
+  },
+  {
+    "number": 5601,
+    "title": "[New Game]: 'Subsea Sonar' — Bathymetric Echo Navigation & Abyssal Trench Escape",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5601",
+    "published_at": "2026-12-25T13:14:22.615Z"
+  },
+  {
+    "number": 5602,
+    "title": "[New Game]: 'Clockwork Courier' — Synchronized Gear-Train Momentum Platformer & Watchtower Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5602",
+    "published_at": "2026-12-25T13:14:28.198Z"
+  },
+  {
+    "number": 5603,
+    "title": "[New Game]: 'Canyon Glider' — Thermal Updraft Soaring & Wind-Shear Stunt Runner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5603",
+    "published_at": "2026-12-25T13:14:33.751Z"
   }
 ]
