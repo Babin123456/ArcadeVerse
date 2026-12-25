@@ -9,7 +9,7 @@
  */
 
 // Bump when required shell content changes. Scope keeps sibling installations isolated.
-const CACHE_VERSION = 'arcadeverse-v6';
+const CACHE_VERSION = 'arcadeverse-v7';
 const APP_CACHE_PREFIX = `arcadeverse:${encodeURIComponent(new URL(self.registration.scope).pathname)}:`;
 const SHELL_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-runtime`;
@@ -151,7 +151,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Shell and runtime assets: Stale-While-Revalidate with offline navigation fallback
+  // App shell & code assets use Network-First with cache fallback so updates apply immediately online;
+  // binary media/fonts use Stale-While-Revalidate for fast asset delivery.
+  let pathname = '';
+  try {
+    pathname = new URL(request.url).pathname.toLowerCase();
+  } catch (_) {}
+  const isNetworkFirst =
+    request.mode === 'navigate' ||
+    pathname === '/' ||
+    pathname.endsWith('/') ||
+    /\.(?:html?|css|js|mjs|json|webmanifest)$/i.test(pathname);
+
   event.respondWith(
     matchActiveCache(request).then(async (cachedResponse) => {
       const fetchPromise = fetch(request)
@@ -162,6 +173,9 @@ self.addEventListener('fetch', (event) => {
               await cache.put(request, clonedResponse);
               return networkResponse;
             }).catch(() => networkResponse);
+          }
+          if (networkResponse && networkResponse.status >= 500 && cachedResponse) {
+            return cachedResponse;
           }
           return networkResponse;
         })
@@ -184,7 +198,7 @@ self.addEventListener('fetch', (event) => {
           });
         });
 
-      if (cachedResponse) {
+      if (!isNetworkFirst && cachedResponse) {
         event.waitUntil(fetchPromise.catch(() => {}));
         return cachedResponse;
       }

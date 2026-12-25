@@ -910,7 +910,7 @@
 
   function ensureStylesheetLoaded() {
     if (typeof document === 'undefined' || !document.head) return;
-    const href = 'features/christmas-special_DebasmitaBose0/feature.css';
+    const href = 'features/christmas-special_DebasmitaBose0/feature.css?v=20261225e';
     if (!document.querySelector(`link[href="${href}"]`)) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';

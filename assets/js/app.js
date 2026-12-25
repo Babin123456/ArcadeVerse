@@ -7841,19 +7841,23 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!('serviceWorker' in navigator)) return;
     const banner = document.createElement('aside');
     banner.setAttribute('role', 'status');
-    banner.style.cssText = 'position:fixed;bottom:20px;left:20px;max-width:420px;padding:16px;background:#172033;color:#fff;border:1px solid #94a3b8;border-radius:8px;z-index:9999;';
+    banner.style.cssText = 'position:fixed;bottom:20px;left:20px;max-width:min(420px,calc(100vw - 40px));padding:14px 16px;background:#0f172a;color:#f8fafc;border:1px solid rgba(56,189,248,0.45);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.45);z-index:10050;display:none;flex-wrap:wrap;align-items:center;gap:10px;font-size:0.88rem;';
     banner.hidden = true;
     const message = document.createElement('p');
+    message.style.cssText = 'margin:0;flex:1 1 220px;line-height:1.4;';
     const action = document.createElement('button');
     action.type = 'button';
+    action.style.cssText = 'padding:6px 12px;border-radius:8px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer;';
     const dismiss = document.createElement('button');
     dismiss.type = 'button'; dismiss.textContent = 'Dismiss';
-    dismiss.addEventListener('click', () => { banner.hidden = true; });
+    dismiss.style.cssText = 'padding:6px 10px;border-radius:8px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:#cbd5e1;cursor:pointer;';
+    dismiss.addEventListener('click', () => { banner.hidden = true; banner.style.display = 'none'; });
     banner.append(message, action, dismiss); document.body.append(banner);
     let registration; let reloadRequested = false; let reloaded = false; let failed = false;
-    function show(text, label) { message.textContent = text; action.textContent = label; banner.hidden = false; }
+    function show(text, label) { message.textContent = text; action.textContent = label; banner.hidden = false; banner.style.display = 'flex'; }
     function observe(reg) {
       registration = reg;
+      if (typeof reg.update === 'function') reg.update().catch(() => {});
       if (reg.waiting) show('A complete offline update is ready. Applying it switches all open arcade tabs to the new worker.', 'Apply update');
       reg.addEventListener('updatefound', () => {
         const worker = reg.installing;

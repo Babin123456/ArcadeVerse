@@ -13919,6 +13919,23 @@ html.light-mode #backup-restore-modal .modal-content {
     flex-shrink: 0;
     visibility: visible;
   }
+  .modal-topbar {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .modal-controls {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 100%;
+    gap: 0.3rem;
+  }
+  .modal-controls .btn-icon,
+  .modal-controls .btn-close {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    max-width: 32px;
+  }
 }
 
 /* Consolidate Hero CTA Row & Soften Marathon Button Surface (#4489) */
@@ -14067,7 +14084,12 @@ html.light-mode #hero-marathon-btn {
   flex-wrap: nowrap;
 }
 @media (max-width: 960px) {
-  .nav-actions .nav-aux-btn {
+  .nav-actions .nav-aux-btn,
+  .nav-actions > .backup-restore-btn,
+  .nav-actions > .keyboard-shortcuts-btn,
+  .nav-actions > .a11y-btn-trigger,
+  .nav-actions > .theme-studio-btn,
+  .nav-actions > .hardware-bridge-nav-btn {
     display: none;
   }
 }
