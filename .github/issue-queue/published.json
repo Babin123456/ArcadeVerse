@@ -13834,5 +13834,65 @@
     "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/glassblower-loop_babin",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5733",
     "published_at": "2026-12-25T14:59:24.250Z"
+  },
+  {
+    "number": 5735,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/grain-auger_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5735",
+    "published_at": "2026-12-25T16:12:11.497Z"
+  },
+  {
+    "number": 5736,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gravity-well_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5736",
+    "published_at": "2026-12-25T16:12:16.953Z"
+  },
+  {
+    "number": 5737,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gyro-courier_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5737",
+    "published_at": "2026-12-25T16:12:22.443Z"
+  },
+  {
+    "number": 5738,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gyro-monowheel_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5738",
+    "published_at": "2026-12-25T16:12:27.912Z"
+  },
+  {
+    "number": 5739,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/harbor-pilot_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5739",
+    "published_at": "2026-12-25T16:12:33.434Z"
+  },
+  {
+    "number": 5740,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/heliograph-mirror_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5740",
+    "published_at": "2026-12-25T16:12:38.943Z"
+  },
+  {
+    "number": 5741,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/heliostat-array_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5741",
+    "published_at": "2026-12-25T16:12:44.522Z"
+  },
+  {
+    "number": 5742,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/hex-match_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5742",
+    "published_at": "2026-12-25T16:12:49.971Z"
+  },
+  {
+    "number": 5743,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/hydraulic-ram_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5743",
+    "published_at": "2026-12-25T16:12:55.477Z"
+  },
+  {
+    "number": 5744,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/hydrofoil-craft_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5744",
+    "published_at": "2026-12-25T16:13:00.990Z"
   }
 ]
