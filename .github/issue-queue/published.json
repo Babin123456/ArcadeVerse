@@ -13714,5 +13714,65 @@
     "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/funicular-haul_Babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5713",
     "published_at": "2026-12-25T14:50:25.551Z"
+  },
+  {
+    "number": 5714,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/funicular-vault_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5714",
+    "published_at": "2026-12-25T14:54:38.524Z"
+  },
+  {
+    "number": 5715,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/furnace-bessemer_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5715",
+    "published_at": "2026-12-25T14:54:43.965Z"
+  },
+  {
+    "number": 5716,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/gaff-halyard_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5716",
+    "published_at": "2026-12-25T14:54:49.470Z"
+  },
+  {
+    "number": 5717,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/gantry-crane_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5717",
+    "published_at": "2026-12-25T14:54:54.914Z"
+  },
+  {
+    "number": 5718,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/gantry-trimmer_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5718",
+    "published_at": "2026-12-25T14:55:00.378Z"
+  },
+  {
+    "number": 5719,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/gearbox-shift_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5719",
+    "published_at": "2026-12-25T14:55:05.819Z"
+  },
+  {
+    "number": 5720,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/beacon-buoy_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5720",
+    "published_at": "2026-12-25T14:55:11.269Z"
+  },
+  {
+    "number": 5721,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/bio-hazard_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5721",
+    "published_at": "2026-12-25T14:55:16.719Z"
+  },
+  {
+    "number": 5722,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/boiler-stoker_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5722",
+    "published_at": "2026-12-25T14:55:22.180Z"
+  },
+  {
+    "number": 5723,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/buon-fresco_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5723",
+    "published_at": "2026-12-25T14:55:27.684Z"
   }
 ]
