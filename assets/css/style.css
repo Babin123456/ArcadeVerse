@@ -2220,6 +2220,7 @@ textarea:focus-visible,
 
 .games-grid.virtual-grid-host .virtual-card-item {
   box-sizing: border-box;
+  height: auto;
 }
 
 /* =========================================================================
@@ -14032,6 +14033,11 @@ html.light-mode #hero-marathon-btn {
   flex-direction: column;
   height: 100%;
   transition: border-color 180ms ease, transform 180ms ease;
+}
+.games-grid.virtual-grid-host .virtual-card-item,
+.games-grid.virtual-grid-host .virtual-card-item .game-card-inner,
+.games-grid.virtual-grid-host .virtual-card-item .game-card-front {
+  height: auto;
 }
 .game-card:hover {
   border-color: var(--accent-primary, #3b82f6);

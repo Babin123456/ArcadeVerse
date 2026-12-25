@@ -34,14 +34,15 @@ html.theme-christmas-special {
   color-scheme: dark;
 }
 
-/* Scroll-safe background without fixed-attachment compositor flicker */
+/* Scroll-safe background without fixed-attachment compositor flicker or mismatched multi-gradient tiling */
 html[data-seasonal="christmas"] body,
 html.theme-christmas-special body {
   background-color: #051410 !important;
   background-image:
     radial-gradient(var(--dot-pattern-color) 1px, transparent 1px),
     var(--bg-gradient) !important;
-  background-size: 28px 28px, 100% 100% !important;
+  background-size: 28px 28px, 100% 100%, 100% 100%, 100% 100% !important;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat !important;
   background-attachment: scroll !important;
   color: #f8fafc !important;
 }
@@ -191,7 +192,9 @@ html.theme-christmas-special .ranking-metric-hint {
 }
 
 html[data-seasonal="christmas"] .btn-primary,
-html.theme-christmas-special .btn-primary {
+html[data-seasonal="christmas"] .btn-play-trigger,
+html.theme-christmas-special .btn-primary,
+html.theme-christmas-special .btn-play-trigger {
   background: linear-gradient(135deg, #be123c 0%, #e11d48 52%, #d97706 100%) !important;
   color: #ffffff !important;
   border: 1px solid rgba(251, 191, 36, 0.55) !important;
@@ -199,7 +202,9 @@ html.theme-christmas-special .btn-primary {
 }
 
 html[data-seasonal="christmas"] .btn-primary:hover,
-html.theme-christmas-special .btn-primary:hover {
+html[data-seasonal="christmas"] .btn-play-trigger:hover,
+html.theme-christmas-special .btn-primary:hover,
+html.theme-christmas-special .btn-play-trigger:hover {
   background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%) !important;
   box-shadow: 0 8px 24px rgba(251, 191, 36, 0.38) !important;
 }
