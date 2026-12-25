@@ -12544,5 +12544,65 @@
     "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cask-cooper_Babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5364",
     "published_at": "2026-12-24T17:08:01.006Z"
+  },
+  {
+    "number": 5509,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/catapult-counterpoise_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5509",
+    "published_at": "2026-12-25T06:22:28.519Z"
+  },
+  {
+    "number": 5510,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/catenary-bridge_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5510",
+    "published_at": "2026-12-25T06:22:34.035Z"
+  },
+  {
+    "number": 5511,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/channel-buoy_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5511",
+    "published_at": "2026-12-25T06:22:39.577Z"
+  },
+  {
+    "number": 5512,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chime-nodal_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5512",
+    "published_at": "2026-12-25T06:22:45.087Z"
+  },
+  {
+    "number": 5513,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chroma-tear_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5513",
+    "published_at": "2026-12-25T06:22:50.641Z"
+  },
+  {
+    "number": 5514,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chrono-breakout_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5514",
+    "published_at": "2026-12-25T06:22:56.138Z"
+  },
+  {
+    "number": 5515,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chrono-domino-fall_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5515",
+    "published_at": "2026-12-25T06:23:01.644Z"
+  },
+  {
+    "number": 5516,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chrono-heist_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5516",
+    "published_at": "2026-12-25T06:23:07.196Z"
+  },
+  {
+    "number": 5517,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chrono-laser-mirror_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5517",
+    "published_at": "2026-12-25T06:23:12.673Z"
+  },
+  {
+    "number": 5518,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chrono-portal-jump_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5518",
+    "published_at": "2026-12-25T06:23:18.154Z"
   }
 ]
