@@ -13774,5 +13774,65 @@
     "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/buon-fresco_pratik",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5723",
     "published_at": "2026-12-25T14:55:27.684Z"
+  },
+  {
+    "number": 5724,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cable-sheave_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5724",
+    "published_at": "2026-12-25T14:58:34.908Z"
+  },
+  {
+    "number": 5725,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cablecar-grip_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5725",
+    "published_at": "2026-12-25T14:58:40.375Z"
+  },
+  {
+    "number": 5726,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/calender-roll_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5726",
+    "published_at": "2026-12-25T14:58:45.823Z"
+  },
+  {
+    "number": 5727,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/catapult-counterpoise_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5727",
+    "published_at": "2026-12-25T14:58:51.282Z"
+  },
+  {
+    "number": 5728,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/channel-buoy_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5728",
+    "published_at": "2026-12-25T14:58:56.767Z"
+  },
+  {
+    "number": 5729,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/chronometer-cage_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5729",
+    "published_at": "2026-12-25T14:59:02.350Z"
+  },
+  {
+    "number": 5730,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cipher-garden_joitapaul",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5730",
+    "published_at": "2026-12-25T14:59:07.800Z"
+  },
+  {
+    "number": 5731,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cyber-tower-defense_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5731",
+    "published_at": "2026-12-25T14:59:13.301Z"
+  },
+  {
+    "number": 5732,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/echo-cavern_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5732",
+    "published_at": "2026-12-25T14:59:18.775Z"
+  },
+  {
+    "number": 5733,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/glassblower-loop_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5733",
+    "published_at": "2026-12-25T14:59:24.250Z"
   }
 ]
