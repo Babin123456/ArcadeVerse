@@ -1,10 +1,1 @@
-[
-  {
-    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/locksmith-gears_babin",
-    "body": "## Problem\n`games/locksmith-gears_babin/game.js` schedules active `requestAnimationFrame` loops or `setInterval` timers without registering an `ARCADEVERSE_TEARDOWN` / `pagehide` cleanup hook, leaving background callbacks active when switching or closing games in the modal.\n\n## Proposed Fix\nTrack active animation frame IDs and interval/timeout handles in `games/locksmith-gears_babin/game.js` and cancel them inside `window.ARCADEVERSE_TEARDOWN` as well as on `pagehide` / `beforeunload`.\n\n## Affected Files\n- `games/locksmith-gears_babin/game.js`\n\n## Acceptance Criteria\n- Invoking `window.ARCADEVERSE_TEARDOWN()` cancels all running animation frames and timers in `games/locksmith-gears_babin/game.js`.\n- `node scripts/validate-games.js` passes cleanly.",
-    "labels": [
-      "nsoc26",
-      "level2"
-    ]
-  }
-]
+[]
