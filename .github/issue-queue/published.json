@@ -12934,5 +12934,65 @@
     "title": "[Fix/GameLoader]: Remove Duplicate buildIsolatedGameUrl Function & Guard Fast Game-Switch Listener Races in app.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5583",
     "published_at": "2026-12-25T09:58:07.669Z"
+  },
+  {
+    "number": 5584,
+    "title": "[Enhancement/GameLoader]: Contextual Error Diagnostics, Elapsed Countdown & Theme-Safe Boundary UI in Game Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5584",
+    "published_at": "2026-12-25T09:59:44.611Z"
+  },
+  {
+    "number": 5585,
+    "title": "[Fix/GameLoader]: Improve embed.html Initial Boot Stage, Invalid-ID Recovery & Mobile Touch Framing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5585",
+    "published_at": "2026-12-25T09:59:50.347Z"
+  },
+  {
+    "number": 5586,
+    "title": "[Enhancement/Perf]: Hover-Intent Prefetch for Game Entrypoints & Non-Blocking Font/Registry Scheduling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5586",
+    "published_at": "2026-12-25T09:59:55.812Z"
+  },
+  {
+    "number": 5587,
+    "title": "[Chore/Cleanup]: Remove 4 Dead Unreferenced CSS Stylesheets in assets/css/ (~47.6 KB Unused Code)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5587",
+    "published_at": "2026-12-25T10:00:01.382Z"
+  },
+  {
+    "number": 5588,
+    "title": "[Chore/Cleanup]: Prune 18 Redundant CORE_SKIP Duplicate Feature Folders in features/ (49 Files / ~1.47 MB Bloat)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5588",
+    "published_at": "2026-12-25T10:00:06.992Z"
+  },
+  {
+    "number": 5589,
+    "title": "[Chore/Cleanup]: Remove 54 Obsolete assets/standalone/ Entries From scripts/tests/issue-regressions.json",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5589",
+    "published_at": "2026-12-25T10:00:12.925Z"
+  },
+  {
+    "number": 5590,
+    "title": "[Chore/Cleanup]: Deduplicate 3 Copy-Pasted Virtual Touch Controller Loader Blocks in assets/js/app.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5590",
+    "published_at": "2026-12-25T10:00:18.909Z"
+  },
+  {
+    "number": 5591,
+    "title": "[Chore/Cleanup]: Strip Trailing Auto-Stamped Issue Audit Comments Across All 10 Root HTML Files",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5591",
+    "published_at": "2026-12-25T10:00:24.561Z"
+  },
+  {
+    "number": 5592,
+    "title": "[Chore/Cleanup]: Replace Legacy 260 KB brand-logo.png Reference with WebP & Deduplicate favicon.ico",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5592",
+    "published_at": "2026-12-25T10:00:30.488Z"
+  },
+  {
+    "number": 5593,
+    "title": "[Chore/Cleanup]: Consolidate Duplicate @media (prefers-reduced-motion) & Ad-Hoc Issue Blocks in pages.css & style.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5593",
+    "published_at": "2026-12-25T10:00:36.399Z"
   }
 ]
