@@ -13414,5 +13414,65 @@
     "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/copper-etcher_Babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5663",
     "published_at": "2026-12-25T13:52:17.508Z"
+  },
+  {
+    "number": 5664,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/coracle-eddy_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5664",
+    "published_at": "2026-12-25T13:54:51.333Z"
+  },
+  {
+    "number": 5665,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-stacker_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5665",
+    "published_at": "2026-12-25T13:54:56.828Z"
+  },
+  {
+    "number": 5666,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-sub-abyss_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5666",
+    "published_at": "2026-12-25T13:55:02.296Z"
+  },
+  {
+    "number": 5667,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-swarm-assault_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5667",
+    "published_at": "2026-12-25T13:55:07.896Z"
+  },
+  {
+    "number": 5668,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-tanks_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5668",
+    "published_at": "2026-12-25T13:55:13.347Z"
+  },
+  {
+    "number": 5669,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-traffic-control_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5669",
+    "published_at": "2026-12-25T13:55:18.780Z"
+  },
+  {
+    "number": 5670,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-typer_hrshjswniii",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5670",
+    "published_at": "2026-12-25T13:55:24.226Z"
+  },
+  {
+    "number": 5671,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/dam-spillway_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5671",
+    "published_at": "2026-12-25T13:55:29.723Z"
+  },
+  {
+    "number": 5672,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/deep-bore_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5672",
+    "published_at": "2026-12-25T13:55:35.214Z"
+  },
+  {
+    "number": 5673,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/derrick-barge_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5673",
+    "published_at": "2026-12-25T13:55:40.776Z"
   }
 ]
