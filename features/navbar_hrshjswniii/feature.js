@@ -68,8 +68,30 @@
   }
 
   function toggleThemeMode() {
-    const current = document.documentElement.getAttribute("data-theme") || getStoredTheme();
+    const root = document.documentElement;
+    if (root.getAttribute("data-seasonal") === "christmas") {
+      if (typeof window !== "undefined" && window.ArcadeChristmas && typeof window.ArcadeChristmas.deactivate === "function") {
+        window.ArcadeChristmas.deactivate(true);
+      } else {
+        root.removeAttribute("data-seasonal");
+        root.classList.remove("theme-christmas-special");
+      }
+      if (typeof window !== "undefined" && window.ThemeCustomizer && typeof window.ThemeCustomizer.switchTheme === "function") {
+        window.ThemeCustomizer.switchTheme("light", true);
+      }
+      applyThemeMode("light", true);
+      return;
+    }
+    const current = root.getAttribute("data-theme") || getStoredTheme();
     const next = current === "light" ? "dark" : "light";
+    if (typeof window !== "undefined" && window.ThemeCustomizer && typeof window.ThemeCustomizer.switchTheme === "function") {
+      window.ThemeCustomizer.switchTheme(next, true);
+    } else {
+      ["--bg-main", "--bg-card", "--accent-primary", "--accent-secondary", "--text-primary", "--border-focus"].forEach((p) => {
+        root.style.removeProperty(p);
+      });
+    }
+    try { localStorage.removeItem("arcadeverse_theme_studio_v1"); } catch (_) {}
     applyThemeMode(next, true);
   }
 
@@ -424,6 +446,100 @@
 
       wrap.appendChild(backBtn);
       host.insertBefore(wrap, host.firstChild);
+    })();
+
+    // Persistent Top-Left Theme Quick Switcher when Christmas bar is inactive (never crowds bottom navbar)
+    (function initTopLeftThemeSwitcher() {
+      if (document.getElementById("av-top-theme-pill")) return;
+      const pill = document.createElement("div");
+      pill.id = "av-top-theme-pill";
+      pill.className = "av-top-theme-pill";
+      pill.setAttribute("role", "region");
+      pill.setAttribute("aria-label", "Quick Theme Switcher");
+
+      const sel = document.createElement("select");
+      sel.id = "av-top-theme-select";
+      sel.className = "av-top-theme-select";
+      sel.setAttribute("aria-label", "Switch Theme");
+      [
+        ["default_dark", "Theme: Dark"],
+        ["daylight_accessible", "Light Theme"],
+        ["christmas_special", "Christmas Special"],
+        ["synthwave_outrun", "Synthwave Outrun"],
+        ["amber_terminal", "Amber Terminal"],
+        ["vector_green", "Vector Green"],
+        ["gameboy_dmg", "Game Boy DMG"],
+        ["solarized_cyber_dark", "Solarized Dark"],
+        ["solarized_cyber_light", "Solarized Light"],
+        ["open_studio", "Theme Studio..."]
+      ].forEach((entry) => {
+        const opt = document.createElement("option");
+        opt.value = entry[0];
+        opt.textContent = entry[1];
+        sel.appendChild(opt);
+      });
+
+      const xmasBtn = document.createElement("button");
+      xmasBtn.type = "button";
+      xmasBtn.className = "av-top-theme-xmas-btn";
+      xmasBtn.textContent = "Christmas";
+      xmasBtn.title = "Turn on Christmas Special Theme & Carols";
+
+      function syncPillVisibility() {
+        const isXmas = document.documentElement.getAttribute("data-seasonal") === "christmas";
+        const hasModal =
+          document.documentElement.classList.contains("av-xmas-modal-open") ||
+          document.body.classList.contains("modal-open") ||
+          document.body.classList.contains("theme-studio-open");
+        pill.style.display = isXmas || hasModal ? "none" : "inline-flex";
+        document.documentElement.classList.toggle("av-top-bar-active", !isXmas && !hasModal);
+
+        const dt = document.documentElement.getAttribute("data-theme") || "dark";
+        if (dt === "light") sel.value = "daylight_accessible";
+        else if (dt === "synthwave-outrun") sel.value = "synthwave_outrun";
+        else if (dt === "amber-terminal") sel.value = "amber_terminal";
+        else if (dt === "vector-green") sel.value = "vector_green";
+        else if (dt === "gameboy-dmg") sel.value = "gameboy_dmg";
+        else if (dt === "solarized-light") sel.value = "solarized_cyber_light";
+        else if (dt === "solarized-dark") sel.value = "solarized_cyber_dark";
+        else sel.value = "default_dark";
+      }
+
+      sel.addEventListener("change", () => {
+        const val = sel.value;
+        if (val === "open_studio") {
+          syncPillVisibility();
+          if (window.ArcadeThemeStudio && typeof window.ArcadeThemeStudio.openModal === "function") {
+            window.ArcadeThemeStudio.openModal();
+          }
+          return;
+        }
+        if (val === "christmas_special") {
+          xmasBtn.click();
+          return;
+        }
+        if (window.ArcadeThemeStudio && typeof window.ArcadeThemeStudio.applyThemeById === "function") {
+          window.ArcadeThemeStudio.applyThemeById(val);
+        } else {
+          applyThemeMode(val === "daylight_accessible" ? "light" : "dark", true);
+        }
+        syncPillVisibility();
+      });
+
+      xmasBtn.addEventListener("click", () => {
+        if (window.ArcadeChristmas && typeof window.ArcadeChristmas.activate === "function") {
+          window.ArcadeChristmas.activate(true);
+          window.ArcadeChristmas.playBellChime(true);
+          syncPillVisibility();
+        }
+      });
+
+      pill.append(sel, xmasBtn);
+      document.body.appendChild(pill);
+      window.addEventListener("arcadeverse:christmas-changed", syncPillVisibility);
+      window.addEventListener("arcadeverse:theme-mode-changed", syncPillVisibility);
+      window.addEventListener("arcadeverse:theme-customized", syncPillVisibility);
+      syncPillVisibility();
     })();
 
     // Ensure active navbar pill matches the current active page

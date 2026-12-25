@@ -107,11 +107,23 @@
     return safeStorageGet(storage, STORAGE_MANUAL_KEY) === 'true';
   }
 
+  function unmuteAllChimes() {
+    const st = typeof localStorage !== 'undefined' ? localStorage : null;
+    safeStorageSet(st, STORAGE_CHIME_MUTE_KEY, 'false');
+    safeStorageSet(st, 'arcadeverse_muted', 'false');
+    try {
+      if (typeof window !== 'undefined' && window.soundEngine && typeof window.soundEngine.setMuted === 'function') {
+        window.soundEngine.setMuted(false);
+      }
+    } catch (_) {}
+  }
+
   function isChimeMuted(storage) {
     const st = storage !== undefined
       ? storage
       : (typeof localStorage !== 'undefined' ? localStorage : null);
     if (safeStorageGet(st, STORAGE_CHIME_MUTE_KEY) === 'true') return true;
+    if (safeStorageGet(st, STORAGE_CHIME_MUTE_KEY) === 'false') return false;
     if (safeStorageGet(st, 'arcadeverse_muted') === 'true') return true;
     return false;
   }
@@ -126,8 +138,13 @@
     return false;
   }
 
-  // Note frequencies in Hz for the Jingle Bells chorus & chimes
+  // Note frequencies in Hz for the Jingle Bells Carol chorus & sleigh chimes
   const NOTE_HZ = {
+    C4: 261.63,
+    D4: 293.66,
+    E4: 329.63,
+    F4: 349.23,
+    G4: 392.00,
     C5: 523.25,
     D5: 587.33,
     E5: 659.25,
@@ -140,14 +157,20 @@
     G6: 1567.98
   };
 
-  // Classic "Jingle Bells" chorus sequence (note, duration in beats)
+  // Full 2-phrase "Jingle Bells" Carol Chorus (note, duration in beats, optional harmony note)
   const JINGLE_BELLS_MELODY = [
-    ['E5', 0.5], ['E5', 0.5], ['E5', 1.0],
-    ['E5', 0.5], ['E5', 0.5], ['E5', 1.0],
-    ['E5', 0.5], ['G5', 0.5], ['C5', 0.75], ['D5', 0.25], ['E5', 1.5],
-    ['F5', 0.5], ['F5', 0.5], ['F5', 0.75], ['F5', 0.25],
-    ['F5', 0.5], ['E5', 0.5], ['E5', 0.5], ['E5', 0.25], ['E5', 0.25],
-    ['E5', 0.5], ['D5', 0.5], ['D5', 0.5], ['E5', 0.5], ['D5', 1.0], ['G5', 1.0]
+    ['E5', 0.5, 'C4'], ['E5', 0.5], ['E5', 1.0, 'G4'],
+    ['E5', 0.5, 'C4'], ['E5', 0.5], ['E5', 1.0, 'G4'],
+    ['E5', 0.5, 'C4'], ['G5', 0.5], ['C5', 0.75, 'E4'], ['D5', 0.25], ['E5', 1.5, 'C4'],
+    ['F5', 0.5, 'F4'], ['F5', 0.5], ['F5', 0.75], ['F5', 0.25],
+    ['F5', 0.5, 'C4'], ['E5', 0.5], ['E5', 0.5], ['E5', 0.25], ['E5', 0.25],
+    ['E5', 0.5, 'G4'], ['D5', 0.5], ['D5', 0.5], ['E5', 0.5], ['D5', 1.0, 'G4'], ['G5', 1.0, 'G4'],
+    ['E5', 0.5, 'C4'], ['E5', 0.5], ['E5', 1.0, 'G4'],
+    ['E5', 0.5, 'C4'], ['E5', 0.5], ['E5', 1.0, 'G4'],
+    ['E5', 0.5, 'C4'], ['G5', 0.5], ['C5', 0.75, 'E4'], ['D5', 0.25], ['E5', 1.5, 'C4'],
+    ['F5', 0.5, 'F4'], ['F5', 0.5], ['F5', 0.75], ['F5', 0.25],
+    ['F5', 0.5, 'C4'], ['E5', 0.5], ['E5', 0.5], ['E5', 0.25], ['E5', 0.25],
+    ['G5', 0.5, 'G4'], ['G5', 0.5], ['F5', 0.5], ['D5', 0.5], ['C5', 1.75, 'C4']
   ];
 
   // Runtime state
@@ -157,6 +180,7 @@
     rafId: null,
     resumeTick: null,
     audioCtx: null,
+    activeOscillators: [],
     unlocked: false,
     listeners: [],
     observers: [],
@@ -196,26 +220,51 @@
     return state.audioCtx;
   }
 
+  function stopActiveCarol() {
+    while (state.activeOscillators.length > 0) {
+      const osc = state.activeOscillators.pop();
+      try { osc.stop(); } catch (_) {}
+    }
+  }
+
+  function withRunningAudioContext(forceFromClick, scheduleFn) {
+    const ctx = ensureAudioContext(Boolean(forceFromClick));
+    if (!ctx) return false;
+    if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+      try {
+        ctx.resume().then(function () {
+          scheduleFn(ctx);
+        }).catch(function () {});
+        return true;
+      } catch (_) {
+        scheduleFn(ctx);
+        return true;
+      }
+    }
+    scheduleFn(ctx);
+    return true;
+  }
+
   /**
    * Synthesizes a single metallic sleigh / tubular bell tone using pure Web Audio oscillators.
    */
   function strikeBellNote(ctx, freq, startOffset, durationSec, gainLevel) {
     if (!ctx || !freq) return;
-    const t0 = ctx.currentTime + (startOffset || 0);
-    const dur = Math.max(0.18, durationSec || 0.45);
-    const vol = Math.min(0.18, Math.max(0.02, gainLevel || 0.09));
+    const t0 = (ctx.currentTime || 0) + (startOffset || 0);
+    const dur = Math.max(0.2, durationSec || 0.5);
+    const vol = Math.min(0.34, Math.max(0.04, gainLevel || 0.2));
 
     const master = ctx.createGain();
     master.gain.setValueAtTime(0.0001, t0);
-    master.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
+    master.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
     master.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     master.connect(ctx.destination);
 
     // Fundamental + bell overtone partials (2.0x harmonic + 2.76x bell partial)
     const partials = [
       { mult: 1.0, type: 'sine', amp: 1.0 },
-      { mult: 2.0, type: 'triangle', amp: 0.42 },
-      { mult: 2.76, type: 'sine', amp: 0.22 }
+      { mult: 2.0, type: 'triangle', amp: 0.45 },
+      { mult: 2.76, type: 'sine', amp: 0.24 }
     ];
 
     partials.forEach(function (part) {
@@ -227,40 +276,43 @@
       osc.connect(g);
       g.connect(master);
       osc.start(t0);
-      osc.stop(t0 + dur + 0.04);
+      osc.stop(t0 + dur + 0.05);
+      state.activeOscillators.push(osc);
     });
   }
 
   function playBellChime(forceFromClick) {
     if (isChimeMuted()) return false;
-    const ctx = ensureAudioContext(Boolean(forceFromClick));
-    if (!ctx) return false;
-
-    const chimeNotes = [NOTE_HZ.G5, NOTE_HZ.B5, NOTE_HZ.D6, NOTE_HZ.G6];
-    chimeNotes.forEach(function (hz, idx) {
-      strikeBellNote(ctx, hz, idx * 0.09, 0.55, 0.075);
+    return withRunningAudioContext(Boolean(forceFromClick), function (ctx) {
+      const chimeNotes = [NOTE_HZ.G5, NOTE_HZ.B5, NOTE_HZ.D6, NOTE_HZ.G6];
+      chimeNotes.forEach(function (hz, idx) {
+        strikeBellNote(ctx, hz, idx * 0.09, 0.65, 0.2);
+      });
     });
-    return true;
   }
 
   function playJingleBellsMelody(forceFromClick) {
     if (isChimeMuted()) return false;
-    const ctx = ensureAudioContext(Boolean(forceFromClick));
-    if (!ctx) return false;
-
-    const secPerBeat = 60 / 168;
-    let cursor = 0.02;
-    JINGLE_BELLS_MELODY.forEach(function (pair) {
-      const hz = NOTE_HZ[pair[0]];
-      const beats = pair[1];
-      const noteDur = beats * secPerBeat;
-      strikeBellNote(ctx, hz, cursor, Math.max(0.32, noteDur * 1.18), 0.08);
-      cursor += noteDur;
+    return withRunningAudioContext(Boolean(forceFromClick), function (ctx) {
+      stopActiveCarol();
+      const secPerBeat = 60 / 168;
+      let cursor = 0.03;
+      JINGLE_BELLS_MELODY.forEach(function (triple) {
+        const hz = NOTE_HZ[triple[0]];
+        const beats = triple[1];
+        const bassHz = triple[2] ? NOTE_HZ[triple[2]] : 0;
+        const noteDur = beats * secPerBeat;
+        strikeBellNote(ctx, hz, cursor, Math.max(0.35, noteDur * 1.25), 0.22);
+        if (bassHz) {
+          strikeBellNote(ctx, bassHz, cursor, Math.max(0.45, noteDur * 1.4), 0.08);
+        }
+        cursor += noteDur;
+      });
     });
-    return true;
   }
 
   function closeAudioContext() {
+    stopActiveCarol();
     if (state.audioCtx) {
       try {
         if (typeof state.audioCtx.close === 'function') {
@@ -610,14 +662,14 @@
       chimeBtn.classList.toggle('is-active', !muted);
       chimeBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
       chimeBtn.innerHTML = muted
-        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.27 21a1.94 1.94 0 0 0 3.46 0"></path><path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg><span>Chimes Muted</span>`
-        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span>Play Jingle Bells</span>`;
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.27 21a1.94 1.94 0 0 0 3.46 0"></path><path d="M18.63 13A17.89 17.89 0 0 1 18 8"></path><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg><span>Play Carol</span>`
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span>Play Carol</span>`;
     }
 
     const muteBtn = document.getElementById('av-christmas-mute-btn');
     if (muteBtn) {
       const muted = isChimeMuted();
-      muteBtn.setAttribute('aria-label', muted ? 'Unmute Jingle Bells Chimes' : 'Mute Jingle Bells Chimes');
+      muteBtn.setAttribute('aria-label', muted ? 'Unmute Christmas Chimes' : 'Mute Christmas Chimes');
       muteBtn.setAttribute('title', muted ? 'Unmute Chimes' : 'Mute Chimes');
       muteBtn.textContent = muted ? 'Unmute' : 'Mute';
     }
@@ -727,10 +779,8 @@
           bellBtn.classList.remove('ringing');
           void bellBtn.offsetWidth;
           bellBtn.classList.add('ringing');
-          if (isChimeMuted()) {
-            safeStorageSet(typeof localStorage !== 'undefined' ? localStorage : null, STORAGE_CHIME_MUTE_KEY, 'false');
-            updateControlsUI();
-          }
+          unmuteAllChimes();
+          updateControlsUI();
           playBellChime(true);
         });
         document.body.appendChild(bellBtn);
@@ -763,10 +813,8 @@
       treeBtn.setAttribute('title', 'Click for Jingle Bells Chime');
       treeBtn.innerHTML = createTreeSvg();
       treeBtn.addEventListener('click', function () {
-        if (isChimeMuted()) {
-          safeStorageSet(typeof localStorage !== 'undefined' ? localStorage : null, STORAGE_CHIME_MUTE_KEY, 'false');
-          updateControlsUI();
-        }
+        unmuteAllChimes();
+        updateControlsUI();
         playJingleBellsMelody(true);
       });
       document.body.appendChild(treeBtn);
@@ -792,23 +840,21 @@
       }
     }
 
-    // 6. Floating Holiday Control Bar (Play Jingle Bells, Mute/Unmute, Hide FX)
+    // 6. Top-Left Holiday & Theme Control Bar (Play Carol, Mute/Unmute, Quick Theme Switcher)
     if (!document.getElementById('av-christmas-controls')) {
       const bar = document.createElement('div');
       bar.id = 'av-christmas-controls';
       bar.className = 'av-xmas-controls';
       bar.setAttribute('role', 'region');
-      bar.setAttribute('aria-label', 'Christmas Special Controls');
+      bar.setAttribute('aria-label', 'Christmas Carol and Theme Controls');
 
       const chimeBtn = document.createElement('button');
       chimeBtn.type = 'button';
       chimeBtn.id = 'av-christmas-chime-btn';
       chimeBtn.className = 'av-xmas-ctrl-btn';
       chimeBtn.addEventListener('click', function () {
-        if (isChimeMuted()) {
-          safeStorageSet(typeof localStorage !== 'undefined' ? localStorage : null, STORAGE_CHIME_MUTE_KEY, 'false');
-          updateControlsUI();
-        }
+        unmuteAllChimes();
+        updateControlsUI();
         playJingleBellsMelody(true);
       });
 
@@ -818,9 +864,57 @@
       muteBtn.className = 'av-xmas-ctrl-btn';
       muteBtn.addEventListener('click', function () {
         const nextMuted = !isChimeMuted();
-        safeStorageSet(typeof localStorage !== 'undefined' ? localStorage : null, STORAGE_CHIME_MUTE_KEY, nextMuted ? 'true' : 'false');
+        if (nextMuted) {
+          stopActiveCarol();
+          safeStorageSet(typeof localStorage !== 'undefined' ? localStorage : null, STORAGE_CHIME_MUTE_KEY, 'true');
+        } else {
+          unmuteAllChimes();
+          playBellChime(true);
+        }
         updateControlsUI();
-        if (!nextMuted) playBellChime(true);
+      });
+
+      const themeSelect = document.createElement('select');
+      themeSelect.id = 'av-christmas-theme-select';
+      themeSelect.className = 'av-xmas-theme-select';
+      themeSelect.setAttribute('aria-label', 'Switch Website Theme');
+      [
+        ['christmas_special', 'Theme: Christmas'],
+        ['default_dark', 'Default Dark'],
+        ['daylight_accessible', 'Daylight Light'],
+        ['synthwave_outrun', 'Synthwave Outrun'],
+        ['amber_terminal', 'Amber Terminal'],
+        ['vector_green', 'Vector Green'],
+        ['gameboy_dmg', 'Game Boy DMG'],
+        ['solarized_cyber_dark', 'Solarized Dark'],
+        ['solarized_cyber_light', 'Solarized Light'],
+        ['open_studio', 'Theme Studio...']
+      ].forEach(function (entry) {
+        const opt = document.createElement('option');
+        opt.value = entry[0];
+        opt.textContent = entry[1];
+        themeSelect.appendChild(opt);
+      });
+      themeSelect.addEventListener('change', function () {
+        const choice = themeSelect.value;
+        if (choice === 'christmas_special') return;
+        if (choice === 'open_studio') {
+          themeSelect.value = 'christmas_special';
+          if (typeof window !== 'undefined' && window.ArcadeThemeStudio && typeof window.ArcadeThemeStudio.openModal === 'function') {
+            window.ArcadeThemeStudio.openModal();
+          }
+          return;
+        }
+        if (typeof window !== 'undefined' && window.ArcadeThemeStudio && typeof window.ArcadeThemeStudio.applyThemeById === 'function') {
+          window.ArcadeThemeStudio.applyThemeById(choice);
+          return;
+        }
+        deactivate(true);
+        if (choice === 'daylight_accessible' && window.ArcadeTheme) {
+          window.ArcadeTheme.setTheme('light');
+        } else if (window.ArcadeTheme) {
+          window.ArcadeTheme.setTheme('dark');
+        }
       });
 
       const hideBtn = document.createElement('button');
@@ -831,10 +925,14 @@
       hideBtn.setAttribute('title', 'Switch back to default website theme');
       hideBtn.addEventListener('click', function () {
         deactivate(true);
+        if (typeof window !== 'undefined' && window.ArcadeTheme && typeof window.ArcadeTheme.setTheme === 'function') {
+          window.ArcadeTheme.setTheme('dark');
+        }
       });
 
       bar.appendChild(chimeBtn);
       bar.appendChild(muteBtn);
+      bar.appendChild(themeSelect);
       bar.appendChild(hideBtn);
       document.body.appendChild(bar);
       updateControlsUI();
@@ -910,7 +1008,7 @@
 
   function ensureStylesheetLoaded() {
     if (typeof document === 'undefined' || !document.head) return;
-    const href = 'features/christmas-special_DebasmitaBose0/feature.css?v=20261225e';
+    const href = 'features/christmas-special_DebasmitaBose0/feature.css?v=20261225f';
     if (!document.querySelector(`link[href="${href}"]`)) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';

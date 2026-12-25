@@ -491,7 +491,24 @@
     if (themeKey === 'solarized-dark' || themeKey === 'solarized_cyber_dark') {
       return applySolarizedMode('dark', persist);
     }
+    clearSeasonalIfPersisting(persist);
     toggleHorizonGrid(false);
+    if (typeof document !== 'undefined' && document.documentElement) {
+      const rootEl = document.documentElement;
+      const baseMode = themeKey === 'light' || themeKey === 'daylight_accessible' ? 'light' : 'dark';
+      rootEl.setAttribute('data-theme', baseMode);
+      rootEl.removeAttribute('data-dmg-ghosting');
+      rootEl.classList.remove('dmg-ghosting-active');
+      ['--bg-main', '--bg-card', '--accent-primary', '--accent-secondary', '--text-primary', '--border-focus'].forEach((prop) => {
+        rootEl.style.removeProperty(prop);
+      });
+    }
+    if (persist && typeof localStorage !== 'undefined') {
+      try {
+        localStorage.removeItem(STORAGE_KEY_ACTIVE_THEME);
+        localStorage.removeItem(STORAGE_KEY_THEME);
+      } catch (_) {}
+    }
     return null;
   }
 

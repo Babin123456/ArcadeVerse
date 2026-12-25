@@ -8274,6 +8274,77 @@ body.modal-pseudo-fullscreen-active #game-frame {
   transform: translateX(-2px);
 }
 
+.av-top-theme-pill {
+  position: fixed;
+  top: 74px;
+  left: 14px;
+  z-index: 955;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-surface-elevated, rgba(15, 23, 42, 0.94));
+  border: 1px solid var(--border-medium, rgba(148, 163, 184, 0.35));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.av-top-theme-select {
+  border: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.28));
+  border-radius: 999px;
+  padding: 0.26rem 0.5rem;
+  background: var(--bg-surface, #0f172a);
+  color: var(--text-primary, #f8fafc);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.av-top-theme-xmas-btn {
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  border-radius: 999px;
+  padding: 0.26rem 0.6rem;
+  background: rgba(6, 78, 59, 0.85);
+  color: #fde68a;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.av-top-theme-xmas-btn:hover {
+  border-color: #fbbf24;
+  background: rgba(6, 95, 70, 0.95);
+  color: #ffffff;
+}
+
+[data-theme="light"] .av-top-theme-pill {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="light"] .av-top-theme-select {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+@media (max-width: 480px) {
+  .av-top-theme-pill {
+    top: 64px;
+    left: 8px;
+    max-width: calc(100vw - 16px);
+  }
+}
+
+html.av-top-bar-active .hero-section {
+  padding-top: 8.2rem;
+}
+
+@media (max-width: 480px) {
+  html.av-top-bar-active .hero-section {
+    padding-top: 7.2rem;
+  }
+}
+
 .av-page-back-btn:focus-visible {
   outline: 2px solid var(--accent-primary, #3b82f6);
   outline-offset: 2px;
