@@ -13954,5 +13954,65 @@
     "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/kinetic-loom_babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5754",
     "published_at": "2026-12-25T16:30:35.900Z"
+  },
+  {
+    "number": 5755,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/kite-reel_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5755",
+    "published_at": "2026-12-25T16:33:02.502Z"
+  },
+  {
+    "number": 5756,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/klystron-radar_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5756",
+    "published_at": "2026-12-25T16:33:08.076Z"
+  },
+  {
+    "number": 5757,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lantern-slide_pratikadamas",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5757",
+    "published_at": "2026-12-25T16:33:13.621Z"
+  },
+  {
+    "number": 5758,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lathe-turner_pratikadamas",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5758",
+    "published_at": "2026-12-25T16:33:19.233Z"
+  },
+  {
+    "number": 5759,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lehr-anneal_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5759",
+    "published_at": "2026-12-25T16:33:24.792Z"
+  },
+  {
+    "number": 5760,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lens-grinder_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5760",
+    "published_at": "2026-12-25T16:33:30.331Z"
+  },
+  {
+    "number": 5761,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lidar-bathymetry_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5761",
+    "published_at": "2026-12-25T16:33:35.901Z"
+  },
+  {
+    "number": 5762,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lighthouse-lens_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5762",
+    "published_at": "2026-12-25T16:33:41.441Z"
+  },
+  {
+    "number": 5763,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lime-slaker_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5763",
+    "published_at": "2026-12-25T16:33:47.075Z"
+  },
+  {
+    "number": 5764,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lineman-grid_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5764",
+    "published_at": "2026-12-25T16:33:52.640Z"
   }
 ]
