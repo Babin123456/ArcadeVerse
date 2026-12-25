@@ -12814,5 +12814,65 @@
     "title": "[Fix/Footer]: Fix Light-Mode & Custom-Theme Contrast on Footer Headings and Admin Strip",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5563",
     "published_at": "2026-12-25T09:50:56.166Z"
+  },
+  {
+    "number": 5564,
+    "title": "[Fix/Footer]: Mobile Touch Targets, Tablet 2-Column Grid Balance & Mobile Dock Bottom Clearance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5564",
+    "published_at": "2026-12-25T09:51:37.448Z"
+  },
+  {
+    "number": 5565,
+    "title": "[Fix/Navbar]: Point Navbar 'Contributor Guide' Links to Local contributing.html Consistently Across All Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5565",
+    "published_at": "2026-12-25T09:51:43.012Z"
+  },
+  {
+    "number": 5566,
+    "title": "[Fix/Navbar]: Unify Theme Studio Palette Persistence & Feature Scripts Across FAQs, Contributing, Legal & 404 Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5566",
+    "published_at": "2026-12-25T09:51:48.531Z"
+  },
+  {
+    "number": 5567,
+    "title": "[Fix/Navbar]: Fix Laptop Viewport (1281px–1440px) Nav Spacing & Action Pill Crowding",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5567",
+    "published_at": "2026-12-25T09:51:54.034Z"
+  },
+  {
+    "number": 5568,
+    "title": "[Fix/Navbar]: Auto-Close Mobile Nav Drawer Above 1280px Resize & Synchronize Active Route Highlights",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5568",
+    "published_at": "2026-12-25T09:51:59.591Z"
+  },
+  {
+    "number": 5569,
+    "title": "[Enhancement/Navbar]: Add Global Skip-Link Polish, Keyboard Shortcut Help Button & Consistent Subpage Navbar Actions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5569",
+    "published_at": "2026-12-25T09:52:05.143Z"
+  },
+  {
+    "number": 5570,
+    "title": "[Enhancement/Layout]: Eliminate Horizontal Overflow & Long Code/URL Blowouts on 320px–390px Mobile Screens",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5570",
+    "published_at": "2026-12-25T09:52:10.706Z"
+  },
+  {
+    "number": 5571,
+    "title": "[Enhancement/Layout]: Upgrade docs.html Tablet/Mobile Sidebar TOC Drawer & Scrollable Spec Table Framing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5571",
+    "published_at": "2026-12-25T09:52:16.253Z"
+  },
+  {
+    "number": 5572,
+    "title": "[Enhancement/Layout]: Balanced 2-Column Tablet Grid (768px–1024px) for Game Grid, Feature Labs & Admin Overview",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5572",
+    "published_at": "2026-12-25T09:52:21.771Z"
+  },
+  {
+    "number": 5573,
+    "title": "[Enhancement/Layout]: Short-Viewport & Mobile Landscape Orientation Adaptation Across Modals and Hero",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5573",
+    "published_at": "2026-12-25T09:52:27.286Z"
   }
 ]
