@@ -63,6 +63,7 @@
   transform: rotateY(0deg);
   transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
   overflow: hidden;
+  z-index: 2;
   animation: avCardEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -195,6 +196,18 @@ body.arcade-reduced-motion .game-card-front::after {
 /* =========================================================================
    CARD REVERSE FACE: CYBERPUNK BLUEPRINT LAYOUT
    ========================================================================= */
+
+.game-card:not(.is-flipped) .game-card-back {
+  pointer-events: none;
+}
+
+.game-card.is-flipped .game-card-front {
+  pointer-events: none;
+}
+
+.game-card.is-flipped .game-card-back {
+  pointer-events: auto;
+}
 
 .game-card-back {
   position: absolute;
