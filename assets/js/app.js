@@ -1544,6 +1544,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const safeGameId = escapeAttr(game.id);
     const safeTitle = escapeHTML(game.title);
     const safeCategory = escapeHTML(game.category);
+    const rawCatSlug = String(game.category || "arcade").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "arcade";
+    const isHalloween = isHalloweenGame(game);
+    card.setAttribute("data-category-theme", isHalloween ? "halloween" : rawCatSlug);
     const safeDesc = escapeHTML(game.description || "");
     const safeAuthor = escapeHTML(game.author || game.github || "Contributor");
     const safeGithub = escapeHTML(game.github || game.author || "Contributor");
@@ -1557,7 +1560,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const displayScore = userRating ? Number(userRating).toFixed(1) : (game.stars ? (game.stars / 10).toFixed(1) : "5.0");
     const currentStar = userRating || Math.min(5, Math.max(1, Math.round((game.stars || 25) / 10)));
 
-    const isHalloween = isHalloweenGame(game);
     const halloweenBadgeHtml = isHalloween ? `
       <span class="badge-halloween-special" title="Halloween Special Games">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -8332,5 +8334,393 @@ document.addEventListener("DOMContentLoaded", () => {
           : false;
       },
     };
+  }
+})();
+
+/* Interactive Visual Graphics Engine: Hero Perspective Grid + Particle Canvas, 3D Card Tilt & Scroll Reveals */
+(function initVisualGraphicsEngine() {
+  "use strict";
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+
+  function isReducedMotionActive() {
+    if (document.documentElement.classList.contains("a11y-reduced-motion")) return true;
+    if (document.body && document.body.classList.contains("arcade-reduced-motion")) return true;
+    return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function hexOrCssToRgb(colorStr, fallbackRgb) {
+    const raw = String(colorStr || "").trim();
+    if (!raw) return fallbackRgb;
+    if (raw.startsWith("#")) {
+      let hex = raw.slice(1);
+      if (hex.length === 3) {
+        hex = hex.split("").map((c) => c + c).join("");
+      }
+      if (hex.length === 6) {
+        const n = parseInt(hex, 16);
+        if (!Number.isNaN(n)) {
+          return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        }
+      }
+    }
+    const rgbMatch = raw.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+    if (rgbMatch) {
+      return [Number(rgbMatch[1]), Number(rgbMatch[2]), Number(rgbMatch[3])];
+    }
+    return fallbackRgb;
+  }
+
+  function initHeroAmbientCanvas() {
+    const hero = document.querySelector(".hero-section");
+    if (!hero || document.getElementById("av-hero-ambient-canvas")) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "av-hero-ambient-canvas";
+    canvas.className = "av-hero-ambient-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    hero.insertBefore(canvas, hero.firstChild);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = 0;
+    let heroVisible = true;
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let gridPhase = 0;
+    let lastTime = 0;
+
+    let primaryRgb = [59, 130, 246];
+    let secondaryRgb = [99, 102, 241];
+    let isLightTheme = false;
+    let isSeasonalXmas = false;
+
+    const PARTICLE_COUNT = 36;
+    const particles = new Array(PARTICLE_COUNT);
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      particles[i] = {
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00028,
+        vy: -(0.00018 + Math.random() * 0.00038),
+        size: 1.4 + Math.random() * 2.4,
+        alpha: 0.25 + Math.random() * 0.55,
+        tone: i % 2,
+        phase: Math.random() * Math.PI * 2,
+      };
+    }
+
+    function syncThemeColors() {
+      const root = document.documentElement;
+      const cs = getComputedStyle(root);
+      primaryRgb = hexOrCssToRgb(cs.getPropertyValue("--accent-primary"), [59, 130, 246]);
+      secondaryRgb = hexOrCssToRgb(cs.getPropertyValue("--accent-secondary"), [99, 102, 241]);
+      isLightTheme = root.getAttribute("data-theme") === "light";
+      isSeasonalXmas = root.getAttribute("data-seasonal") === "christmas" || root.classList.contains("theme-christmas-special");
+    }
+
+    function resizeCanvas() {
+      const rect = hero.getBoundingClientRect();
+      width = Math.max(320, Math.round(rect.width || window.innerWidth));
+      height = Math.max(360, Math.round(rect.height || 520));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function shouldAnimate() {
+      if (isReducedMotionActive() || document.hidden || !heroVisible) return false;
+      const modal = document.getElementById("game-modal");
+      if (modal && modal.classList.contains("active")) return false;
+      if (document.body && document.body.classList.contains("modal-open")) return false;
+      return true;
+    }
+
+    function drawFrame(now) {
+      rafId = 0;
+      if (!shouldAnimate()) return;
+
+      const dt = lastTime ? Math.min(48, now - lastTime) : 16;
+      lastTime = now;
+      gridPhase = (gridPhase + dt * 0.00055) % 1;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const intensity = isSeasonalXmas ? 0.35 : (isLightTheme ? 0.55 : 1);
+      const [r1, g1, b1] = primaryRgb;
+      const [r2, g2, b2] = secondaryRgb;
+
+      // 1. Subtle Cyber Perspective Horizon Floor (lower 40% of Hero)
+      const horizonY = Math.round(height * 0.62);
+      const bottomY = height;
+      const vanishX = width * 0.5;
+      const numRays = width < 640 ? 10 : 18;
+      const spreadHalf = width * 1.15;
+
+      const horizonGlow = ctx.createLinearGradient(0, horizonY - 40, 0, horizonY + 90);
+      horizonGlow.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, 0)`);
+      horizonGlow.addColorStop(0.45, `rgba(${r1}, ${g1}, ${b1}, ${(0.12 * intensity).toFixed(3)})`);
+      horizonGlow.addColorStop(1, `rgba(${r2}, ${g2}, ${b2}, 0)`);
+      ctx.fillStyle = horizonGlow;
+      ctx.fillRect(0, horizonY - 40, width, 130);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, horizonY, width, bottomY - horizonY);
+      ctx.clip();
+
+      ctx.lineWidth = 1;
+      for (let i = -numRays / 2; i <= numRays / 2; i++) {
+        const ratio = i / (numRays / 2);
+        ctx.strokeStyle = `rgba(${r1}, ${g1}, ${b1}, ${(0.16 * intensity * (1 - Math.abs(ratio) * 0.45)).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(vanishX + ratio * (width * 0.14), horizonY);
+        ctx.lineTo(vanishX + ratio * spreadHalf, bottomY);
+        ctx.stroke();
+      }
+
+      const rowCount = 7;
+      for (let r = 0; r < rowCount; r++) {
+        const t = (r + gridPhase) / rowCount;
+        const easedT = t * t;
+        const yPos = horizonY + easedT * (bottomY - horizonY);
+        const alpha = (0.04 + easedT * 0.18) * intensity;
+        ctx.strokeStyle = `rgba(${r2}, ${g2}, ${b2}, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(0, yPos);
+        ctx.lineTo(width, yPos);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 2. Ambient Floating Energy Particles & Cursor Constellation Tethers
+      const hasPointer = pointerX >= 0 && pointerY >= 0 && pointerX <= width && pointerY <= height;
+      const tetherRadius = 155;
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.phase += dt * 0.002;
+        if (p.y < -0.04) p.y = 1.04;
+        if (p.x < -0.03) p.x = 1.03;
+        if (p.x > 1.03) p.x = -0.03;
+
+        const px = p.x * width;
+        const py = p.y * height;
+        const pulse = 0.65 + 0.35 * Math.sin(p.phase);
+        const rgb = p.tone === 0 ? primaryRgb : secondaryRgb;
+        const a = p.alpha * pulse * intensity;
+
+        ctx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (hasPointer) {
+          const dx = pointerX - px;
+          const dy = pointerY - py;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < tetherRadius * tetherRadius) {
+            const linkAlpha = (1 - Math.sqrt(distSq) / tetherRadius) * 0.28 * intensity;
+            ctx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${linkAlpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(pointerX, pointerY);
+            ctx.stroke();
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(drawFrame);
+    }
+
+    function scheduleLoop() {
+      if (!rafId && shouldAnimate()) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(drawFrame);
+      } else if (!shouldAnimate()) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        ctx.clearRect(0, 0, width, height);
+      }
+    }
+
+    syncThemeColors();
+    resizeCanvas();
+
+    hero.addEventListener("pointermove", (e) => {
+      const rect = hero.getBoundingClientRect();
+      pointerX = e.clientX - rect.left;
+      pointerY = e.clientY - rect.top;
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      pointerX = -9999;
+      pointerY = -9999;
+    }, { passive: true });
+
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeCanvas();
+        scheduleLoop();
+      }, 90);
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", scheduleLoop);
+    window.addEventListener("arcadeverse:reduced-motion-changed", scheduleLoop);
+    window.addEventListener("arcadeverse:christmas-changed", () => {
+      syncThemeColors();
+      scheduleLoop();
+    });
+    window.addEventListener("arcadeverse:game-launched", scheduleLoop);
+    window.addEventListener("arcadeverse:game-closed", scheduleLoop);
+
+    const themeObserver = new MutationObserver(() => {
+      syncThemeColors();
+      scheduleLoop();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "data-seasonal", "class", "style"],
+    });
+
+    if (typeof IntersectionObserver === "function") {
+      const io = new IntersectionObserver((entries) => {
+        heroVisible = entries.some((entry) => entry.isIntersecting);
+        scheduleLoop();
+      }, { threshold: 0.05 });
+      io.observe(hero);
+    }
+
+    scheduleLoop();
+  }
+
+  function initCardTiltAndGlare() {
+    const grid = document.getElementById("games-grid");
+    if (!grid) return;
+    const finePointer = typeof window.matchMedia === "function" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!finePointer) return;
+
+    let activeCard = null;
+    let tiltRaf = 0;
+    let pendingEvent = null;
+
+    function resetCard(card) {
+      if (!card) return;
+      card.style.removeProperty("--av-tilt-x");
+      card.style.removeProperty("--av-tilt-y");
+      card.style.removeProperty("--av-glare-x");
+      card.style.removeProperty("--av-glare-y");
+    }
+
+    function applyTilt() {
+      tiltRaf = 0;
+      const ev = pendingEvent;
+      pendingEvent = null;
+      if (!ev || isReducedMotionActive() || grid.classList.contains("view-list")) {
+        if (activeCard) {
+          resetCard(activeCard);
+          activeCard = null;
+        }
+        return;
+      }
+
+      const card = ev.target && ev.target.closest ? ev.target.closest(".game-card") : null;
+      if (activeCard && activeCard !== card) {
+        resetCard(activeCard);
+        activeCard = null;
+      }
+      if (!card || card.classList.contains("is-flipped")) {
+        if (card) resetCard(card);
+        return;
+      }
+
+      activeCard = card;
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const nx = Math.max(-0.5, Math.min(0.5, (ev.clientX - rect.left) / rect.width - 0.5));
+      const ny = Math.max(-0.5, Math.min(0.5, (ev.clientY - rect.top) / rect.height - 0.5));
+
+      card.style.setProperty("--av-tilt-x", `${(-ny * 6.5).toFixed(2)}deg`);
+      card.style.setProperty("--av-tilt-y", `${(nx * 7.5).toFixed(2)}deg`);
+      card.style.setProperty("--av-glare-x", `${((nx + 0.5) * 100).toFixed(1)}%`);
+      card.style.setProperty("--av-glare-y", `${((ny + 0.5) * 100).toFixed(1)}%`);
+    }
+
+    grid.addEventListener("pointermove", (e) => {
+      pendingEvent = e;
+      if (!tiltRaf) {
+        tiltRaf = requestAnimationFrame(applyTilt);
+      }
+    }, { passive: true });
+
+    grid.addEventListener("pointerleave", () => {
+      pendingEvent = null;
+      if (activeCard) {
+        resetCard(activeCard);
+        activeCard = null;
+      }
+    }, { passive: true });
+
+    grid.addEventListener("pointerout", (e) => {
+      if (activeCard && (!e.relatedTarget || !activeCard.contains(e.relatedTarget))) {
+        resetCard(activeCard);
+        activeCard = null;
+      }
+    }, { passive: true });
+  }
+
+  function initScrollReveal() {
+    const selectors = [
+      ".daily-challenge-section",
+      ".games-section-header",
+      ".footer-admin-strip",
+    ];
+    const nodes = [];
+    selectors.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => nodes.push(el));
+    });
+    if (!nodes.length) return;
+
+    if (isReducedMotionActive() || typeof IntersectionObserver !== "function") {
+      nodes.forEach((el) => el.classList.add("av-revealed"));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("av-revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+    nodes.forEach((el) => {
+      el.classList.add("av-reveal");
+      observer.observe(el);
+    });
+  }
+
+  function boot() {
+    initHeroAmbientCanvas();
+    initCardTiltAndGlare();
+    initScrollReveal();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
   }
 })();

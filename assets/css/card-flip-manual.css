@@ -53,6 +53,7 @@
 
 /* Front Face Base */
 .game-card-front {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--bg-surface, #111625);
@@ -62,12 +63,85 @@
   -webkit-transform: rotateY(0deg);
   transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
   overflow: hidden;
+  animation: avCardEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.game-card-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    280px circle at var(--av-glare-x, 50%) var(--av-glare-y, 35%),
+    rgba(255, 255, 255, 0.14),
+    rgba(56, 189, 248, 0.06) 35%,
+    transparent 70%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .game-card:not(.is-flipped):hover .game-card-inner {
+    -webkit-transform: translateY(-6px) rotateX(var(--av-tilt-x, 0deg)) rotateY(var(--av-tilt-y, 0deg));
+    transform: translateY(-6px) rotateX(var(--av-tilt-x, 0deg)) rotateY(var(--av-tilt-y, 0deg));
+    transition: transform 0.14s ease-out;
+  }
+
+  .game-card:not(.is-flipped):hover .game-card-front::after {
+    opacity: 1;
+  }
 }
 
 .game-card:hover .game-card-front {
-  border-color: var(--border-medium, rgba(255, 255, 255, 0.18));
-  box-shadow: var(--shadow-lg, 0 10px 25px -5px rgba(0, 0, 0, 0.5));
+  border-color: var(--cat-border, var(--border-medium, rgba(96, 165, 250, 0.38)));
+  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.55), 0 0 24px -6px var(--cat-glow, rgba(59, 130, 246, 0.28));
   background: var(--bg-surface-elevated, #161c2e);
+}
+
+#games-grid.view-list .game-card-front {
+  animation: none;
+}
+
+#games-grid.view-list .game-card-front::after {
+  display: none;
+}
+
+@keyframes avCardEnter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card-front {
+    animation: none !important;
+  }
+  .game-card:not(.is-flipped):hover .game-card-inner {
+    transform: none !important;
+  }
+  .game-card-front::after {
+    display: none !important;
+  }
+}
+
+html.a11y-reduced-motion .game-card-front,
+body.arcade-reduced-motion .game-card-front {
+  animation: none !important;
+}
+
+html.a11y-reduced-motion .game-card:not(.is-flipped):hover .game-card-inner,
+body.arcade-reduced-motion .game-card:not(.is-flipped):hover .game-card-inner {
+  transform: none !important;
+}
+
+html.a11y-reduced-motion .game-card-front::after,
+body.arcade-reduced-motion .game-card-front::after {
+  display: none !important;
 }
 
 /* =========================================================================

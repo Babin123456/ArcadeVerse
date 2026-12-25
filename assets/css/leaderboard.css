@@ -33,12 +33,11 @@
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 0.18s ease, transform 0.18s ease;
-  max-width: 290px;
   max-width: min(290px, calc(100vw - 20px));
   width: max-content;
   background: rgba(13, 17, 28, 0.96);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid rgba(56, 189, 248, 0.4);
   border-radius: 8px;
   padding: 0.6rem 0.85rem;
@@ -186,8 +185,8 @@
   position: absolute;
   inset: 0;
   background: rgba(5, 7, 15, 0.85);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 .badge-legend-modal-window {
