@@ -12874,5 +12874,65 @@
     "title": "[Enhancement/Layout]: Short-Viewport & Mobile Landscape Orientation Adaptation Across Modals and Hero",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5573",
     "published_at": "2026-12-25T09:52:27.286Z"
+  },
+  {
+    "number": 5574,
+    "title": "[Enhancement/Layout]: Enforce 44px Minimum Touch Targets & Ergonomic Wrapping Across Category Pills & A-Z Jump Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5574",
+    "published_at": "2026-12-25T09:57:17.659Z"
+  },
+  {
+    "number": 5575,
+    "title": "[Enhancement/Layout]: Improve Reading Measure, Accordion Spacing & Card Balance Across FAQ, Contributing & Legal Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5575",
+    "published_at": "2026-12-25T09:57:23.224Z"
+  },
+  {
+    "number": 5576,
+    "title": "[Enhancement/UI]: Upgrade Game Cards with Crisp Glass Surface Depth, Category Accent Border & Smooth Hover Lift",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5576",
+    "published_at": "2026-12-25T09:57:28.822Z"
+  },
+  {
+    "number": 5577,
+    "title": "[Enhancement/UI]: GPU-Composited Spring Transitions & Backdrop Blur Polish for All Site Modals & Drawers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5577",
+    "published_at": "2026-12-25T09:57:34.373Z"
+  },
+  {
+    "number": 5578,
+    "title": "[Enhancement/Animation]: Micro-Interactive Filter Pills, Tactile Button Press States & Search Focus Beam",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5578",
+    "published_at": "2026-12-25T09:57:39.929Z"
+  },
+  {
+    "number": 5579,
+    "title": "[Enhancement/UI]: Normalize Hardcoded Hex Colors in Component Stylesheets to Semantic Theme Variables",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5579",
+    "published_at": "2026-12-25T09:57:45.428Z"
+  },
+  {
+    "number": 5580,
+    "title": "[Enhancement/UI]: Coordinated Staggered Reveal Animations for Hub Sections, Hero Badges & FAQ Cards",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5580",
+    "published_at": "2026-12-25T09:57:50.945Z"
+  },
+  {
+    "number": 5581,
+    "title": "[Enhancement/UI]: Transform 404.html Into a Theme-Synced Retro 'Lost Cartridge' Recovery Hub",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5581",
+    "published_at": "2026-12-25T09:57:56.532Z"
+  },
+  {
+    "number": 5582,
+    "title": "[Enhancement/GameLoader]: Make In-Modal #game-loader-skeleton Theme-Aware with Game Title & Launch Progress Telemetry",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5582",
+    "published_at": "2026-12-25T09:58:02.133Z"
+  },
+  {
+    "number": 5583,
+    "title": "[Fix/GameLoader]: Remove Duplicate buildIsolatedGameUrl Function & Guard Fast Game-Switch Listener Races in app.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5583",
+    "published_at": "2026-12-25T09:58:07.669Z"
   }
 ]
