@@ -4550,6 +4550,27 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "glasshouse-keeper_hrshjswniii",
+    "title": "Glasshouse Keeper: Biome in Balance",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "A greenhouse ecosystem puzzle about arranging plant species, managing light and moisture, and adapting a garden to changing seasons.",
+    "author": "Harsh Jaiswani",
+    "github": "hrshjswniii",
+    "role": "Arcade Developer",
+    "path": "games/glasshouse-keeper_hrshjswniii/index.html",
+    "tags": [
+      "strategy",
+      "puzzle",
+      "ecosystem",
+      "garden",
+      "simulation",
+      "climate"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "glider-winch",
     "title": "Glider Winch",
     "category": "Simulation",
@@ -9694,6 +9715,23 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "sluice-lock",
+    "title": "Sluice Lock",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Multi-reservoir canal gate balancing, hydraulic flow equalization and barge routing puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/sluice-lock_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
+  },
+  {
     "id": "sluice-lockage_Babin123456",
     "title": "Sluice Lockage",
     "category": "Strategy",
@@ -9712,23 +9750,6 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": false
-  },
-  {
-    "id": "sluice-lock",
-    "title": "Sluice Lock",
-    "category": "Puzzle",
-    "lucideIcon": "gamepad-2",
-    "description": "Multi-reservoir canal gate balancing, hydraulic flow equalization and barge routing puzzle.",
-    "author": "Babin Bid",
-    "github": "Babin123456",
-    "role": "Arcade Developer",
-    "path": "games/sluice-lock_babin/index.html",
-    "tags": [
-      "Arcade"
-    ],
-    "stars": 25,
-    "featured": false,
-    "difficulty": "Medium"
   },
   {
     "id": "sluice-placer_Babin123456",
@@ -14029,7 +14050,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1622,
+    "commits": 1741,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 7,
@@ -14049,7 +14070,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2119,
+    "commits": 2194,
     "gamesCount": 501,
     "mechanicsBonus": 2,
     "platformPRs": 104,
@@ -14564,7 +14585,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "pratikadamas",
     "avatarInitial": "P",
     "role": "Contributor (NSOC '26)",
-    "commits": 393,
+    "commits": 408,
     "gamesCount": 30,
     "mechanicsBonus": 0,
     "platformPRs": 101,
@@ -14715,7 +14736,7 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "H",
     "role": "Active Contributor (NSOC '26)",
     "commits": 51,
-    "gamesCount": 8,
+    "gamesCount": 9,
     "mechanicsBonus": 0,
     "platformPRs": 2,
     "qualityPRs": 1,
@@ -14725,6 +14746,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Cyber Grapple: Neon Chasm Swinger",
       "Cyber Logic Gates: Boolean Circuit Forge",
       "Cyber Typer: Terminal Hacker",
+      "Glasshouse Keeper: Biome in Balance",
       "Micro-Sculptor",
       "Protocol Rogue: Cyberdeck Tactics",
       "Signal Cartographer: The Living Circuit",
@@ -14917,36 +14939,6 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "N",
     "role": "Contributor (NSOC '26)",
     "commits": 4,
-    "gamesCount": 0,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Quality & Platform Contribution"
-    ]
-  },
-  {
-    "name": "sutanjoybhattacharjee",
-    "github": "sutanjoybhattacharjee",
-    "avatarInitial": "S",
-    "role": "Contributor (NSOC '26)",
-    "commits": 2,
-    "gamesCount": 0,
-    "mechanicsBonus": 0,
-    "platformPRs": 0,
-    "qualityPRs": 0,
-    "bonusPts": 0,
-    "contributions": [
-      "Quality & Platform Contribution"
-    ]
-  },
-  {
-    "name": "sutanjoyb",
-    "github": "sutanjoyb",
-    "avatarInitial": "S",
-    "role": "Contributor (NSOC '26)",
-    "commits": 2,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,
