@@ -13060,5 +13060,59 @@
     "title": "[New Game]: 'Volt Mosaic' — Circuit Topology Relay & Capacitor Overload Strategy Game",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5604",
     "published_at": "2026-12-25T13:23:51.287Z"
+  },
+  {
+    "number": 5605,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/apogee-kick_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5605",
+    "published_at": "2026-12-25T13:24:32.358Z"
+  },
+  {
+    "number": 5606,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/aqueduct-siphon_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5606",
+    "published_at": "2026-12-25T13:24:37.940Z"
+  },
+  {
+    "number": 5607,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/arch-keystone_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5607",
+    "published_at": "2026-12-25T13:24:43.527Z"
+  },
+  {
+    "number": 5608,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/archimedes-screw_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5608",
+    "published_at": "2026-12-25T13:24:49.027Z"
+  },
+  {
+    "number": 5609,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/ashlar-vault_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5609",
+    "published_at": "2026-12-25T13:24:54.623Z"
+  },
+  {
+    "number": 5610,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/astrolabe-navigator_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5610",
+    "published_at": "2026-12-25T13:25:00.235Z"
+  },
+  {
+    "number": 5611,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/autogyro-mail_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5611",
+    "published_at": "2026-12-25T13:25:05.748Z"
+  },
+  {
+    "number": 5612,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bale-stitcher_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5612",
+    "published_at": "2026-12-25T13:25:11.278Z"
+  },
+  {
+    "number": 5613,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/ballast-trim_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5613",
+    "published_at": "2026-12-25T13:25:16.798Z"
   }
 ]
