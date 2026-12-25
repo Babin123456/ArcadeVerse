@@ -261,24 +261,170 @@
       }
     }
 
-    // Back to Top Button Engine
+    // Smart Scroll Button Engine: Down arrow while scrolling down -> Up arrow at footer
     const backToTopBtn = document.getElementById("back-to-top-btn");
     if (backToTopBtn) {
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 300) {
-          backToTopBtn.classList.add("visible");
-        } else {
-          backToTopBtn.classList.remove("visible");
+      const docsContentEl = document.querySelector(".docs-content");
+      const docsScrollContainer =
+        docsContentEl && docsContentEl.scrollHeight - docsContentEl.clientHeight > 60
+          ? docsContentEl
+          : document.querySelector(".docs-content-pane") || docsContentEl;
+      const footerEl = document.querySelector("footer.footer, footer, .footer");
+
+      const isReducedScrollMotion = () => {
+        try {
+          return (
+            document.documentElement.classList.contains("a11y-reduced-motion") ||
+            (typeof window.matchMedia === "function" &&
+              window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+          );
+        } catch (_) {
+          return false;
         }
-      }, { passive: true });
+      };
+
+      const syncScrollArrowState = () => {
+        const winY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        const paneY = docsScrollContainer ? docsScrollContainer.scrollTop || 0 : 0;
+        const usePane =
+          Boolean(docsScrollContainer) &&
+          docsScrollContainer.scrollHeight - docsScrollContainer.clientHeight > 60 &&
+          winY <= 120;
+
+        const scrolled = winY > 120 || paneY > 120;
+        if (!scrolled) {
+          backToTopBtn.classList.remove("visible", "is-scroll-down");
+          backToTopBtn.style.display = "";
+          backToTopBtn.setAttribute("aria-label", "Scroll down");
+          backToTopBtn.setAttribute("title", "Scroll to footer");
+          return;
+        }
+
+        let atFooter = false;
+        if (usePane && docsScrollContainer) {
+          atFooter =
+            docsScrollContainer.scrollTop + docsScrollContainer.clientHeight >=
+            docsScrollContainer.scrollHeight - 140;
+        } else {
+          const docHeight = Math.max(
+            document.documentElement.scrollHeight || 0,
+            document.body ? document.body.scrollHeight : 0
+          );
+          const nearBottom = winY + window.innerHeight >= docHeight - 140;
+          const footerVisible = footerEl
+            ? footerEl.getBoundingClientRect().top <= window.innerHeight - 80
+            : false;
+          atFooter = nearBottom || footerVisible;
+        }
+
+        backToTopBtn.classList.add("visible");
+        if (docsContentEl) backToTopBtn.style.display = "flex";
+
+        if (atFooter) {
+          backToTopBtn.classList.remove("is-scroll-down");
+          backToTopBtn.setAttribute("aria-label", "Back to top");
+          backToTopBtn.setAttribute("title", "Back to top");
+        } else {
+          backToTopBtn.classList.add("is-scroll-down");
+          backToTopBtn.setAttribute("aria-label", "Scroll to bottom");
+          backToTopBtn.setAttribute("title", "Scroll to footer");
+        }
+      };
+
+      window.addEventListener("scroll", syncScrollArrowState, { passive: true });
+      window.addEventListener("resize", syncScrollArrowState, { passive: true });
+      if (docsScrollContainer) {
+        docsScrollContainer.addEventListener("scroll", syncScrollArrowState, { passive: true });
+      }
+      if (docsContentEl && docsContentEl !== docsScrollContainer) {
+        docsContentEl.addEventListener("scroll", syncScrollArrowState, { passive: true });
+      }
 
       backToTopBtn.addEventListener("click", () => {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
+        const behavior = isReducedScrollMotion() ? "auto" : "smooth";
+        const winY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        const usePane =
+          Boolean(docsScrollContainer) &&
+          docsScrollContainer.scrollHeight - docsScrollContainer.clientHeight > 60 &&
+          winY <= 120;
+
+        if (backToTopBtn.classList.contains("is-scroll-down")) {
+          if (usePane && docsScrollContainer) {
+            docsScrollContainer.scrollTo({
+              top: Math.max(0, docsScrollContainer.scrollHeight - docsScrollContainer.clientHeight),
+              behavior
+            });
+          } else if (footerEl) {
+            const footerBottom = footerEl.getBoundingClientRect().bottom + winY;
+            window.scrollTo({
+              top: Math.max(0, footerBottom - window.innerHeight),
+              behavior
+            });
+          } else {
+            const docHeight = Math.max(
+              document.documentElement.scrollHeight || 0,
+              document.body ? document.body.scrollHeight : 0
+            );
+            window.scrollTo({
+              top: Math.max(0, docHeight - window.innerHeight),
+              behavior
+            });
+          }
+        } else {
+          if (docsScrollContainer && docsScrollContainer.scrollTop > 0) {
+            docsScrollContainer.scrollTo({ top: 0, behavior });
+          }
+          if (docsContentEl && docsContentEl !== docsScrollContainer && docsContentEl.scrollTop > 0) {
+            docsContentEl.scrollTo({ top: 0, behavior });
+          }
+          if (winY > 0) {
+            window.scrollTo({ top: 0, behavior });
+          }
+        }
       });
+
+      backToTopBtn.__avSyncScrollArrow = syncScrollArrowState;
+      syncScrollArrowState();
     }
+
+    // Back navigation button on non-home subpages (supports standalone PWA & multi-page navigation)
+    (function injectSubpageBackButton() {
+      const pathFile = ((window.location.pathname || "").split("/").pop() || "index.html").toLowerCase();
+      if (pathFile === "index.html" || pathFile === "") return;
+      if (document.getElementById("av-page-back-btn")) return;
+
+      const host =
+        document.querySelector(".docs-hero-panel") ||
+        document.querySelector("#main-content .page-hero") ||
+        document.querySelector(".page-container > .section-header") ||
+        document.getElementById("main-content") ||
+        document.querySelector("main");
+      if (!host) return;
+
+      const wrap = document.createElement("div");
+      wrap.className = "av-back-nav-wrap";
+
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.id = "av-page-back-btn";
+      backBtn.className = "av-page-back-btn";
+      backBtn.setAttribute("aria-label", "Go back to previous page");
+      backBtn.innerHTML =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Back</span>';
+
+      backBtn.addEventListener("click", () => {
+        try {
+          if (window.history.length > 1 && document.referrer && new URL(document.referrer).origin === window.location.origin) {
+            window.history.back();
+            return;
+          }
+        } catch (_) {}
+        window.location.href = "index.html";
+      });
+
+      wrap.appendChild(backBtn);
+      host.insertBefore(wrap, host.firstChild);
+    })();
 
     // Ensure active navbar pill matches the current active page
     const currentPath = (window.location.pathname || "").toLowerCase();
@@ -648,15 +794,9 @@
   const pane = document.querySelector(".docs-content");
   if (!btn || !pane) return;
   function syncVisibility() {
-    const scrolled = (window.scrollY || 0) > 280 || (pane.scrollTop || 0) > 280;
-    btn.classList.toggle("visible", scrolled);
-    btn.style.display = scrolled ? "flex" : "";
+    if (typeof btn.__avSyncScrollArrow === "function") {
+      btn.__avSyncScrollArrow();
+    }
   }
-  pane.addEventListener("scroll", syncVisibility, { passive: true });
-  window.addEventListener("scroll", syncVisibility, { passive: true });
-  btn.addEventListener("click", function () {
-    if (pane.scrollTop > 0) pane.scrollTo({ top: 0, behavior: "smooth" });
-    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-  syncVisibility();
+  if (typeof pane.scrollTop === "number") syncVisibility();
 })();

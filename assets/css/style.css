@@ -8232,10 +8232,62 @@ body.modal-pseudo-fullscreen-active #game-frame {
   transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
+.back-to-top-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.back-to-top-btn.is-scroll-down svg {
+  transform: rotate(180deg);
+}
+
 .back-to-top-btn.visible {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+.av-back-nav-wrap {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.av-page-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: var(--bg-surface-elevated, rgba(26, 31, 46, 0.9));
+  color: var(--text-primary, #f8fafc);
+  border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.16));
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.av-page-back-btn:hover {
+  border-color: var(--accent-primary, #3b82f6);
+  color: var(--accent-primary, #60a5fa);
+  transform: translateX(-2px);
+}
+
+.av-page-back-btn:focus-visible {
+  outline: 2px solid var(--accent-primary, #3b82f6);
+  outline-offset: 2px;
+}
+
+[data-theme="light"] .av-page-back-btn {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="light"] .av-page-back-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
 }
 
 .back-to-top-btn:hover {
@@ -10273,6 +10325,11 @@ html.a11y-reduced-motion .modal-window {
 html.a11y-reduced-motion .back-to-top-btn {
   transition: opacity 0.05s ease !important;
   transform: none !important;
+}
+
+html.a11y-reduced-motion .back-to-top-btn svg,
+html.a11y-reduced-motion .av-page-back-btn {
+  transition: none !important;
 }
 
 /* Additional fine-grained motion reduction controls for canvas, icons, and loaders */
