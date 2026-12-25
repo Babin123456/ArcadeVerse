@@ -155,7 +155,6 @@ body {
   overflow-x: hidden;
   position: relative;
   min-height: 100vh;
-  min-height: 100dvh;
   background-color: var(--bg-main);
   background-image: 
     radial-gradient(var(--dot-pattern-color) 1px, transparent 1px),
@@ -163,6 +162,12 @@ body {
   background-size: 28px 28px, 100% 100%;
   background-attachment: fixed;
   color: var(--text-primary);
+}
+
+@supports (height: 100dvh) {
+  body {
+    min-height: 100dvh;
+  }
 }
 
 h1, h2, h3, h4, h5, h6,
@@ -461,8 +466,8 @@ textarea:focus-visible,
   width: 100%;
   z-index: 1000;
   background: rgba(6, 11, 25, 0.65);
-  backdrop-filter: blur(20px) saturate(190%);
   -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -471,8 +476,8 @@ textarea:focus-visible,
 /* Semi-transparent ultra-glassy frosted aesthetic on scroll */
 .navbar.scrolled {
   background: rgba(6, 11, 25, 0.45);
-  backdrop-filter: blur(28px) saturate(210%) brightness(105%);
   -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(105%);
+  backdrop-filter: blur(28px) saturate(210%) brightness(105%);
   border-bottom: 1px solid rgba(0, 245, 255, 0.28);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
 }
@@ -580,8 +585,8 @@ textarea:focus-visible,
   border: 1px solid var(--border-subtle);
   padding: 0.35rem 0.5rem;
   border-radius: 999px;
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   transition: all 0.3s var(--ease-smooth);
 }
 
@@ -703,8 +708,8 @@ textarea:focus-visible,
   display: flex;
   flex-direction: column;
   background: rgba(13, 17, 28, 0.97);
-  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.16));
   border-radius: 14px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
@@ -1121,8 +1126,8 @@ textarea:focus-visible,
 [data-theme="synthwave-outrun"] .gradient-text,
 [data-theme="gameboy-dmg"] .gradient-text {
   background: none;
-  -webkit-background-clip: initial;
-  background-clip: initial;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
   -webkit-text-fill-color: inherit;
   filter: none;
   animation: none;
@@ -1367,8 +1372,8 @@ textarea:focus-visible,
   width: 100%;
   min-width: 310px;
   background: rgba(18, 23, 36, 0.97);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);
   box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
@@ -2123,8 +2128,8 @@ textarea:focus-visible,
   border-radius: var(--radius-md);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
   overflow: hidden;
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 .az-jump-bar {
@@ -2819,8 +2824,8 @@ html.a11y-reduced-motion .game-card.removing-favorite {
   height: 36px;
   border-radius: var(--radius-sm);
   background: rgba(12, 14, 20, 0.75);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
   color: var(--text-muted);
   display: flex;
@@ -3458,9 +3463,7 @@ html.a11y-reduced-motion .game-card.removing-favorite {
   width: 100%;
   max-width: 1050px;
   height: 88vh;
-  height: 88dvh;
   max-height: 88vh;
-  max-height: 88dvh;
   background: var(--bg-surface);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-lg);
@@ -3482,9 +3485,7 @@ html.a11y-reduced-motion .game-card.removing-favorite {
   width: 100vw;
   max-width: 100vw;
   height: 100vh;
-  height: 100dvh;
   max-height: 100vh;
-  max-height: 100dvh;
   border-radius: 0;
   border: none;
   margin: 0;
@@ -3493,8 +3494,25 @@ html.a11y-reduced-motion .game-card.removing-favorite {
 .game-modal.fullscreen-mode .modal-frame-wrapper,
 .modal-window.fullscreen .modal-frame-wrapper {
   height: calc(100vh - 65px);
-  height: calc(100dvh - 65px);
   flex: 1 1 auto;
+}
+
+@supports (height: 100dvh) {
+  .modal-window {
+    height: 88dvh;
+    max-height: 88dvh;
+  }
+
+  .game-modal.fullscreen-mode .modal-window,
+  .modal-window.fullscreen {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
+  .game-modal.fullscreen-mode .modal-frame-wrapper,
+  .modal-window.fullscreen .modal-frame-wrapper {
+    height: calc(100dvh - 65px);
+  }
 }
 
 /* ========================================================
@@ -3507,7 +3525,6 @@ body.modal-pseudo-fullscreen-active {
   position: fixed;
   width: 100vw;
   height: 100vh;
-  height: 100dvh;
   touch-action: none;
   -webkit-overflow-scrolling: auto;
 }
@@ -3520,7 +3537,6 @@ body.modal-pseudo-fullscreen-active {
   bottom: 0;
   width: 100vw;
   height: 100vh;
-  height: 100dvh;
   z-index: 999999;
   padding: 0;
   margin: 0;
@@ -3533,10 +3549,8 @@ body.modal-pseudo-fullscreen-active {
   left: 0;
   width: 100vw;
   height: 100vh;
-  height: 100dvh;
   max-width: 100vw;
   max-height: 100vh;
-  max-height: 100dvh;
   border-radius: 0;
   border: none;
   z-index: 1000000;
@@ -3548,8 +3562,23 @@ body.modal-pseudo-fullscreen-active {
 .modal-window.pseudo-fullscreen .modal-frame-wrapper {
   flex: 1 1 auto;
   height: calc(100vh - 65px);
-  height: calc(100dvh - 65px);
   width: 100%;
+}
+
+@supports (height: 100dvh) {
+  body.modal-pseudo-fullscreen-active,
+  .game-modal.pseudo-fullscreen-overlay,
+  .modal-window.pseudo-fullscreen {
+    height: 100dvh;
+  }
+
+  .modal-window.pseudo-fullscreen {
+    max-height: 100dvh;
+  }
+
+  .modal-window.pseudo-fullscreen .modal-frame-wrapper {
+    height: calc(100dvh - 65px);
+  }
 }
 
 .modal-window.pseudo-fullscreen iframe {
@@ -3581,7 +3610,14 @@ body.modal-pseudo-fullscreen-active {
   }
   .modal-window.pseudo-fullscreen .modal-frame-wrapper {
     height: calc(100vh - 38px);
-    height: calc(100dvh - 38px);
+  }
+}
+
+@supports (height: 100dvh) {
+  @media screen and (orientation: landscape) and (max-height: 500px) {
+    .modal-window.pseudo-fullscreen .modal-frame-wrapper {
+      height: calc(100dvh - 38px);
+    }
   }
 }
 
@@ -6567,8 +6603,8 @@ body.modal-pseudo-fullscreen-active #game-frame {
     visibility: hidden;
     overflow: hidden;
     background: rgba(12, 14, 20, 0.98);
-    backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
     border-bottom: 1px solid var(--border-medium);
     box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
     transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, visibility 0.25s ease;
@@ -6928,16 +6964,16 @@ body.modal-pseudo-fullscreen-active #game-frame {
 /* Header & Brand - Real Glassy Transparency in Light Mode */
 [data-theme="light"] .navbar {
   background: rgba(252, 249, 242, 0.65);
-  backdrop-filter: blur(20px) saturate(190%);
   -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 4px 20px rgba(70, 50, 25, 0.06);
 }
 
 [data-theme="light"] .navbar.scrolled {
   background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(28px) saturate(200%) contrast(105%);
   -webkit-backdrop-filter: blur(28px) saturate(200%) contrast(105%);
+  backdrop-filter: blur(28px) saturate(200%) contrast(105%);
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
   box-shadow: 0 10px 30px rgba(70, 50, 25, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.5);
 }
@@ -8674,8 +8710,8 @@ html {
   inset: 0;
   z-index: 99999;
   background: rgba(4, 7, 18, 0.85);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -9352,8 +9388,8 @@ html.light-mode .trophy-modal-title {
     scrollbar-width: none;
     padding-bottom: 0.6rem;
     margin-bottom: 1.5rem;
-    mask-image: linear-gradient(to right, black 88%, transparent 100%);
     -webkit-mask-image: linear-gradient(to right, black 88%, transparent 100%);
+    mask-image: linear-gradient(to right, black 88%, transparent 100%);
   }
 
   .category-pills-bar::-webkit-scrollbar {
@@ -9431,15 +9467,20 @@ html.light-mode .trophy-modal-title {
   .modal-window {
     width: 100vw;
     height: 100vh;
-    height: 100dvh;
     max-height: 100vh;
-    max-height: 100dvh;
     border-radius: 0;
     border: none;
     margin: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+  }
+
+  @supports (height: 100dvh) {
+    .modal-window {
+      height: 100dvh;
+      max-height: 100dvh;
+    }
   }
 
   .modal-topbar {
@@ -9706,8 +9747,8 @@ html.light-mode .trophy-modal-title {
 .modal-window {
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(0, 245, 255, 0.15);
   border: 1.5px solid rgba(0, 245, 255, 0.25);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
 /* Light Mode Overrides for Responsive Modal Player Frame */
@@ -9758,9 +9799,13 @@ html.light-mode .trophy-modal-title {
 @media (orientation: landscape) and (max-height: 540px) {
   .modal-window {
     height: 96vh;
-    height: 96dvh;
     max-height: 96vh;
-    max-height: 96dvh;
+  }
+  @supports (height: 100dvh) {
+    .modal-window {
+      height: 96dvh;
+      max-height: 96dvh;
+    }
   }
   .modal-topbar {
     padding: 0.35rem 0.75rem;
@@ -11507,7 +11552,6 @@ html.a11y-reduced-motion .search-clear-btn {
 }
 
 /* ========================================================
-/* ========================================================
    STORAGE BACKUP RECOVERY & STATUS BANNER STYLES (#495)
    ======================================================== */
 .storage-banner {
@@ -11814,8 +11858,8 @@ html.a11y-reduced-motion .search-clear-btn {
   align-items: center;
   justify-content: center;
   background: rgba(4, 7, 15, 0.82);
-  backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
@@ -12144,8 +12188,8 @@ body.light-theme .mutator-preview-desc,
   padding: 8px 18px;
   background: rgba(13, 17, 28, 0.92);
   border-bottom: 1px solid rgba(0, 245, 255, 0.25);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   z-index: 15;
   transition: all 0.2s ease;
   font-size: 0.85rem;
@@ -12361,8 +12405,8 @@ body.light-theme .mutator-ribbon-btn:hover {
   inset: 0;
   z-index: 1200;
   background: rgba(10, 14, 24, 0.82);
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12900,8 +12944,8 @@ body.light-theme .mutator-ribbon-btn:hover {
   inset: 0;
   z-index: 50;
   background: rgba(10, 15, 29, 0.92);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12976,8 +13020,8 @@ body.light-theme .mutator-ribbon-btn:hover {
   font-weight: 600;
   letter-spacing: 0.02em;
   background: rgba(15, 23, 42, 0.94);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: #f8fafc;
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
@@ -13066,8 +13110,8 @@ body.light-theme .mutator-ribbon-btn:hover {
   display: flex;
   flex-direction: column;
   background: rgba(15, 23, 42, 0.96);
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
@@ -13322,8 +13366,8 @@ body.light-theme .mutator-ribbon-btn:hover {
   right: 0;
   width: 260px;
   background: rgba(15, 23, 42, 0.95);
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border: 1px solid rgba(6, 182, 212, 0.35);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 15px rgba(6, 182, 212, 0.2);
   border-radius: 12px;
@@ -13375,11 +13419,13 @@ body.light-theme .mutator-ribbon-btn:hover {
   background: #334155;
   outline: none;
   -webkit-appearance: none;
+  appearance: none;
   cursor: pointer;
 }
 
 .modal-audio-mixer-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
+  appearance: none;
   width: 14px;
   height: 14px;
   border-radius: 50%;
@@ -13413,8 +13459,8 @@ body.light-theme .mutator-ribbon-btn:hover {
   justify-content: space-between;
   gap: 16px;
   background: rgba(15, 23, 42, 0.95);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid rgba(6, 182, 212, 0.4);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 20px rgba(6, 182, 212, 0.25);
   border-radius: 12px;
@@ -13990,8 +14036,8 @@ body.light-theme .mutator-ribbon-btn:hover {
   position: fixed;
   inset: 0;
   background: rgba(5, 8, 16, 0.78);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   display: none;
   align-items: center;
   justify-content: center;
