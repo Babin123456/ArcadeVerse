@@ -12808,7 +12808,7 @@ const FEATURES_REGISTRY = [
     "author": "Divyansh agarwal",
     "github": "divyanshAgarwal123",
     "target": "hub",
-    "enabled": true,
+    "enabled": false,
     "path": "features/gravitational-lensing-canvas_divyanshAgarwal123"
   },
   {

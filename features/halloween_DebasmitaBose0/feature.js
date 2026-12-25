@@ -154,6 +154,9 @@
         </div>
       `;
 
+      loader.hidden = true;
+      loader.style.display = "none";
+
       const halloweenSection = document.getElementById("halloween-special");
       if (halloweenSection) {
         halloweenSection.appendChild(loader);
@@ -242,6 +245,8 @@
       loader.classList.add("bat-loader-fading");
       setTimeout(() => {
         loader.classList.remove("active", "bat-loader-fading");
+        loader.hidden = true;
+        loader.style.display = "none";
         const actions = document.getElementById("bat-loader-actions");
         if (actions) actions.style.display = "none";
         const swarm = document.getElementById("bat-loader-swarm");
@@ -263,8 +268,17 @@
 
     clearActiveTimers();
 
+    if (!document.querySelector('link[href*="features/halloween_DebasmitaBose0/feature.css"]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "features/halloween_DebasmitaBose0/feature.css?v=20261103";
+      document.head.appendChild(link);
+    }
+
     const loader = ensureBatLoader();
     loader.setAttribute("data-target-game", gameId);
+    loader.hidden = false;
+    loader.style.display = "";
     loader.classList.remove("bat-loader-fading");
     loader.classList.add("active");
 
@@ -562,8 +576,14 @@
     }
   });
 
-  // Document Ready Initialization
+  // Document Ready Initialization — only mount off-canvas Halloween DOM when Halloween showcase exists
   function initHalloweenShowcase() {
+    const hasShowcase = Boolean(
+      document.getElementById("halloween-special") ||
+      document.querySelector(".halloween-card") ||
+      document.querySelector(".btn-halloween-play")
+    );
+    if (!hasShowcase) return;
     ensureBatLoader();
     initAmbientParticles();
     initAmbientBackgroundBats();
