@@ -47,3 +47,29 @@
 .author-attribution-link:hover {
   text-decoration: underline;
 }
+
+/* Issue #5313: [data-theme="light"] WCAG AA Contrast Overrides (author-filter) */
+[data-theme="light"] .author-filter-wrapper { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-filter-wrapper:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-filter-wrapper:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .author-filter-select { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-filter-select:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-filter-select:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .author-filter-select:focus { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-filter-select:focus:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-filter-select:focus:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .author-attribution-badge { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-attribution-badge:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-attribution-badge:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .author-attribution-link { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-attribution-link:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-attribution-link:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .author-attribution-link:hover { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-attribution-link:hover:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-attribution-link:hover:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+@media (prefers-contrast: more) {
+  [data-theme="light"] .author-filter-wrapper { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .author-filter-select { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .author-filter-select:focus { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .author-attribution-badge { color: #000000; border-color: #0f172a; }
+}
