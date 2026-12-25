@@ -14320,5 +14320,65 @@
     "title": "[New Game]: 'Clockwork Archer' — Parabolic wind-compensated bow defender shooting brass arrows through flying clockwork wasps and shield balloons",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5815",
     "published_at": "2026-12-25T17:46:29.178Z"
+  },
+  {
+    "number": 5816,
+    "title": "[New Game]: 'Vanguard Bastion' — 6-wave modular turret and power-conduit tower defense with branching enemy routes, upgrade tiers, and a multi-phase dreadnought boss (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5816",
+    "published_at": "2026-12-25T17:47:25.697Z"
+  },
+  {
+    "number": 5817,
+    "title": "[New Game]: 'Aether Forge' — 12-stage alchemy reaction-grid puzzle combining thermal conduits, pressure valves, catalyst prisms, and undo/redo move history (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5817",
+    "published_at": "2026-12-25T17:47:31.304Z"
+  },
+  {
+    "number": 5818,
+    "title": "[New Game]: 'Drift Syndicate' — Multi-track top-down circuit racing championship against 3 AI rivals with tire-wear pit lanes, slipstream drafting, and ghost lap split timing (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5818",
+    "published_at": "2026-12-25T17:47:36.891Z"
+  },
+  {
+    "number": 5819,
+    "title": "[New Game]: 'Chrono Sentinel' — Time-looping twin-stick arena survival shooter recording the player's last 5 seconds as a hologram clone turret across 5 escalating sectors (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5819",
+    "published_at": "2026-12-25T17:47:42.481Z"
+  },
+  {
+    "number": 5820,
+    "title": "[New Game]: 'Lumen Labyrinth' — Procedural 10-floor raycast-shadow stealth dungeon with rotatable light mirrors, patrolling clockwork sentries, keycards, and fog-of-war minimap (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5820",
+    "published_at": "2026-12-25T17:47:48.065Z"
+  },
+  {
+    "number": 5821,
+    "title": "[New Game]: 'Resonance Core' — Audio-synced multi-phase boss battle where players parry, dash, and trigger counter-chords to procedural Web Audio BPM patterns (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5821",
+    "published_at": "2026-12-25T17:47:53.594Z"
+  },
+  {
+    "number": 5822,
+    "title": "[New Game]: 'Orbital Salvage' — Newtonian thruster-vector rescue simulation towing damaged station modules via spring-tether physics through spinning asteroid belts (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5822",
+    "published_at": "2026-12-25T17:47:59.213Z"
+  },
+  {
+    "number": 5823,
+    "title": "[New Game]: 'Bramble Tactics' — Turn-based hex-grid botanical skirmish with terrain elevation modifiers, unit cooldown abilities, and heuristic AI tactical planning (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5823",
+    "published_at": "2026-12-25T17:48:04.793Z"
+  },
+  {
+    "number": 5824,
+    "title": "[New Game]: 'Volt Breaker' — 8-stage magnetic paddle and turret brick-breaker featuring multi-ball portals, armored shield bosses, magnet catch, and stage selector (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5824",
+    "published_at": "2026-12-25T17:48:10.399Z"
+  },
+  {
+    "number": 5825,
+    "title": "[New Game]: 'Timber Tycoon' — Real-time forest stewardship and river-mill logistics sim balancing sustainable replanting, dam floodgates, and sawmill delivery contracts (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5825",
+    "published_at": "2026-12-25T17:48:15.952Z"
   }
 ]
