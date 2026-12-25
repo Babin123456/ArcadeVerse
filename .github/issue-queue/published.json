@@ -14020,5 +14020,65 @@
     "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/locksmith-gears_babin",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5765",
     "published_at": "2026-12-25T16:40:50.994Z"
+  },
+  {
+    "number": 5766,
+    "title": "[New Game]: 'Neon Ricochet' — Bank-shot neon laser pinball with rotating crystal bumpers, angle-preview reticle, and progressive combo multipliers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5766",
+    "published_at": "2026-12-25T16:47:45.097Z"
+  },
+  {
+    "number": 5767,
+    "title": "[New Game]: 'Starforge Harbor' — Zero-gravity orbital dockyard dispatcher guiding thruster tugs to dock incoming freighters without cross-lane collisions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5767",
+    "published_at": "2026-12-25T16:47:50.595Z"
+  },
+  {
+    "number": 5768,
+    "title": "[New Game]: 'Pulse Weaver' — Dual-ring concentric synth beat-slicer where rotating gates align with polyrhythmic bass and treble pulses",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5768",
+    "published_at": "2026-12-25T16:47:56.124Z"
+  },
+  {
+    "number": 5769,
+    "title": "[New Game]: 'Glacier Drift' — Top-down Arctic ice-sheet rally racer featuring counter-steer slip physics, dynamic snowbank grip, and thermal turbo strips",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5769",
+    "published_at": "2026-12-25T16:48:01.715Z"
+  },
+  {
+    "number": 5770,
+    "title": "[New Game]: 'Rune Cascader' — Gravity-shifting hexagonal rune cluster puzzle where rotating board orientation triggers cascading elemental chain clears",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5770",
+    "published_at": "2026-12-25T16:48:07.209Z"
+  },
+  {
+    "number": 5771,
+    "title": "[New Game]: 'Shadow Courier' — Top-down stealth parcel runner weaving through sweeping rooftop searchlights and flickering neon streetlamps before dawn",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5771",
+    "published_at": "2026-12-25T16:48:12.691Z"
+  },
+  {
+    "number": 5772,
+    "title": "[New Game]: 'Turbine Surge' — Hydroelectric dam sluice and turbine load balancer managing reservoir head pressure during monsoon flash floods",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5772",
+    "published_at": "2026-12-25T16:48:18.194Z"
+  },
+  {
+    "number": 5773,
+    "title": "[New Game]: 'Plasma Pinion' — Twin-stick jetpack thruster dogfighter battling homing drones inside destructible cavern corridors",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5773",
+    "published_at": "2026-12-25T16:48:23.734Z"
+  },
+  {
+    "number": 5774,
+    "title": "[New Game]: 'Pixel Quarry' — Retro 8-bit drill-tank excavator digging falling boulder chains while dodging subterranean magma pockets",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5774",
+    "published_at": "2026-12-25T16:48:29.203Z"
+  },
+  {
+    "number": 5775,
+    "title": "[New Game]: 'Aero Slalom' — Alpine paraglider speedrunner carving tight wind-gates while riding visible thermal updraft columns",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5775",
+    "published_at": "2026-12-25T16:48:34.677Z"
   }
 ]
