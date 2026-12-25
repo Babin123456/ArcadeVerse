@@ -12784,5 +12784,35 @@
     "title": "[Enhancement/Leaderboard]: Add Interactive Score Formula Breakdown & Live Filtered Count Badge in Standings",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5558",
     "published_at": "2026-12-25T09:42:41.479Z"
+  },
+  {
+    "number": 5559,
+    "title": "[Perf/Leaderboard]: Audit Script Loading Order & Batch DOM/Icon Updates During Table & Podium Renders",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5559",
+    "published_at": "2026-12-25T09:50:34.210Z"
+  },
+  {
+    "number": 5560,
+    "title": "[Fix/Footer]: Restore Missing Global Site Footer Component on docs.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5560",
+    "published_at": "2026-12-25T09:50:39.674Z"
+  },
+  {
+    "number": 5561,
+    "title": "[Fix/Footer]: Align 404.html Footer Structure with Full 3-Column Site Footer & Legal Links",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5561",
+    "published_at": "2026-12-25T09:50:45.141Z"
+  },
+  {
+    "number": 5562,
+    "title": "[Fix/Footer]: Replace External GitHub Blob URLs with Local Contributing & Code of Conduct Routes Across Footers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5562",
+    "published_at": "2026-12-25T09:50:50.629Z"
+  },
+  {
+    "number": 5563,
+    "title": "[Fix/Footer]: Fix Light-Mode & Custom-Theme Contrast on Footer Headings and Admin Strip",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5563",
+    "published_at": "2026-12-25T09:50:56.166Z"
   }
 ]

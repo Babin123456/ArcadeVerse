@@ -1,45 +1,5 @@
 [
   {
-    "title": "[Perf/Leaderboard]: Audit Script Loading Order & Batch DOM/Icon Updates During Table & Podium Renders",
-    "labels": [
-      "nsoc26",
-      "level2"
-    ],
-    "body": "## Problem\n`leaderboard.html` loads `24` synchronous `<script>` tags in sequence at document bottom while `renderTable()` and `renderPodium()` in `assets/js/leaderboard.js` construct rows using repeated DOM appends and multiple `lucide.createIcons()` scans on every search keystroke, causing noticeable input lag on mid-range mobile devices.\n\n## Proposed Solution\nAdd `defer` to non-critical enhancement scripts on `leaderboard.html`, debounce `#leaderboard-search-input` typing (`120ms`), build table `<tr>` nodes inside a single `DocumentFragment`, and scope `lucide.createIcons()` only to the updated container node (`root: tableBody`) when supported.\n\n## Acceptance Criteria\n- [ ] Debounce live search filtering in `assets/js/leaderboard.js` while keeping instant clear/reset responsiveness.\n- [ ] Batch table row and podium DOM mutations via `DocumentFragment` instead of per-row layout reflows.\n- [ ] Audit `<script>` attributes in `leaderboard.html` so critical leaderboard scripts execute deterministically without blocking UI paint.\n\n## Affected Files\n- `leaderboard.html`\n- `assets/js/leaderboard.js`\n\n## Verification\n- Run `npm run verify:all` and profile rapid typing in `#leaderboard-search-input` under 4x CPU slowdown in Chrome DevTools Performance tab.\n"
-  },
-  {
-    "title": "[Fix/Footer]: Restore Missing Global Site Footer Component on docs.html",
-    "labels": [
-      "nsoc26",
-      "level2"
-    ],
-    "body": "## Problem\nUnlike `index.html`, `leaderboard.html`, `faqs.html`, `contributing.html`, `code-of-conduct.html`, `privacy.html`, and `terms.html`, `docs.html` completely omits `<footer class=\"footer\">`, leaving users who scroll to the end of the Developer Documentation page without navigation links, legal links, or project administration details.\n\n## Proposed Solution\nAdd the standardized ArcadeVerse `<footer class=\"footer\">` (including `.footer-admin-strip`, 3-column `.footer-container`, and `.footer-bottom`) at the bottom of `docs.html`, aligned properly alongside the `.docs-viewport-container` layout so footer width spans cleanly at 100% outside any scrollable docs column.\n\n## Acceptance Criteria\n- [ ] Mount the standard 3-column ArcadeVerse `.footer` and `.footer-admin-strip` inside `docs.html` using local page routes (`contributing.html`, `code-of-conduct.html`, `terms.html`, `privacy.html`, `docs.html`, `faqs.html`).\n- [ ] Ensure footer sits cleanly below `.docs-viewport-container` without colliding with fixed/sticky `.docs-sidebar` on desktop.\n- [ ] Preserve Lucide icons and NSOC 2026 branding consistently.\n\n## Affected Files\n- `docs.html`\n- `assets/css/pages.css`\n\n## Verification\n- Scroll to bottom of `docs.html` across `375px`, `768px`, and `1440px` viewports and verify footer columns, sticky sidebar clearance, and link targets.\n"
-  },
-  {
-    "title": "[Fix/Footer]: Align 404.html Footer Structure with Full 3-Column Site Footer & Legal Links",
-    "labels": [
-      "nsoc26",
-      "level2"
-    ],
-    "body": "## Problem\n`404.html` currently renders an incomplete `2`-column footer missing the Project Administration strip and full Legal & Policies / Explore Platform link sets (`contributing.html`, `terms.html`, `privacy.html`, `code-of-conduct.html`), creating visual and functional inconsistency when users land on a missing route.\n\n## Proposed Solution\nUpgrade the `<footer>` in `404.html` to match the canonical 3-column site footer layout and internal relative links while keeping asset paths valid even when rendered cleanly via root or nested 404 fallback.\n\n## Acceptance Criteria\n- [ ] Restore `.footer-admin-strip` and full 3-column `.footer-container` in `404.html` matching `index.html`.\n- [ ] Point Platform and Legal links to local HTML pages (`index.html`, `leaderboard.html`, `docs.html`, `faqs.html`, `contributing.html`, `terms.html`, `privacy.html`, `code-of-conduct.html`).\n- [ ] Verify offline fallback compatibility in `sw.js`.\n\n## Affected Files\n- `404.html`\n\n## Verification\n- Open `404.html` directly and at a simulated missing path, confirming footer columns, icons, and all navigation links render accurately.\n"
-  },
-  {
-    "title": "[Fix/Footer]: Replace External GitHub Blob URLs with Local Contributing & Code of Conduct Routes Across Footers",
-    "labels": [
-      "nsoc26",
-      "level2"
-    ],
-    "body": "## Problem\nAlthough ArcadeVerse has dedicated styled pages for `contributing.html` and `code-of-conduct.html` (and `index.html` uses them in its footer), `leaderboard.html`, `faqs.html`, `privacy.html`, `terms.html`, and `code-of-conduct.html` footers still link externally to `https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`.\n\n## Proposed Solution\nUpdate Explore Platform & Legal footer links across `leaderboard.html`, `faqs.html`, `privacy.html`, `terms.html`, `code-of-conduct.html`, and `contributing.html` to route internally to `contributing.html` and `code-of-conduct.html`, keeping external GitHub links only for repo-native files (`SECURITY.md`, `LICENSE`, `GitHub Repository`).\n\n## Acceptance Criteria\n- [ ] Replace external `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md` footer URLs with local `contributing.html` and `code-of-conduct.html` across all root HTML pages.\n- [ ] Ensure active internal links work offline under the PWA service worker (`sw.js`) and remove unnecessary `target=\"_blank\"` on internal routes.\n- [ ] Standardize link ordering and labels (`Contributor Guidelines`, `Code of Conduct`, `Terms of Service`, `Privacy Policy`) across every page footer.\n\n## Affected Files\n- `leaderboard.html`\n- `faqs.html`\n- `privacy.html`\n- `terms.html`\n- `code-of-conduct.html`\n- `contributing.html`\n\n## Verification\n- Inspect every footer link across all root `.html` files and verify click navigation remains inside the ArcadeVerse site.\n"
-  },
-  {
-    "title": "[Fix/Footer]: Fix Light-Mode & Custom-Theme Contrast on Footer Headings and Admin Strip",
-    "labels": [
-      "nsoc26",
-      "level2"
-    ],
-    "body": "## Problem\nIn `assets/css/style.css:3680`, `.footer-col h4` hardcodes `color: #fff` (relying on distant overrides), while `.footer-admin-strip` (`style.css:3577`) uses `background: rgba(255, 255, 255, 0.02)` with zero `[data-theme=\"light\"]` rules in `style.css`, causing the admin strip container to look washed-out with weak border definition in Light Mode and custom palettes.\n\n## Proposed Solution\nMigrate `.footer`, `.footer-admin-strip`, `.footer-col h4`, `.footer-list a`, and `.footer-bottom` styling to semantic CSS tokens (`--bg-surface`, `--bg-surface-elevated`, `--text-primary`, `--text-secondary`, `--border-medium`) and add crisp `[data-theme=\"light\"]` rules.\n\n## Acceptance Criteria\n- [ ] Replace hardcoded `#fff` on `.footer-col h4` (`assets/css/style.css:3680`) and translucent white surface on `.footer-admin-strip` with theme CSS variables.\n- [ ] Ensure `.footer-admin-badge`, `.footer-admin-status`, and `.status-dot` meet >= 4.5:1 text/background contrast in Dark, Light, Solarized, DMG, Amber, and Vector Green themes.\n- [ ] Keep `.footer-bottom-links a` hover & `:focus-visible` states high-contrast across every theme.\n\n## Affected Files\n- `assets/css/style.css`\n\n## Verification\n- Switch across Dark, Light, and custom Theme Studio palettes and inspect the entire footer section for readable contrast.\n"
-  },
-  {
     "title": "[Fix/Footer]: Mobile Touch Targets, Tablet 2-Column Grid Balance & Mobile Dock Bottom Clearance",
     "labels": [
       "nsoc26",
