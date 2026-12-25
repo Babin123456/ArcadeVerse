@@ -13114,5 +13114,65 @@
     "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/ballast-trim_babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5613",
     "published_at": "2026-12-25T13:25:16.798Z"
+  },
+  {
+    "number": 5614,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/balloon-burn_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5614",
+    "published_at": "2026-12-25T13:39:13.145Z"
+  },
+  {
+    "number": 5615,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bamboo-tippler_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5615",
+    "published_at": "2026-12-25T13:39:18.677Z"
+  },
+  {
+    "number": 5616,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/barograph-drum_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5616",
+    "published_at": "2026-12-25T13:39:24.206Z"
+  },
+  {
+    "number": 5617,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/basalt-columns_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5617",
+    "published_at": "2026-12-25T13:39:29.865Z"
+  },
+  {
+    "number": 5618,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bascule-ferry_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5618",
+    "published_at": "2026-12-25T13:39:35.388Z"
+  },
+  {
+    "number": 5619,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bastion-siege_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5619",
+    "published_at": "2026-12-25T13:39:40.894Z"
+  },
+  {
+    "number": 5620,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/beacon-buoy_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5620",
+    "published_at": "2026-12-25T13:39:46.450Z"
+  },
+  {
+    "number": 5621,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bell-buoy_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5621",
+    "published_at": "2026-12-25T13:39:51.934Z"
+  },
+  {
+    "number": 5622,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bell-telegraph_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5622",
+    "published_at": "2026-12-25T13:39:57.522Z"
+  },
+  {
+    "number": 5623,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bellfoundry-mold_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5623",
+    "published_at": "2026-12-25T13:40:03.003Z"
   }
 ]
