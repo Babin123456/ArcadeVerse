@@ -13294,5 +13294,65 @@
     "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/catenary-bridge_babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5643",
     "published_at": "2026-12-25T13:44:06.580Z"
+  },
+  {
+    "number": 5644,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/channel-buoy_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5644",
+    "published_at": "2026-12-25T13:46:18.229Z"
+  },
+  {
+    "number": 5645,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chime-nodal_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5645",
+    "published_at": "2026-12-25T13:46:23.767Z"
+  },
+  {
+    "number": 5646,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chroma-tear_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5646",
+    "published_at": "2026-12-25T13:46:29.568Z"
+  },
+  {
+    "number": 5647,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chrono-domino-fall_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5647",
+    "published_at": "2026-12-25T13:46:35.124Z"
+  },
+  {
+    "number": 5648,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chrono-heist_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5648",
+    "published_at": "2026-12-25T13:46:40.584Z"
+  },
+  {
+    "number": 5649,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chrono-laser-mirror_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5649",
+    "published_at": "2026-12-25T13:46:46.094Z"
+  },
+  {
+    "number": 5650,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chronometer-cage_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5650",
+    "published_at": "2026-12-25T13:46:51.637Z"
+  },
+  {
+    "number": 5651,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cipher-signal_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5651",
+    "published_at": "2026-12-25T13:46:57.199Z"
+  },
+  {
+    "number": 5652,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/circuit-hashi_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5652",
+    "published_at": "2026-12-25T13:47:02.736Z"
+  },
+  {
+    "number": 5653,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/clavichord-bebung_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5653",
+    "published_at": "2026-12-25T13:47:08.282Z"
   }
 ]
