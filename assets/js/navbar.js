@@ -77,13 +77,66 @@
   const initialMode = getStoredTheme();
   document.documentElement.setAttribute("data-theme", initialMode);
 
+  // Seasonal Christmas Theme Bootstrap (Auto-active on Dec 25; manual off-season via Theme Studio)
+  function isChristmasSeasonalActiveNow() {
+    try {
+      const params = typeof window !== "undefined" && window.location
+        ? new URLSearchParams(window.location.search)
+        : null;
+      const seasonalParam = params ? (params.get("seasonal") || "").toLowerCase() : "";
+      if (seasonalParam === "off" || seasonalParam === "none" || seasonalParam === "default") return false;
+      if (seasonalParam === "christmas") return true;
+      const now = new Date();
+      if (now.getMonth() === 11 && now.getDate() === 25) {
+        const key = `${now.getFullYear()}-12-25`;
+        return localStorage.getItem("arcadeverse_christmas_dismissed_date") !== key;
+      }
+      return localStorage.getItem("arcadeverse_christmas_manual") === "true";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function loadChristmasSpecialAssets() {
+    if (typeof document === "undefined") return;
+    const cssHref = "features/christmas-special_DebasmitaBose0/feature.css";
+    const jsSrc = "features/christmas-special_DebasmitaBose0/feature.js";
+    if (document.head && !document.querySelector(`link[href="${cssHref}"]`)) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = cssHref;
+      document.head.appendChild(link);
+    }
+    const attachScript = () => {
+      if (document.body && !document.querySelector(`script[src="${jsSrc}"]`)) {
+        const script = document.createElement("script");
+        script.src = jsSrc;
+        script.defer = true;
+        document.body.appendChild(script);
+      }
+    };
+    if (document.body) {
+      attachScript();
+    } else {
+      document.addEventListener("DOMContentLoaded", attachScript, { once: true });
+    }
+  }
+
+  if (isChristmasSeasonalActiveNow()) {
+    document.documentElement.setAttribute("data-prev-theme", initialMode);
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.setAttribute("data-seasonal", "christmas");
+    document.documentElement.classList.add("theme-christmas-special");
+    loadChristmasSpecialAssets();
+  }
+
   // Respect system color preference changes dynamically if no custom manual preference is saved (#896)
   if (typeof window !== "undefined" && window.matchMedia) {
     const colorSchemeMedia = window.matchMedia("(prefers-color-scheme: light)");
     const onSystemThemeChange = (e) => {
       try {
         const isManual = localStorage.getItem(THEME_MANUAL_KEY) === "true";
-        if (!isManual) {
+        if (!isManual && document.documentElement.getAttribute("data-seasonal") !== "christmas") {
           applyThemeMode(e.matches ? "light" : "dark", false);
         }
       } catch (_) {}
@@ -103,7 +156,8 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
-    applyThemeMode(initialMode, false);
+    const startMode = document.documentElement.getAttribute("data-seasonal") === "christmas" ? "dark" : initialMode;
+    applyThemeMode(startMode, false);
 
     // Bind all theme toggle buttons
     document.querySelectorAll(".theme-toggle-btn").forEach((btn) => {

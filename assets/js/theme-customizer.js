@@ -565,6 +565,9 @@
    */
   function init() {
     if (typeof document === 'undefined') return;
+    if (document.documentElement && document.documentElement.getAttribute('data-seasonal') === 'christmas') {
+      return;
+    }
 
     try {
       const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || localStorage.getItem(STORAGE_KEY_ACTIVE_THEME) || localStorage.getItem('arcadeverse_theme');

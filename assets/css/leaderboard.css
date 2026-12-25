@@ -11,6 +11,7 @@
 .role-pill-badge {
   cursor: pointer;
   position: relative;
+  -webkit-user-select: none;
   user-select: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -33,6 +34,7 @@
   transform: translateY(4px);
   transition: opacity 0.18s ease, transform 0.18s ease;
   max-width: 290px;
+  max-width: min(290px, calc(100vw - 20px));
   width: max-content;
   background: rgba(13, 17, 28, 0.96);
   backdrop-filter: blur(12px);
@@ -96,6 +98,13 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 0 0 10px rgba(59, 130, 246, 0.15);
 }
 
+[data-theme="light"] .badge-interactive-tooltip .tooltip-cat,
+[data-theme="light"] .badge-interactive-tooltip .tooltip-req svg,
+[data-theme="light"] .badge-interactive-tooltip .tooltip-req i {
+  color: #0369a1;
+  stroke: #0369a1;
+}
+
 [data-theme="light"] .badge-interactive-tooltip .tooltip-name {
   color: #0f172a;
 }
@@ -130,6 +139,14 @@
   border-color: rgba(56, 189, 248, 0.4);
   color: #ffffff;
   box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+}
+
+.btn-badge-legend:focus-visible,
+.badge-legend-link:focus-visible,
+.badge-legend-close-btn:focus-visible,
+.podium-share-btn:focus-visible {
+  outline: 2px solid var(--accent-primary, #38bdf8);
+  outline-offset: 2px;
 }
 
 .btn-badge-legend .lucide {
@@ -426,7 +443,24 @@
 [data-theme="light"] .btn-badge-legend:hover {
   background: rgba(59, 130, 246, 0.08);
   border-color: rgba(59, 130, 246, 0.4);
-  color: var(--accent-primary, #3b82f6);
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .badge-legend-link {
+  color: #0369a1;
+}
+
+[data-theme="light"] .badge-legend-link:hover {
+  color: #0c4a6e;
+}
+
+[data-theme="light"] .role-pill-badge:focus-visible,
+[data-theme="light"] .btn-badge-legend:focus-visible,
+[data-theme="light"] .badge-legend-link:focus-visible,
+[data-theme="light"] .badge-legend-close-btn:focus-visible,
+[data-theme="light"] .podium-share-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
 }
 
 [data-theme="light"] .badge-legend-backdrop {
@@ -442,6 +476,35 @@
 [data-theme="light"] .badge-legend-header {
   background: rgba(0, 0, 0, 0.015);
   border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .badge-legend-icon-wrap {
+  background: rgba(3, 105, 161, 0.1);
+  border-color: rgba(3, 105, 161, 0.28);
+  color: #0369a1;
+}
+
+[data-theme="light"] .badge-legend-close-btn {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.15);
+  color: #475569;
+}
+
+[data-theme="light"] .badge-legend-close-btn:hover {
+  background: rgba(225, 29, 72, 0.1);
+  border-color: rgba(225, 29, 72, 0.35);
+  color: #be123c;
+}
+
+[data-theme="light"] .legend-section-header {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .legend-section-header h3 .lucide,
+[data-theme="light"] .legend-badge-req,
+[data-theme="light"] .legend-score-formula-box h4 .lucide,
+[data-theme="light"] .formula-pts {
+  color: #0369a1;
 }
 
 [data-theme="light"] .badge-legend-header h2,
@@ -601,6 +664,61 @@
   border-radius: 10px;
   box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
   transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] .podium-share-btn {
+  color: #0369a1;
+  background: rgba(3, 105, 161, 0.08);
+  border-color: rgba(3, 105, 161, 0.28);
+}
+
+[data-theme="light"] .podium-share-btn:hover {
+  background: rgba(3, 105, 161, 0.16);
+  border-color: #0369a1;
+  color: #0c4a6e;
+}
+
+[data-theme="light"] .leaderboard-toast {
+  background: #ffffff;
+  border-color: #0284c7;
+  color: #0f172a;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14), 0 0 12px rgba(2, 132, 199, 0.2);
+}
+
+[data-theme="light"] .podium-multiplier-tag {
+  color: #0369a1;
+  background: rgba(3, 105, 161, 0.1);
+  border-color: rgba(3, 105, 161, 0.3);
+}
+
+[data-theme="light"] .podium-milestone-labels {
+  color: #475569;
+}
+
+[data-theme="light"] .podium-milestone-track {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+@media (forced-colors: active) {
+  .role-pill-badge,
+  .btn-badge-legend,
+  .badge-legend-close-btn,
+  .badge-legend-modal-window,
+  .badge-interactive-tooltip,
+  .podium-share-btn,
+  .leaderboard-toast {
+    border: 1px solid CanvasText;
+  }
+
+  .role-pill-badge:focus-visible,
+  .btn-badge-legend:focus-visible,
+  .badge-legend-link:focus-visible,
+  .badge-legend-close-btn:focus-visible,
+  .podium-share-btn:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 /* Issue #4345: Reduced-Motion Safety Overrides */
