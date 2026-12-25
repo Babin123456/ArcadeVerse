@@ -31,6 +31,9 @@
 
   function applyThemeMode(mode, persist = true) {
     const root = document.documentElement;
+    if (!persist && root.getAttribute("data-seasonal") === "christmas") {
+      mode = "dark";
+    }
     root.setAttribute("data-theme", mode);
     if (persist) {
       try {
@@ -68,6 +71,16 @@
   }
 
   function toggleThemeMode() {
+    if (document.documentElement.getAttribute("data-seasonal") === "christmas") {
+      if (typeof window !== "undefined" && window.ArcadeChristmas && typeof window.ArcadeChristmas.deactivate === "function") {
+        window.ArcadeChristmas.deactivate(true);
+      } else {
+        document.documentElement.removeAttribute("data-seasonal");
+        document.documentElement.classList.remove("theme-christmas-special");
+      }
+      applyThemeMode("light", true);
+      return;
+    }
     const current = document.documentElement.getAttribute("data-theme") || getStoredTheme();
     const next = current === "light" ? "dark" : "light";
     applyThemeMode(next, true);

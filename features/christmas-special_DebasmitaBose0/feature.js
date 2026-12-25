@@ -153,11 +153,13 @@
   // Runtime state
   const state = {
     active: false,
+    paused: false,
     rafId: null,
+    resumeTick: null,
     audioCtx: null,
     unlocked: false,
-    scheduledTimers: [],
     listeners: [],
+    observers: [],
     teardownBound: false
   };
 
@@ -276,7 +278,7 @@
     for (let i = 0; i <= 24; i++) {
       const x = (i / 24) * 1200;
       const sag = Math.sin((i % 4) * (Math.PI / 4)) * 12;
-      const y = 16 + sag;
+      const y = 14 + sag;
       const col = colors[i % colors.length];
       const cls = animCls[i % animCls.length];
       lights.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${col}" class="${cls}" />`);
@@ -299,9 +301,9 @@
       }
     }
     return `
-      <svg class="av-xmas-garland-svg" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,12 Q150,34 300,12 T600,12 T900,12 T1200,12" fill="none" stroke="#065f46" stroke-width="6" stroke-linecap="round" />
-        <path d="M0,12 Q150,34 300,12 T600,12 T900,12 T1200,12" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="6 10" opacity="0.6" />
+      <svg class="av-xmas-garland-svg" viewBox="0 0 1200 50" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <path d="M0,10 Q150,32 300,10 T600,10 T900,10 T1200,10" fill="none" stroke="#065f46" stroke-width="6" stroke-linecap="round" />
+        <path d="M0,10 Q150,32 300,10 T600,10 T900,10 T1200,10" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="6 10" opacity="0.6" />
         ${lights.join('')}
       </svg>
     `;
@@ -400,6 +402,56 @@
     `;
   }
 
+  /**
+   * Pre-renders reusable offscreen sprites so snow animation does zero per-frame gradient allocations.
+   */
+  function createParticleSprites(mainCtx) {
+    if (!mainCtx || typeof mainCtx.drawImage !== 'function' || typeof document === 'undefined') {
+      return null;
+    }
+    try {
+      const snowball = document.createElement('canvas');
+      snowball.width = 24;
+      snowball.height = 24;
+      const sbCtx = snowball.getContext && snowball.getContext('2d');
+      if (!sbCtx) return null;
+      const sbGrad = sbCtx.createRadialGradient(9, 9, 1, 12, 12, 11);
+      sbGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      sbGrad.addColorStop(0.65, 'rgba(224, 242, 254, 0.72)');
+      sbGrad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+      sbCtx.fillStyle = sbGrad;
+      sbCtx.beginPath();
+      sbCtx.arc(12, 12, 11, 0, Math.PI * 2);
+      sbCtx.fill();
+
+      const flake = document.createElement('canvas');
+      flake.width = 12;
+      flake.height = 12;
+      const flCtx = flake.getContext && flake.getContext('2d');
+      if (flCtx) {
+        flCtx.fillStyle = '#ffffff';
+        flCtx.beginPath();
+        flCtx.arc(6, 6, 4.5, 0, Math.PI * 2);
+        flCtx.fill();
+      }
+
+      const star = document.createElement('canvas');
+      star.width = 12;
+      star.height = 12;
+      const stCtx = star.getContext && star.getContext('2d');
+      if (stCtx) {
+        stCtx.fillStyle = '#fde047';
+        stCtx.beginPath();
+        stCtx.arc(6, 6, 4.5, 0, Math.PI * 2);
+        stCtx.fill();
+      }
+
+      return { snowball, flake, star };
+    } catch (_) {
+      return null;
+    }
+  }
+
   function startSnowCanvas(canvas) {
     if (!canvas || typeof window === 'undefined') return;
     let ctx = null;
@@ -410,58 +462,91 @@
     }
     if (!ctx) return;
 
-    const particles = [];
-    const totalFlakes = 52;
-    const totalSnowballs = 12;
-    const totalStars = 14;
+    const sprites = createParticleSprites(ctx);
+    let viewW = Math.max(320, window.innerWidth || 1280);
+    let viewH = Math.max(240, window.innerHeight || 800);
+    let resizeRaf = null;
 
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
+    function syncSize(force) {
+      const nextW = Math.max(320, window.innerWidth || 1280);
+      const nextH = Math.max(240, window.innerHeight || 800);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const targetPxW = Math.floor(nextW * dpr);
+      const targetPxH = Math.floor(nextH * dpr);
+      // Ignore sub-4px height churn (mobile browser chrome bar collapsing on scroll)
+      if (!force && Math.abs(targetPxW - (canvas.width || 0)) <= 4 && Math.abs(targetPxH - (canvas.height || 0)) <= 80) {
+        return;
+      }
+      viewW = nextW;
+      viewH = nextH;
+      canvas.width = targetPxW;
+      canvas.height = targetPxH;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    resize();
+    syncSize(true);
 
-    const onResize = resize;
+    const onResize = function () {
+      if (resizeRaf || typeof window.requestAnimationFrame !== 'function') return;
+      resizeRaf = window.requestAnimationFrame(function () {
+        resizeRaf = null;
+        syncSize(false);
+      });
+    };
     window.addEventListener('resize', onResize, { passive: true });
     state.listeners.push({ target: window, type: 'resize', fn: onResize });
+
+    const particles = [];
+    const totalFlakes = 44;
+    const totalSnowballs = 10;
+    const totalStars = 12;
 
     for (let i = 0; i < totalFlakes + totalSnowballs + totalStars; i++) {
       const isSnowball = i >= totalFlakes && i < totalFlakes + totalSnowballs;
       const isStar = i >= totalFlakes + totalSnowballs;
       particles.push({
         kind: isStar ? 'star' : (isSnowball ? 'snowball' : 'flake'),
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: isSnowball ? (5 + Math.random() * 4.5) : (isStar ? (2 + Math.random() * 2) : (1.2 + Math.random() * 2.4)),
-        vy: isSnowball ? (1.2 + Math.random() * 1.1) : (isStar ? (0.35 + Math.random() * 0.45) : (0.65 + Math.random() * 0.95)),
-        vx: (Math.random() - 0.5) * 0.55,
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
+        r: isSnowball ? (5 + Math.random() * 4.2) : (isStar ? (2 + Math.random() * 1.8) : (1.2 + Math.random() * 2.2)),
+        vy: isSnowball ? (1.1 + Math.random() * 0.9) : (isStar ? (0.35 + Math.random() * 0.4) : (0.6 + Math.random() * 0.85)),
+        vx: (Math.random() - 0.5) * 0.5,
         phase: Math.random() * Math.PI * 2,
-        alpha: isSnowball ? (0.65 + Math.random() * 0.25) : (0.45 + Math.random() * 0.45)
+        alpha: isSnowball ? (0.62 + Math.random() * 0.25) : (0.42 + Math.random() * 0.42)
       });
     }
 
-    function drawFrame(reduced) {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      ctx.clearRect(0, 0, w, h);
+    function drawFrame(reduced, dtScale) {
+      ctx.clearRect(0, 0, viewW, viewH);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         if (!reduced) {
-          p.phase += 0.025;
-          p.x += p.vx + Math.sin(p.phase) * 0.35;
-          p.y += p.vy;
-          if (p.y > h + 16) {
+          p.phase += 0.025 * dtScale;
+          p.x += (p.vx + Math.sin(p.phase) * 0.35) * dtScale;
+          p.y += p.vy * dtScale;
+          if (p.y > viewH + 16) {
             p.y = -14;
-            p.x = Math.random() * w;
+            p.x = Math.random() * viewW;
           }
-          if (p.x > w + 16) p.x = -12;
-          if (p.x < -16) p.x = w + 12;
+          if (p.x > viewW + 16) p.x = -12;
+          if (p.x < -16) p.x = viewW + 12;
         }
 
-        if (p.kind === 'snowball') {
+        if (sprites) {
+          if (p.kind === 'snowball') {
+            ctx.globalAlpha = p.alpha;
+            const d = p.r * 2.1;
+            ctx.drawImage(sprites.snowball, p.x - p.r, p.y - p.r, d, d);
+          } else if (p.kind === 'star') {
+            ctx.globalAlpha = reduced ? 0.72 : (0.42 + 0.5 * Math.abs(Math.sin(p.phase * 1.4)));
+            const d = p.r * 2.4;
+            ctx.drawImage(sprites.star, p.x - p.r, p.y - p.r, d, d);
+          } else {
+            ctx.globalAlpha = p.alpha;
+            const d = p.r * 2.2;
+            ctx.drawImage(sprites.flake, p.x - p.r, p.y - p.r, d, d);
+          }
+        } else if (p.kind === 'snowball') {
           const grad = ctx.createRadialGradient(p.x - p.r * 0.25, p.y - p.r * 0.25, 1, p.x, p.y, p.r);
           grad.addColorStop(0, `rgba(255, 255, 255, ${p.alpha})`);
           grad.addColorStop(0.65, `rgba(224, 242, 254, ${p.alpha * 0.72})`);
@@ -483,28 +568,38 @@
           ctx.fill();
         }
       }
+      if (sprites) ctx.globalAlpha = 1;
     }
 
-    function tick() {
-      if (!state.active) return;
-      if (document.hidden || prefersReducedMotion()) {
-        drawFrame(true);
+    let lastTs = 0;
+    function tick(ts) {
+      if (!state.active || state.paused || document.hidden || prefersReducedMotion()) {
+        if (!state.paused && state.active && prefersReducedMotion()) {
+          drawFrame(true, 1);
+        }
         state.rafId = null;
         return;
       }
-      drawFrame(false);
+      const now = typeof ts === 'number' ? ts : Date.now();
+      const dtScale = lastTs ? Math.min(Math.max((now - lastTs) / 16.667, 0.5), 2.5) : 1;
+      lastTs = now;
+      drawFrame(false, dtScale);
       state.rafId = window.requestAnimationFrame(tick);
     }
 
+    state.resumeTick = function () {
+      if (!state.active || state.paused || document.hidden || prefersReducedMotion() || state.rafId) return;
+      lastTs = 0;
+      state.rafId = window.requestAnimationFrame(tick);
+    };
+
     const onVis = function () {
-      if (!document.hidden && state.active && !state.rafId && !prefersReducedMotion()) {
-        state.rafId = window.requestAnimationFrame(tick);
-      }
+      if (!document.hidden) state.resumeTick();
     };
     document.addEventListener('visibilitychange', onVis);
     state.listeners.push({ target: document, type: 'visibilitychange', fn: onVis });
 
-    tick();
+    tick(0);
   }
 
   function updateControlsUI() {
@@ -526,6 +621,77 @@
       muteBtn.setAttribute('title', muted ? 'Unmute Chimes' : 'Mute Chimes');
       muteBtn.textContent = muted ? 'Unmute' : 'Mute';
     }
+  }
+
+  function syncNavbarAndModalState() {
+    if (typeof document === 'undefined' || !document.documentElement) return;
+    const navEl = document.getElementById('navbar');
+    if (navEl && typeof navEl.getBoundingClientRect === 'function') {
+      const h = Math.round(navEl.getBoundingClientRect().height || 64);
+      if (h > 20 && document.documentElement.style && typeof document.documentElement.style.setProperty === 'function') {
+        document.documentElement.style.setProperty('--av-xmas-nav-h', `${h}px`);
+      }
+    }
+
+    const gameModal = document.getElementById('game-modal');
+    const studioModal = document.getElementById('theme-studio-modal');
+    const legendModal = document.getElementById('badge-legend-modal');
+    const authorDrawer = document.getElementById('author-games-drawer');
+    const backupModal = document.getElementById('backup-restore-modal');
+
+    const hasModal =
+      Boolean(gameModal && gameModal.classList && gameModal.classList.contains('active')) ||
+      Boolean(studioModal && studioModal.style && studioModal.style.display && studioModal.style.display !== 'none') ||
+      Boolean(legendModal && legendModal.classList && (legendModal.classList.contains('active') || legendModal.classList.contains('open'))) ||
+      Boolean(authorDrawer && authorDrawer.classList && authorDrawer.classList.contains('open')) ||
+      Boolean(backupModal && backupModal.classList && (backupModal.classList.contains('active') || backupModal.classList.contains('open')));
+
+    if (document.documentElement.classList) {
+      if (hasModal) {
+        document.documentElement.classList.add('av-xmas-modal-open');
+      } else {
+        document.documentElement.classList.remove('av-xmas-modal-open');
+      }
+    }
+    const wasPaused = state.paused;
+    state.paused = hasModal;
+    if (wasPaused && !state.paused && typeof state.resumeTick === 'function') {
+      state.resumeTick();
+    }
+  }
+
+  function bindUiSyncWatchers() {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    const onGameLaunch = function () {
+      state.paused = true;
+      if (document.documentElement) document.documentElement.classList.add('av-xmas-modal-open');
+    };
+    const onGameClose = function () {
+      syncNavbarAndModalState();
+    };
+    window.addEventListener('arcadeverse:game-launched', onGameLaunch);
+    window.addEventListener('arcadeverse:game-closed', onGameClose);
+    state.listeners.push({ target: window, type: 'arcadeverse:game-launched', fn: onGameLaunch });
+    state.listeners.push({ target: window, type: 'arcadeverse:game-closed', fn: onGameClose });
+
+    const onScrollOrResize = function () {
+      syncNavbarAndModalState();
+    };
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    state.listeners.push({ target: window, type: 'scroll', fn: onScrollOrResize });
+    state.listeners.push({ target: window, type: 'resize', fn: onScrollOrResize });
+
+    if (typeof MutationObserver === 'function') {
+      ['game-modal', 'theme-studio-modal', 'badge-legend-modal', 'author-games-drawer', 'backup-restore-modal'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const obs = new MutationObserver(syncNavbarAndModalState);
+        obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+        state.observers.push(obs);
+      });
+    }
+    syncNavbarAndModalState();
   }
 
   function injectChristmasStage() {
@@ -571,14 +737,20 @@
       });
     }
 
-    // 3. Flying Santa & Sleigh Flyby
+    // 3. Flying Santa & Sleigh Silhouette inside Overflow-Clipped Sky Stage
     if (!document.getElementById('av-christmas-santa-flyby')) {
+      const stage = document.createElement('div');
+      stage.id = 'av-christmas-santa-stage';
+      stage.className = 'av-xmas-santa-stage';
+      stage.setAttribute('aria-hidden', 'true');
+
       const santa = document.createElement('div');
       santa.id = 'av-christmas-santa-flyby';
       santa.className = 'av-xmas-santa-flyby';
       santa.setAttribute('aria-hidden', 'true');
       santa.innerHTML = createSantaSvg();
-      document.body.appendChild(santa);
+      stage.appendChild(santa);
+      document.body.appendChild(stage);
     }
 
     // 4. Corner Interactive Christmas Tree
@@ -668,6 +840,8 @@
       updateControlsUI();
     }
 
+    bindUiSyncWatchers();
+
     // Welcome chime once per session on first user gesture if unmuted
     if (!state.teardownBound) {
       state.teardownBound = true;
@@ -701,17 +875,28 @@
       window.cancelAnimationFrame(state.rafId);
       state.rafId = null;
     }
+    state.resumeTick = null;
+    state.paused = false;
+    while (state.observers.length > 0) {
+      const o = state.observers.pop();
+      try { o.disconnect(); } catch (_) {}
+    }
     while (state.listeners.length > 0) {
       const l = state.listeners.pop();
       try {
         l.target.removeEventListener(l.type, l.fn);
       } catch (_) {}
     }
+    if (typeof document !== 'undefined' && document.documentElement) {
+      document.documentElement.classList.remove('av-xmas-modal-open');
+      document.documentElement.style.removeProperty('--av-xmas-nav-h');
+    }
     [
       'av-christmas-snow-canvas',
       'av-christmas-garland',
       'av-xmas-bell-left',
       'av-xmas-bell-right',
+      'av-christmas-santa-stage',
       'av-christmas-santa-flyby',
       'av-christmas-tree-btn',
       'av-christmas-hero-ribbon',

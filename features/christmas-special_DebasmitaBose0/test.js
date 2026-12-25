@@ -139,6 +139,11 @@ test('CSS braces balanced, zero Unicode emojis, and Theme Studio / navbar integr
   assert.ok(navbarJs.includes('data-seasonal'));
   assert.ok(studioJs.includes('studio-christmas-activate-btn'));
   assert.ok(studioJs.includes('christmas_special'));
+
+  // Regression guards for fixed SVG bulb transform origin, 3D card transparency, and modal hiding
+  assert.ok(css.includes('transform-box: fill-box'), 'SVG bulbs must keep transform-box: fill-box to avoid coordinate origin jump glitch');
+  assert.ok(css.includes('html[data-seasonal="christmas"] .game-card-front'), 'Christmas styles must target .game-card-front without breaking 3D flip');
+  assert.ok(css.includes('html.av-xmas-modal-open'), 'Modal suppression class must hide festive overlays when modals open');
 });
 
 test('activate/deactivate lifecycle swaps data-prev-theme, injects decorations, and cleans up DOM cleanly', () => {
@@ -247,6 +252,7 @@ test('activate/deactivate lifecycle swaps data-prev-theme, injects decorations, 
     assert.equal(classes.has('theme-christmas-special'), true);
     assert.ok(createdById.has('av-christmas-snow-canvas'));
     assert.ok(createdById.has('av-christmas-garland'));
+    assert.ok(createdById.has('av-christmas-santa-stage'));
     assert.ok(createdById.has('av-christmas-santa-flyby'));
     assert.ok(createdById.has('av-christmas-tree-btn'));
     assert.ok(createdById.has('av-christmas-hero-ribbon'));
@@ -258,6 +264,7 @@ test('activate/deactivate lifecycle swaps data-prev-theme, injects decorations, 
     assert.equal(attrs['data-theme'], 'light');
     assert.equal(attrs['data-prev-theme'], undefined);
     assert.equal(createdById.has('av-christmas-snow-canvas'), false);
+    assert.equal(createdById.has('av-christmas-santa-stage'), false);
     assert.equal(createdById.has('av-christmas-controls'), false);
   } finally {
     global.document = prevDoc;

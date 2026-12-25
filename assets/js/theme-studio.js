@@ -491,6 +491,13 @@
 
     const p = palette || DEFAULT_THEME;
 
+    if (p.id !== 'christmas_special' &&
+        rootEl.getAttribute('data-seasonal') === 'christmas' &&
+        typeof window !== 'undefined' && window.ArcadeChristmas &&
+        typeof window.ArcadeChristmas.deactivate === 'function') {
+      window.ArcadeChristmas.deactivate(true);
+    }
+
     if (p.id === 'synthwave_outrun') {
       rootEl.setAttribute('data-theme', 'synthwave-outrun');
       if (typeof window !== 'undefined' && window.ThemeCustomizer && typeof window.ThemeCustomizer.toggleHorizonGrid === 'function') {

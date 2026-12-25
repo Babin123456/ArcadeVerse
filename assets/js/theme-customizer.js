@@ -131,6 +131,15 @@
     buttonText: '#ffffff'
   };
 
+  function clearSeasonalIfPersisting(persist) {
+    if (!persist || typeof document === 'undefined' || !document.documentElement) return;
+    if (document.documentElement.getAttribute('data-seasonal') === 'christmas' &&
+        typeof window !== 'undefined' && window.ArcadeChristmas &&
+        typeof window.ArcadeChristmas.deactivate === 'function') {
+      window.ArcadeChristmas.deactivate(true);
+    }
+  }
+
   /**
    * Injects or removes the pure CSS animated horizon grid beneath the catalog header.
    * @param {boolean} enable
@@ -171,6 +180,7 @@
    * @param {boolean} persist
    */
   function applyVectorGreenTheme(persist = true) {
+    clearSeasonalIfPersisting(persist);
     toggleHorizonGrid(false);
     const palette = VECTOR_GREEN_PALETTE;
     const rootEl = typeof document !== 'undefined' ? document.documentElement : null;
@@ -271,6 +281,7 @@
    * @param {boolean} persist
    */
   function applySynthwaveOutrun(persist = true) {
+    clearSeasonalIfPersisting(persist);
     const palette = SYNTHWAVE_OUTRUN_PALETTE;
     const rootEl = typeof document !== 'undefined' ? document.documentElement : null;
 
@@ -310,6 +321,7 @@
    * @param {boolean} persist
    */
   function applySolarizedMode(mode, persist = true) {
+    clearSeasonalIfPersisting(persist);
     toggleHorizonGrid(false);
     const targetMode = mode === 'light' ? 'light' : 'dark';
     const palette = SOLARIZED_PALETTES[targetMode];
@@ -362,6 +374,7 @@
    * @param {boolean} persist
    */
   function applyAmberTerminal(persist = true) {
+    clearSeasonalIfPersisting(persist);
     const rootEl = typeof document !== 'undefined' ? document.documentElement : null;
 
     if (rootEl) {
@@ -390,6 +403,7 @@
    * @param {boolean} persist
    */
   function applyGameBoyDMGTheme(persist = true) {
+    clearSeasonalIfPersisting(persist);
     const palette = GAMEBOY_DMG_PALETTE;
     const rootEl = typeof document !== 'undefined' ? document.documentElement : null;
 
