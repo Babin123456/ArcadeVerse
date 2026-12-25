@@ -12724,5 +12724,65 @@
     "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cosmic-surge_debasmita",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5538",
     "published_at": "2026-12-25T07:14:25.453Z"
+  },
+  {
+    "number": 5549,
+    "title": "[Feature/Loader]: Theme-Aware Gaming Boot Splash & Page Transition Loader Across All Active Palettes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5549",
+    "published_at": "2026-12-25T09:41:51.542Z"
+  },
+  {
+    "number": 5550,
+    "title": "[Fix/Leaderboard]: Mobile Card Layout & Pinned Identity Columns for Standings Table Below 640px",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5550",
+    "published_at": "2026-12-25T09:41:57.077Z"
+  },
+  {
+    "number": 5551,
+    "title": "[Fix/Leaderboard]: Theme-Matched Styling & Light-Mode Contrast for Toolbar, Repo Input, Sync Status, and Switcher",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5551",
+    "published_at": "2026-12-25T09:42:02.642Z"
+  },
+  {
+    "number": 5552,
+    "title": "[Fix/Leaderboard]: Reconcile Conflicting Podium Grid & Breakpoint Rules Across style.css, pages.css, and leaderboard.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5552",
+    "published_at": "2026-12-25T09:42:08.231Z"
+  },
+  {
+    "number": 5553,
+    "title": "[Fix/Leaderboard]: Add Shimmer Loading Skeletons & Interactive Retry State During GitHub API Sync",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5553",
+    "published_at": "2026-12-25T09:42:13.742Z"
+  },
+  {
+    "number": 5554,
+    "title": "[Fix/Leaderboard]: Synchronize Admin Spotlight Live Stats, Authored Game Counts, and Trophy Card Binding",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5554",
+    "published_at": "2026-12-25T09:42:19.281Z"
+  },
+  {
+    "number": 5555,
+    "title": "[Fix/Leaderboard]: Responsive Table Header Controls, Search Clear Button & Tier Filter Scroll Indicators",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5555",
+    "published_at": "2026-12-25T09:42:24.862Z"
+  },
+  {
+    "number": 5556,
+    "title": "[Fix/Leaderboard]: Audit Author Games Drawer Focus Trap, Mobile Bottom-Sheet UX, and Theme Parity",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5556",
+    "published_at": "2026-12-25T09:42:30.460Z"
+  },
+  {
+    "number": 5557,
+    "title": "[Fix/Leaderboard]: Responsive Layout Overhaul for Engine Explainer Grid, Point Banner & Pagination Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5557",
+    "published_at": "2026-12-25T09:42:35.998Z"
+  },
+  {
+    "number": 5558,
+    "title": "[Enhancement/Leaderboard]: Add Interactive Score Formula Breakdown & Live Filtered Count Badge in Standings",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5558",
+    "published_at": "2026-12-25T09:42:41.479Z"
   }
 ]
