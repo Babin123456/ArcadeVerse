@@ -13354,5 +13354,65 @@
     "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/clavichord-bebung_Babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5653",
     "published_at": "2026-12-25T13:47:08.282Z"
+  },
+  {
+    "number": 5654,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/clockwork-beacon_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5654",
+    "published_at": "2026-12-25T13:51:27.866Z"
+  },
+  {
+    "number": 5655,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/clockwork-escapement_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5655",
+    "published_at": "2026-12-25T13:51:33.401Z"
+  },
+  {
+    "number": 5656,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cloisonne-frit_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5656",
+    "published_at": "2026-12-25T13:51:38.918Z"
+  },
+  {
+    "number": 5657,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/coffer-caisson_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5657",
+    "published_at": "2026-12-25T13:51:44.428Z"
+  },
+  {
+    "number": 5658,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cofferdam-pump_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5658",
+    "published_at": "2026-12-25T13:51:50.003Z"
+  },
+  {
+    "number": 5659,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cog-railway_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5659",
+    "published_at": "2026-12-25T13:51:55.496Z"
+  },
+  {
+    "number": 5660,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/compass-rose_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5660",
+    "published_at": "2026-12-25T13:52:01.018Z"
+  },
+  {
+    "number": 5661,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/coolant-flow_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5661",
+    "published_at": "2026-12-25T13:52:06.505Z"
+  },
+  {
+    "number": 5662,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cooperage-hoop_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5662",
+    "published_at": "2026-12-25T13:52:12.085Z"
+  },
+  {
+    "number": 5663,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/copper-etcher_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5663",
+    "published_at": "2026-12-25T13:52:17.508Z"
   }
 ]
