@@ -14380,5 +14380,65 @@
     "title": "[New Game]: 'Timber Tycoon' — Real-time forest stewardship and river-mill logistics sim balancing sustainable replanting, dam floodgates, and sawmill delivery contracts (300+ LOC)",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5825",
     "published_at": "2026-12-25T17:48:15.952Z"
+  },
+  {
+    "number": 5826,
+    "title": "[New Game]: 'Apex Gauntlet' — Precision momentum platformer across 6 themed sectors with coyote time, wall slides, mid-air dash crystals, and speedrun split timer (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5826",
+    "published_at": "2026-12-25T17:49:27.127Z"
+  },
+  {
+    "number": 5827,
+    "title": "[New Game]: 'Nebula Armada' — Vertical scrolling arcade shoot-em-up with modular wingman drones, 3-tier weapon evolutions, graze-bonus multiplier, and mid-boss waves (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5827",
+    "published_at": "2026-12-25T17:49:32.573Z"
+  },
+  {
+    "number": 5828,
+    "title": "[New Game]: 'Quarry Run' — Endless procedural minecart & ceiling-grapple canyon runner with 3-rail switching, destructible barriers, and thermal fever mode (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5828",
+    "published_at": "2026-12-25T17:49:38.065Z"
+  },
+  {
+    "number": 5829,
+    "title": "[New Game]: 'Prism Tactics' — 15-stage chromatic laser-routing puzzle featuring RGB additive color combiners, beam splitters, portals, and par-move star medals (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5829",
+    "published_at": "2026-12-25T17:49:43.569Z"
+  },
+  {
+    "number": 5830,
+    "title": "[New Game]: 'Flux Reactor' — Real-time thermal-hydraulic reactor operator balancing control rods, coolant pumps, turbine pressure valves, and SCRAM cascade emergencies (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5830",
+    "published_at": "2026-12-25T17:49:49.092Z"
+  },
+  {
+    "number": 5831,
+    "title": "[Feature/UI]: Arcade Boot Preloader & Theme-Matched Splash Engine (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5831",
+    "published_at": "2026-12-25T17:49:54.645Z"
+  },
+  {
+    "number": 5832,
+    "title": "[Feature/UX]: Multi-Facet Boolean Tag Synergy Matrix & Deck Builder (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5832",
+    "published_at": "2026-12-25T17:50:00.204Z"
+  },
+  {
+    "number": 5833,
+    "title": "[Feature/UI]: Hall of Fame Side-by-Side Contributor Rivalry Radar Drawer (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5833",
+    "published_at": "2026-12-25T17:50:05.693Z"
+  },
+  {
+    "number": 5834,
+    "title": "[Feature/Tools]: Per-Game Input Profile & Virtual Touch Layout Editor (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5834",
+    "published_at": "2026-12-25T17:50:11.193Z"
+  },
+  {
+    "number": 5835,
+    "title": "[Feature/Audio]: Multi-Voice Web Audio Chiptune Sequencer & Dynamic Jukebox (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5835",
+    "published_at": "2026-12-25T17:50:16.751Z"
   }
 ]
