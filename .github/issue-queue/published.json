@@ -13894,5 +13894,65 @@
     "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/hydrofoil-craft_babin123456",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5744",
     "published_at": "2026-12-25T16:13:00.990Z"
+  },
+  {
+    "number": 5745,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/icebreaker-hull_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5745",
+    "published_at": "2026-12-25T16:29:46.301Z"
+  },
+  {
+    "number": 5746,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/interlock-frame_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5746",
+    "published_at": "2026-12-25T16:29:51.841Z"
+  },
+  {
+    "number": 5747,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/ion-thruster_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5747",
+    "published_at": "2026-12-25T16:29:57.314Z"
+  },
+  {
+    "number": 5748,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/jetty-dredger_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5748",
+    "published_at": "2026-12-25T16:30:02.837Z"
+  },
+  {
+    "number": 5749,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/karst-siphon_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5749",
+    "published_at": "2026-12-25T16:30:08.430Z"
+  },
+  {
+    "number": 5750,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/keelhauler-reef_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5750",
+    "published_at": "2026-12-25T16:30:13.909Z"
+  },
+  {
+    "number": 5751,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/kelp-harvester_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5751",
+    "published_at": "2026-12-25T16:30:19.453Z"
+  },
+  {
+    "number": 5752,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/kelvin-dropper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5752",
+    "published_at": "2026-12-25T16:30:24.938Z"
+  },
+  {
+    "number": 5753,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/kiln-master_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5753",
+    "published_at": "2026-12-25T16:30:30.481Z"
+  },
+  {
+    "number": 5754,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/kinetic-loom_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5754",
+    "published_at": "2026-12-25T16:30:35.900Z"
   }
 ]
