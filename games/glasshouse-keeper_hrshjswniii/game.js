@@ -21,19 +21,82 @@
     { id: "lamp", name: "Grow light", detail: "Light radius 1", kind: "fixture", icon: "lamp" },
     { id: "habitat", name: "Habitat arch", detail: "Buffers nearby stress", kind: "fixture", icon: "habitat" }
   ];
-  const level = {
-    title: "Fern Hollow",
-    description: "Set up a stable fern garden and maintain plant health for two study days.",
-    baseLight: 2,
-    baseMoisture: 2,
-    season: "Spring",
-    weather: [{ name: "Mild", light: 0, moisture: 0 }, { name: "Cloudy", light: -1, moisture: 0 }],
-    inventory: { fern: 2, orchid: 0, cactus: 0, moss: 0, sunflower: 0, water: 1, lamp: 0, habitat: 0 },
-    goals: { healthy: 2, comfort: 2 },
-    daysToWin: 2,
-    maxDays: 5,
-    hint: "Place both ferns in the middle rows. Keep their moisture at two or three and light at one or two."
-  };
+  const levels = [
+    {
+      title: "Fern Hollow", description: "Set up a stable fern garden and maintain plant health for two study days.",
+      baseLight: 2, baseMoisture: 2, season: "Spring",
+      weather: [{ name: "Mild", light: 0, moisture: 0 }, { name: "Cloudy", light: -1, moisture: 0 }],
+      inventory: { fern: 2, water: 1 }, goals: { healthy: 2, comfort: 2 }, daysToWin: 2, maxDays: 5,
+      hint: "Place both ferns in the middle rows. Keep their moisture at two or three and light at one or two."
+    },
+    {
+      title: "Sunroom", description: "Grow bright-loving flowers through a cloudy spell.",
+      baseLight: 2, baseMoisture: 2, season: "Early Summer",
+      weather: [{ name: "Bright", light: 1, moisture: 0 }, { name: "Cloudy", light: -1, moisture: 0 }],
+      inventory: { sunflower: 2, lamp: 1 }, goals: { healthy: 2, comfort: 2 }, daysToWin: 2, maxDays: 5,
+      hint: "Sunflowers need the highest light setting. Put the grow light between them so it reaches both beds."
+    },
+    {
+      title: "Moss Walk", description: "Keep a carpet of moss damp without flooding the whole bed.",
+      baseLight: 1, baseMoisture: 1, season: "Mist Season",
+      weather: [{ name: "Soft Rain", light: 0, moisture: 1 }, { name: "Dry Break", light: 0, moisture: 0 }],
+      inventory: { moss: 3, water: 2 }, goals: { healthy: 3, comfort: 3 }, daysToWin: 2, maxDays: 5,
+      hint: "Moss likes dim light and steady moisture. A water source can cover several nearby beds at once."
+    },
+    {
+      title: "Orchid House", description: "Balance two companion species through a dry week.",
+      baseLight: 2, baseMoisture: 2, season: "Dry Spring",
+      weather: [{ name: "Clear", light: 0, moisture: 0 }, { name: "Dry Air", light: 0, moisture: -1 }],
+      inventory: { fern: 2, orchid: 2, water: 1 }, goals: { healthy: 4, diversity: 2, comfort: 3 }, daysToWin: 2, maxDays: 6,
+      hint: "Orchids and ferns are companions. Place them close together and keep the water source within one bed of each group."
+    },
+    {
+      title: "Drought Glass", description: "Choose plants that can thrive with very little moisture.",
+      baseLight: 3, baseMoisture: 0, season: "High Summer",
+      weather: [{ name: "Dry Heat", light: 0, moisture: 0 }, { name: "Hot Wind", light: 0, moisture: 0 }],
+      inventory: { cactus: 3, sunflower: 1 }, goals: { healthy: 3, comfort: 3 }, daysToWin: 3, maxDays: 6,
+      hint: "Cacti are adapted to dry conditions and strong light. Sunflowers need moisture, so reserve water for one if you plant it."
+    },
+    {
+      title: "Canopy Cloud", description: "Use habitat cover to help shade plants through changing light.",
+      baseLight: 2, baseMoisture: 2, season: "Cloud Forest",
+      weather: [{ name: "Filtered Sun", light: 0, moisture: 0 }, { name: "Deep Cloud", light: -1, moisture: 1 }],
+      inventory: { fern: 2, moss: 2, habitat: 1 }, goals: { healthy: 4, diversity: 2, comfort: 3, habitat: 1 }, daysToWin: 2, maxDays: 6,
+      hint: "Habitat arches soften one step of light or moisture stress for neighboring plants. Keep moss close to the arch."
+    },
+    {
+      title: "Watergarden", description: "Maintain a mixed planting beside a rising humidity cycle.",
+      baseLight: 2, baseMoisture: 2, season: "Monsoon",
+      weather: [{ name: "Humid", light: 0, moisture: 1 }, { name: "Rainbreak", light: 0, moisture: 0 }],
+      inventory: { fern: 2, orchid: 2, water: 1, lamp: 1, habitat: 1 }, goals: { healthy: 4, diversity: 2, comfort: 3, habitat: 1 }, daysToWin: 2, maxDays: 6,
+      hint: "Orchids prefer less moisture than ferns. Use the habitat arch to buffer a nearby orchid and space the water feature carefully."
+    },
+    {
+      title: "Season Wheel", description: "Prepare a resilient mixed biome for bright days and dry breaks.",
+      baseLight: 2, baseMoisture: 2, season: "Late Summer",
+      weather: [{ name: "Bright Dry", light: 1, moisture: -1 }, { name: "Cloudy Damp", light: -1, moisture: 1 }, { name: "Still Air", light: 0, moisture: 0 }],
+      inventory: { fern: 2, cactus: 2, moss: 1, sunflower: 1, water: 1, lamp: 1, habitat: 1 },
+      goals: { healthy: 5, diversity: 3, comfort: 4, habitat: 1 }, challenge: { label: "Keep five plants comfortable", comfort: 5 }, daysToWin: 2, maxDays: 7,
+      hint: "Use the habitat arch to broaden comfort ranges. Group plants by needs, then place fixtures where more than one group can benefit."
+    },
+    {
+      title: "Biodiversity Survey", description: "Keep a wide range of species comfortable through three weather patterns.",
+      baseLight: 2, baseMoisture: 2, season: "Autumn",
+      weather: [{ name: "Calm", light: 0, moisture: 0 }, { name: "Rainfall", light: -1, moisture: 1 }, { name: "Dry Wind", light: 1, moisture: -1 }],
+      inventory: { fern: 2, orchid: 1, cactus: 1, moss: 1, sunflower: 1, water: 1, lamp: 1, habitat: 1 },
+      goals: { healthy: 5, diversity: 4, comfort: 4, habitat: 1 }, challenge: { label: "Use all five species", diversity: 5 }, daysToWin: 3, maxDays: 8,
+      hint: "Choose at least four different species. The habitat arch adds resilience while the lamp and water source cover more exact needs."
+    },
+    {
+      title: "Biome in Balance", description: "Hold a diverse greenhouse steady through a full seasonal cycle.",
+      baseLight: 2, baseMoisture: 2, season: "Season Turn",
+      weather: [{ name: "Sunbreak", light: 1, moisture: -1 }, { name: "Rainfall", light: -1, moisture: 1 }, { name: "Mild", light: 0, moisture: 0 }],
+      inventory: { fern: 2, orchid: 2, cactus: 2, moss: 1, sunflower: 1, water: 2, lamp: 2, habitat: 2 },
+      goals: { healthy: 7, diversity: 4, comfort: 6, habitat: 2 }, challenge: { label: "Keep every plant healthy", healthy: 8, diversity: 5 }, daysToWin: 3, maxDays: 9,
+      hint: "Build small climate zones instead of trying to give every plant identical conditions. Leave companion pairs together and use both habitat arches."
+    }
+  ];
+  let level = levels[0];
 
   const state = {
     garden: new Map(),
@@ -47,7 +110,12 @@
     health: new Map(),
     preview: null,
     failed: false,
-    completed: false
+    completed: false,
+    levelIndex: 0,
+    unlocked: 1,
+    completedLevels: new Set(),
+    challengeLevels: new Set(),
+    bestDays: Array(levels.length).fill(null)
   };
   const dom = {
     grid: document.getElementById("garden-grid"),
@@ -228,11 +296,13 @@
 
   function renderObjectives() {
     const current = metrics(state.day);
+    const moistureGoal = level.goals.averageMoisture;
     const objectiveDefs = [
       { key: "healthy", label: `Healthy plants: ${current.healthy} / ${level.goals.healthy}`, met: current.healthy >= level.goals.healthy },
       { key: "diversity", label: `Species diversity: ${current.diversity} / ${level.goals.diversity || 1}`, met: current.diversity >= (level.goals.diversity || 1) },
       { key: "comfort", label: `Plants in preferred conditions: ${current.comfort} / ${level.goals.comfort || 0}`, met: current.comfort >= (level.goals.comfort || 0) },
-      { key: "habitat", label: `Habitat features: ${current.habitat} / ${level.goals.habitat || 0}`, met: current.habitat >= (level.goals.habitat || 0), visible: level.goals.habitat > 0 }
+      { key: "habitat", label: `Habitat features: ${current.habitat} / ${level.goals.habitat || 0}`, met: current.habitat >= (level.goals.habitat || 0), visible: level.goals.habitat > 0 },
+      { key: "moisture", label: `Average moisture: ${current.averageMoisture.toFixed(1)} / ${moistureGoal ? `${moistureGoal[0]}-${moistureGoal[1]}` : ""}`, met: moistureGoal && current.averageMoisture >= moistureGoal[0] && current.averageMoisture <= moistureGoal[1], visible: Boolean(moistureGoal) }
     ];
     dom.objectives.innerHTML = "";
     objectiveDefs.filter((objective) => objective.key !== "diversity" || level.goals.diversity > 1)
@@ -244,6 +314,14 @@
         row.textContent = objective.label;
         dom.objectives.appendChild(row);
       });
+    if (level.challenge) {
+      const challengeValues = Object.entries(level.challenge).filter(([key]) => key !== "label");
+      const challengeMet = challengeValues.every(([key, target]) => current[key] >= target);
+      const challengeRow = document.createElement("div");
+      challengeRow.className = `objective-row${challengeMet ? " met" : ""}`;
+      challengeRow.textContent = `Optional: ${level.challenge.label}`;
+      dom.objectives.appendChild(challengeRow);
+    }
     const dayRow = document.createElement("div");
     dayRow.className = `objective-row${state.streak >= level.daysToWin ? " met" : ""}`;
     dayRow.textContent = `Stable study days: ${state.streak} / ${level.daysToWin}`;
@@ -254,22 +332,28 @@
 
   function renderCampaign() {
     dom.levels.innerHTML = "";
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "level-button current unlocked";
-    button.textContent = "01";
-    button.setAttribute("aria-label", "Garden 1: Fern Hollow");
-    dom.levels.appendChild(button);
+    levels.forEach((campaignLevel, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `level-button${index === state.levelIndex ? " current" : ""}${index < state.unlocked ? " unlocked" : ""}${state.completedLevels.has(index) ? " complete" : ""}${state.challengeLevels.has(index) ? " challenge" : ""}`;
+      button.textContent = String(index + 1).padStart(2, "0");
+      button.disabled = index >= state.unlocked;
+      button.title = button.disabled ? "Complete the previous garden to unlock" : `Garden ${index + 1}: ${campaignLevel.title}`;
+      button.setAttribute("aria-label", button.title);
+      button.setAttribute("aria-current", index === state.levelIndex ? "step" : "false");
+      button.addEventListener("click", () => loadLevel(index));
+      dom.levels.appendChild(button);
+    });
   }
 
   function render() {
     dom.title.textContent = level.title;
     dom.description.textContent = level.description;
-    dom.number.textContent = "01 / 10";
+    dom.number.textContent = `${String(state.levelIndex + 1).padStart(2, "0")} / ${String(levels.length).padStart(2, "0")}`;
     dom.day.textContent = `${state.day} / ${level.maxDays}`;
     dom.season.textContent = `${level.season.toUpperCase()} · ${currentWeather(state.day).name.toUpperCase()}`;
     document.getElementById("undo-button").disabled = state.history.length === 0;
-    document.getElementById("advance-button").disabled = state.failed || state.completed;
+    document.getElementById("advance-button").disabled = state.completed;
     document.getElementById("advance-button").textContent = state.completed ? "Study Complete" : state.failed ? "Restart Study" : "Advance Day";
     document.getElementById("motion-button").textContent = reducedMotion ? "Motion: Reduced" : "Motion: On";
     document.getElementById("motion-button").setAttribute("aria-pressed", String(reducedMotion));
@@ -281,6 +365,14 @@
     renderObjectives();
     renderCampaign();
     updateClimatePreview();
+  }
+
+  function loadLevel(index) {
+    if (index < 0 || index >= state.unlocked || index >= levels.length) return;
+    state.levelIndex = index;
+    level = levels[index];
+    resetLevel();
+    dom.message.textContent = `Garden ${index + 1} selected. Arrange the bed to match its study targets.`;
   }
 
   function saveUndo() {
@@ -381,7 +473,8 @@
     const goalsMet = objective.healthy >= level.goals.healthy &&
       objective.diversity >= (level.goals.diversity || 1) &&
       objective.comfort >= (level.goals.comfort || 0) &&
-      objective.habitat >= (level.goals.habitat || 0);
+      objective.habitat >= (level.goals.habitat || 0) &&
+      (!level.goals.averageMoisture || (objective.averageMoisture >= level.goals.averageMoisture[0] && objective.averageMoisture <= level.goals.averageMoisture[1]));
     state.streak = goalsMet ? state.streak + 1 : 0;
     if (state.streak >= level.daysToWin) completeLevel();
     else if (state.day >= level.maxDays) {
@@ -397,10 +490,17 @@
   function completeLevel() {
     state.completed = true;
     state.streak = level.daysToWin;
+    state.completedLevels.add(state.levelIndex);
+    const finalMetrics = metrics(state.day);
+    if (level.challenge && Object.entries(level.challenge).filter(([key]) => key !== "label").every(([key, target]) => finalMetrics[key] >= target)) {
+      state.challengeLevels.add(state.levelIndex);
+    }
+    state.unlocked = Math.min(levels.length, Math.max(state.unlocked, state.levelIndex + 2));
     dom.message.textContent = "Study complete. The garden held its balance through the seasonal cycle.";
     render();
     playSuccess();
-    showToast("Study complete. Your biome stayed in balance.");
+    const bonus = state.challengeLevels.has(state.levelIndex) ? " Optional study also passed." : "";
+    showToast(`${state.levelIndex + 1 < levels.length ? "Study complete. The next garden is unlocked." : "Campaign complete. The greenhouse is in balance."}${bonus}`);
   }
 
   function resetLevel() {
