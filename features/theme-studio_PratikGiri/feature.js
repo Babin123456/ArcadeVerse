@@ -138,6 +138,15 @@
       accentPrimary: '#0f380f',
       accentSecondary: '#306230',
       textPrimary: '#0f380f'
+    },
+    {
+      id: 'christmas_special',
+      name: 'Christmas Special',
+      bgMain: '#051410',
+      bgCard: '#0c2219',
+      accentPrimary: '#fbbf24',
+      accentSecondary: '#e11d48',
+      textPrimary: '#f8fafc'
     }
   ];
 
@@ -482,6 +491,13 @@
 
     const p = palette || DEFAULT_THEME;
 
+    if (p.id !== 'christmas_special' &&
+        rootEl.getAttribute('data-seasonal') === 'christmas' &&
+        typeof window !== 'undefined' && window.ArcadeChristmas &&
+        typeof window.ArcadeChristmas.deactivate === 'function') {
+      window.ArcadeChristmas.deactivate(true);
+    }
+
     if (p.id === 'synthwave_outrun') {
       rootEl.setAttribute('data-theme', 'synthwave-outrun');
       if (typeof window !== 'undefined' && window.ThemeCustomizer && typeof window.ThemeCustomizer.toggleHorizonGrid === 'function') {
@@ -527,6 +543,10 @@
       localStorage.removeItem(STORAGE_KEY);
     }
 
+    if (typeof window !== 'undefined' && window.ArcadeChristmas && typeof window.ArcadeChristmas.deactivate === 'function') {
+      window.ArcadeChristmas.deactivate(true);
+    }
+
     window.dispatchEvent(new CustomEvent('arcadeverse:theme-customized', { detail: DEFAULT_THEME }));
   }
 
@@ -565,12 +585,17 @@
   function initUI() {
     if (typeof document === 'undefined') return;
 
-    // Load any saved custom theme on startup
+    const isChristmasPrimary = document.documentElement &&
+      document.documentElement.getAttribute('data-seasonal') === 'christmas';
+
+    // Load any saved custom theme on startup (yields to Dec 25 Christmas Special when primary)
     const saved = loadThemeFromStorage();
     if (saved) {
       const check = validateThemeAccessibility(saved);
       if (check.isValid) {
-        applyThemeToDocument(saved);
+        if (!isChristmasPrimary) {
+          applyThemeToDocument(saved);
+        }
         studioState.current = Object.assign({}, saved);
       }
     }
@@ -763,6 +788,32 @@
                 </button>
               </div>
             </div>
+
+            <!-- Christmas Special Seasonal Theme & Web Audio Chimes -->
+            <div class="christmas-subtoggle-group" id="studio-christmas-subtoggle">
+              <div class="christmas-subtoggle-header">
+                <span class="christmas-subtoggle-title">CHRISTMAS SPECIAL &amp; JINGLE BELLS</span>
+                <span class="christmas-subtoggle-badge" id="studio-christmas-badge">OPTIONAL</span>
+              </div>
+              <div class="christmas-subtoggle-actions">
+                <button type="button" class="christmas-studio-btn" id="studio-christmas-activate-btn" aria-label="Activate Christmas Special Theme">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" />
+                  </svg>
+                  <span>Activate Christmas Special</span>
+                </button>
+                <button type="button" class="christmas-studio-btn secondary" id="studio-christmas-chime-btn" aria-label="Play Web Audio Jingle Bells Chime">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                  </svg>
+                  <span>Jingle Bells</span>
+                </button>
+                <button type="button" class="christmas-studio-btn secondary" id="studio-christmas-deactivate-btn" aria-label="Turn Off Christmas Special Theme">
+                  <span>Turn Off</span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- Right Diagnostics & Live Preview Column -->
@@ -922,6 +973,9 @@
               window.ThemeCustomizer.switchTheme('amber-terminal');
             }
             showStudioToast('Activated Amber Phosphor CRT Terminal Theme!');
+          } else if (id === 'christmas_special') {
+            const activateBtn = document.getElementById('studio-christmas-activate-btn');
+            if (activateBtn) activateBtn.click();
           } else {
             showStudioToast(`Loaded "${found.name}" preset!`);
           }
@@ -1035,6 +1089,107 @@
         }
       });
     }
+
+    // Christmas Special Seasonal Theme Integration
+    function syncChristmasStudioState() {
+      const active = (typeof window !== 'undefined' && window.ArcadeChristmas && window.ArcadeChristmas.isActive()) ||
+        (typeof document !== 'undefined' && document.documentElement && document.documentElement.getAttribute('data-seasonal') === 'christmas');
+      const activateBtn = document.getElementById('studio-christmas-activate-btn');
+      const deactivateBtn = document.getElementById('studio-christmas-deactivate-btn');
+      const badge = document.getElementById('studio-christmas-badge');
+      if (activateBtn) {
+        activateBtn.classList.toggle('active', active);
+        activateBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+      if (deactivateBtn) {
+        deactivateBtn.style.display = active ? 'inline-flex' : 'none';
+      }
+      if (badge) {
+        const now = new Date();
+        const isDec25 = now.getMonth() === 11 && now.getDate() === 25;
+        badge.textContent = active ? (isDec25 ? 'DEC 25 ACTIVE' : 'ACTIVE') : 'OPTIONAL';
+      }
+    }
+
+    function ensureChristmasSpecialLoaded(callback) {
+      if (typeof window !== 'undefined' && window.ArcadeChristmas) {
+        callback(window.ArcadeChristmas);
+        return;
+      }
+      if (typeof document === 'undefined') return;
+      const cssHref = 'features/christmas-special_DebasmitaBose0/feature.css';
+      const jsSrc = 'features/christmas-special_DebasmitaBose0/feature.js';
+      if (document.head && !document.querySelector(`link[href="${cssHref}"]`)) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = cssHref;
+        document.head.appendChild(link);
+      }
+      let script = document.querySelector(`script[src="${jsSrc}"]`);
+      if (!script) {
+        script = document.createElement('script');
+        script.src = jsSrc;
+        script.defer = true;
+        script.addEventListener('load', () => {
+          if (window.ArcadeChristmas) callback(window.ArcadeChristmas);
+        }, { once: true });
+        document.body.appendChild(script);
+      } else {
+        script.addEventListener('load', () => {
+          if (window.ArcadeChristmas) callback(window.ArcadeChristmas);
+        }, { once: true });
+      }
+    }
+
+    const xmasActivateBtn = document.getElementById('studio-christmas-activate-btn');
+    const xmasDeactivateBtn = document.getElementById('studio-christmas-deactivate-btn');
+    const xmasChimeBtn = document.getElementById('studio-christmas-chime-btn');
+
+    if (xmasActivateBtn) {
+      xmasActivateBtn.addEventListener('click', () => {
+        const found = PRESET_PALETTES.find(p => p.id === 'christmas_special');
+        if (found) {
+          syncPaletteToControls(found);
+          updateStudioAudit();
+        }
+        ensureChristmasSpecialLoaded((xmas) => {
+          xmas.activate(true);
+          xmas.playBellChime(true);
+          syncChristmasStudioState();
+          showStudioToast('Activated Christmas Special Theme & Snowfall!');
+        });
+      });
+    }
+
+    if (xmasDeactivateBtn) {
+      xmasDeactivateBtn.addEventListener('click', () => {
+        if (window.ArcadeChristmas && typeof window.ArcadeChristmas.deactivate === 'function') {
+          window.ArcadeChristmas.deactivate(true);
+        } else if (document.documentElement) {
+          document.documentElement.removeAttribute('data-seasonal');
+          document.documentElement.classList.remove('theme-christmas-special');
+        }
+        syncChristmasStudioState();
+        showStudioToast('Returned to default website theme!');
+      });
+    }
+
+    if (xmasChimeBtn) {
+      xmasChimeBtn.addEventListener('click', () => {
+        ensureChristmasSpecialLoaded((xmas) => {
+          if (typeof localStorage !== 'undefined') {
+            try { localStorage.setItem(xmas.STORAGE_CHIME_MUTE_KEY, 'false'); } catch (_) {}
+          }
+          xmas.playJingleBellsMelody(true);
+          showStudioToast('Playing Web Audio Jingle Bells Chime!');
+        });
+      });
+    }
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('arcadeverse:christmas-changed', syncChristmasStudioState);
+    }
+    syncChristmasStudioState();
 
     // Auto-Fix Button
     const autofixBtn = document.getElementById('btn-studio-autofix');
@@ -1238,6 +1393,14 @@
 
     modal.style.display = 'flex';
     document.body.classList.add('theme-studio-open');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('arcadeverse:christmas-changed', {
+        detail: {
+          active: (window.ArcadeChristmas && window.ArcadeChristmas.isActive()) ||
+            document.documentElement.getAttribute('data-seasonal') === 'christmas'
+        }
+      }));
+    }
   }
 
   /**

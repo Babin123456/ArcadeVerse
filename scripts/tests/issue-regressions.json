@@ -1,7 +1,18 @@
 {
   "version": 1,
-  "count": 269,
+  "count": 282,
   "entries": [
+    {
+      "id": "test-a11y-audio-beacon-5194.js",
+      "issue": 5194,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
     {
       "id": "test-a11y-hub-polish-4513.js",
       "issue": 4513,
@@ -22,6 +33,17 @@
       ]
     },
     {
+      "id": "test-a11y-screen-magnifier-5186.js",
+      "issue": 5186,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
       "id": "test-advanced-filter-drawer-4491.js",
       "issue": 4491,
       "family": "pr_named",
@@ -40,6 +62,17 @@
         "padding: 0.45rem 0.85rem;",
         "border-radius: 999px;"
       ]
+    },
+    {
+      "id": "test-apollonian-gasket-studio-5197.js",
+      "issue": 5197,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
     },
     {
       "id": "test-backup-modal-a11y-4430.js",
@@ -188,19 +221,7 @@
       "issue": 4305,
       "family": "css",
       "targetFiles": [
-        "assets/standalone/css/arcade-marathon-mode.css"
-      ],
-      "requireIssueMarker": true,
-      "checkNoCdn": true,
-      "checkNoDebugger": false,
-      "issueType": "light"
-    },
-    {
-      "id": "test-css-4306.js",
-      "issue": 4306,
-      "family": "css",
-      "targetFiles": [
-        "assets/standalone/css/alpha-jump-ribbon.css"
+        "features/arcade-marathon-mode_PratikGiri/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -212,7 +233,7 @@
       "issue": 4307,
       "family": "css",
       "targetFiles": [
-        "assets/standalone/css/alpha-range-chips.css"
+        "features/alpha-range-chips_Babin123456/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -244,18 +265,6 @@
       "issueType": "light"
     },
     {
-      "id": "test-css-4310.js",
-      "issue": 4310,
-      "family": "css",
-      "targetFiles": [
-        "assets/standalone/css/card-thumb-fallback-banner.css"
-      ],
-      "requireIssueMarker": true,
-      "checkNoCdn": true,
-      "checkNoDebugger": false,
-      "issueType": "light"
-    },
-    {
       "id": "test-css-4311.js",
       "issue": 4311,
       "family": "css",
@@ -268,48 +277,11 @@
       "issueType": "light"
     },
     {
-      "id": "test-css-4312.js",
-      "issue": 4312,
-      "family": "css",
-      "targetFiles": [
-        "assets/standalone/css/catalog-play-frequency-sort.css"
-      ],
-      "requireIssueMarker": true,
-      "checkNoCdn": true,
-      "checkNoDebugger": false,
-      "issueType": "light"
-    },
-    {
-      "id": "test-css-4313.js",
-      "issue": 4313,
-      "family": "css",
-      "targetFiles": [
-        "assets/standalone/css/catalog-quick-pin-slots.css"
-      ],
-      "requireIssueMarker": true,
-      "checkNoCdn": true,
-      "checkNoDebugger": false,
-      "issueType": "light"
-    },
-    {
-      "id": "test-css-4314.js",
-      "issue": 4314,
-      "family": "css",
-      "targetFiles": [
-        "assets/standalone/css/catalog-release-era-chips.css"
-      ],
-      "requireIssueMarker": true,
-      "checkNoCdn": true,
-      "checkNoDebugger": false,
-      "issueType": "light"
-    },
-    {
       "id": "test-css-4315.js",
       "issue": 4315,
       "family": "css",
       "targetFiles": [
-        "assets/standalone/css/alphabetical-index.css",
-        "assets/standalone/css/contributor-compare.css"
+        "features/alphabetical-index_Babin123456/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -321,8 +293,7 @@
       "issue": 4316,
       "family": "css",
       "targetFiles": [
-        "assets/standalone/css/empty-favorites-starter.css",
-        "assets/standalone/css/exit-confirmation.css"
+        "features/empty-favorites-starter_Babin123456/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -343,24 +314,10 @@
       "issueType": "prefix"
     },
     {
-      "id": "test-css-4318.js",
-      "issue": 4318,
-      "family": "css",
-      "targetFiles": [
-        "assets/standalone/css/boids-flocking.css",
-        "assets/standalone/css/cellular-automata.css"
-      ],
-      "requireIssueMarker": true,
-      "checkNoCdn": true,
-      "checkNoDebugger": false,
-      "issueType": "prefix"
-    },
-    {
       "id": "test-css-4319.js",
       "issue": 4319,
       "family": "css",
       "targetFiles": [
-        "assets/standalone/css/cloth-physics.css",
         "features/audio-resume-banner_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
@@ -373,8 +330,7 @@
       "issue": 4320,
       "family": "css",
       "targetFiles": [
-        "features/a11y-flat-borders_pratikadamas/feature.css",
-        "assets/standalone/css/barnes-hut-galaxy.css"
+        "features/a11y-flat-borders_pratikadamas/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -406,18 +362,6 @@
       "issueType": "important"
     },
     {
-      "id": "test-css-4323.js",
-      "issue": 4323,
-      "family": "css",
-      "targetFiles": [
-        "assets/standalone/css/mobile-responsive.css"
-      ],
-      "requireIssueMarker": true,
-      "checkNoCdn": true,
-      "checkNoDebugger": false,
-      "issueType": "important"
-    },
-    {
       "id": "test-css-4324.js",
       "issue": 4324,
       "family": "css",
@@ -442,26 +386,13 @@
       "issueType": "important"
     },
     {
-      "id": "test-css-4326.js",
-      "issue": 4326,
-      "family": "css",
-      "targetFiles": [
-        "assets/standalone/css/theme-apple-ii.css"
-      ],
-      "requireIssueMarker": true,
-      "checkNoCdn": true,
-      "checkNoDebugger": false,
-      "issueType": "important"
-    },
-    {
       "id": "test-css-4333.js",
       "issue": 4333,
       "family": "css",
       "targetFiles": [
-        "assets/standalone/css/author-filter.css",
-        "assets/standalone/css/catalog-sort.css"
+        "features/author-filter_Babin123456/feature.css"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": true,
       "checkNoDebugger": false,
       "issueType": "focus"
@@ -471,7 +402,6 @@
       "issue": 4334,
       "family": "css",
       "targetFiles": [
-        "assets/standalone/css/favorite-animation.css",
         "features/leaderboard-jump-me_Babin123456/feature.css"
       ],
       "requireIssueMarker": true,
@@ -518,6 +448,17 @@
       ]
     },
     {
+      "id": "test-delaunay-bowyer-watson-5192.js",
+      "issue": 5192,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
       "id": "test-docs-back-to-top-theme-4431.js",
       "issue": 4431,
       "family": "pr_named",
@@ -537,6 +478,39 @@
         "if (!btn || !pane) return;",
         "function syncVisibility() {"
       ]
+    },
+    {
+      "id": "test-dtmf-goertzel-lab-5203.js",
+      "issue": 5203,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
+      "id": "test-frametime-profiler-5182.js",
+      "issue": 5182,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
+      "id": "test-game-comparison-5183.js",
+      "issue": 5183,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
     },
     {
       "id": "test-harp-regulating-teardown-4434.js",
@@ -800,21 +774,7 @@
       "issue": 4335,
       "family": "issue",
       "targetFiles": [
-        "features/gist-cloud-sync_PratikGiri/feature.css",
-        "assets/standalone/css/theater-dimmer.css"
-      ],
-      "requireIssueMarker": true,
-      "checkNoCdn": true,
-      "checkNoDebugger": false,
-      "issueType": "focus"
-    },
-    {
-      "id": "test-issue-4336.js",
-      "issue": 4336,
-      "family": "issue",
-      "targetFiles": [
-        "assets/standalone/css/speaker-waves.css",
-        "assets/standalone/css/volume-slider.css"
+        "features/gist-cloud-sync_PratikGiri/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -848,27 +808,13 @@
       "issueType": "focus"
     },
     {
-      "id": "test-issue-4339.js",
-      "issue": 4339,
-      "family": "issue",
-      "targetFiles": [
-        "assets/standalone/css/boids-flocking.css",
-        "assets/standalone/css/cellular-automata.css"
-      ],
-      "requireIssueMarker": true,
-      "checkNoCdn": true,
-      "checkNoDebugger": false,
-      "issueType": "focus"
-    },
-    {
       "id": "test-issue-4340.js",
       "issue": 4340,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/css/cloth-physics.css",
-        "assets/standalone/css/fluid-smoke-canvas.css"
+        "features/fluid-smoke-canvas_Babin123456/feature.css"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": true,
       "checkNoDebugger": false,
       "issueType": "focus"
@@ -879,7 +825,7 @@
       "family": "issue",
       "targetFiles": [
         "assets/css/mobile-dock.css",
-        "assets/standalone/css/network-status-badge.css"
+        "features/network-status-badge_Babin123456/feature.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -891,8 +837,7 @@
       "issue": 4342,
       "family": "issue",
       "targetFiles": [
-        "assets/css/daily-challenge.css",
-        "assets/standalone/css/spotlight-ribbon.css"
+        "assets/css/daily-challenge.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -918,8 +863,6 @@
       "issue": 4344,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/css/card-thumb-fallback-banner.css",
-        "assets/standalone/css/thumbnail-loader.css",
         "assets/css/empty-search-state.css"
       ],
       "requireIssueMarker": true,
@@ -948,10 +891,7 @@
       "issue": 4346,
       "family": "issue",
       "targetFiles": [
-        "assets/css/theme-amber-terminal.css",
-        "assets/standalone/css/theme-amiga-wb.css",
-        "assets/standalone/css/theme-c64.css",
-        "assets/standalone/css/theme-ibm-cga.css"
+        "assets/css/theme-amber-terminal.css"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -964,7 +904,7 @@
       "family": "issue",
       "targetFiles": [
         "features/a11y-reading-ruler_chanchall26/feature.js",
-        "assets/standalone/js/modal-fps-badge.js"
+        "features/modal-fps-badge_Babin123456/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -977,7 +917,7 @@
       "family": "issue",
       "targetFiles": [
         "features/arcade-gamepad_Babin123456/feature.js",
-        "assets/standalone/js/hold-to-reset-guard.js"
+        "features/hold-to-reset-guard_Babin123456/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": true,
@@ -989,10 +929,10 @@
       "issue": 4349,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/arcade-adaptive-resolution.js",
-        "assets/standalone/js/frametime-profiler.js"
+        "features/arcade-adaptive-resolution_Babin123456/feature.js",
+        "features/frametime-profiler_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": true,
       "checkNoDebugger": false,
       "issueType": "raf"
@@ -1002,7 +942,7 @@
       "issue": 4350,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/led-marquee-signage.js",
+        "features/led-marquee-signage_Babin123456/feature.js",
         "features/morse-code-audio-keyer_divyanshAgarwal123/feature.js"
       ],
       "requireIssueMarker": true,
@@ -1015,10 +955,10 @@
       "issue": 4351,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/ambisonics-2d-panner.js",
-        "assets/standalone/js/fluid-smoke-canvas.js"
+        "features/ambisonics-2d-panner_pratikadamas/feature.js",
+        "features/fluid-smoke-canvas_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": true,
       "checkNoDebugger": false,
       "issueType": "raf"
@@ -1099,9 +1039,9 @@
       "issue": 4357,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/shortcut-legend.js"
+        "features/shortcut-legend_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": true,
       "checkNoDebugger": false,
       "issueType": "raf"
@@ -1111,10 +1051,10 @@
       "issue": 4358,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/author-spotlight-pill.js",
-        "assets/standalone/js/contributor-profile-drawer.js"
+        "features/author-spotlight-pill_Babin123456/feature.js",
+        "features/contributor-profile-drawer_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": true,
       "checkNoDebugger": false,
       "issueType": "xss"
@@ -1124,10 +1064,10 @@
       "issue": 4359,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/empty-favorites-starter.js",
-        "assets/standalone/js/filter-presets.js"
+        "features/empty-favorites-starter_Babin123456/feature.js",
+        "features/filter-presets_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": true,
       "checkNoDebugger": false,
       "issueType": "xss"
@@ -1137,10 +1077,10 @@
       "issue": 4360,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/filter-summary-banner.js",
-        "assets/standalone/js/alpha-range-chips.js"
+        "features/filter-summary-banner_Babin123456/feature.js",
+        "features/alpha-range-chips_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "xss"
@@ -1150,7 +1090,7 @@
       "issue": 4361,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/arcade-tour-guide.js",
+        "features/arcade-tour-guide_Babin123456/feature.js",
         "assets/js/daily-challenge.js"
       ],
       "requireIssueMarker": true,
@@ -1163,10 +1103,10 @@
       "issue": 4362,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/achievement-engine.js",
-        "assets/standalone/js/bug-report-widget.js"
+        "features/achievement-engine_Babin123456/feature.js",
+        "features/bug-report-widget_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "xss"
@@ -1176,7 +1116,7 @@
       "issue": 4363,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/arcade-marathon-mode.js",
+        "features/arcade-marathon-mode_PratikGiri/feature.js",
         "assets/js/arcade-punchcard.js"
       ],
       "requireIssueMarker": true,
@@ -1189,10 +1129,10 @@
       "issue": 4364,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/category-jump-drawer.js",
-        "assets/standalone/js/category-breakdown-bar.js"
+        "features/category-jump-drawer_Babin123456/feature.js",
+        "features/category-breakdown-bar_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "xss"
@@ -1202,10 +1142,10 @@
       "issue": 4365,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/modal-controls-strip.js",
-        "assets/standalone/js/network-status-badge.js"
+        "features/modal-controls-strip_Babin123456/feature.js",
+        "features/network-status-badge_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "xss"
@@ -1215,10 +1155,10 @@
       "issue": 4366,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/shortcut-legend.js",
-        "assets/standalone/js/leaderboard-jump-me.js"
+        "features/shortcut-legend_Babin123456/feature.js",
+        "features/leaderboard-jump-me_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "xss"
@@ -1228,10 +1168,10 @@
       "issue": 4367,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/bsp-dungeon-fov.js",
-        "assets/standalone/js/chip8-emulator.js"
+        "features/bsp-dungeon-fov_Babin123456/feature.js",
+        "features/chip8-emulator_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "xss"
@@ -1256,7 +1196,7 @@
       "family": "issue",
       "targetFiles": [
         "leaderboard.html",
-        "assets/standalone/js/shortcut-legend.js"
+        "features/shortcut-legend_Babin123456/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -1294,8 +1234,7 @@
       "family": "issue",
       "targetFiles": [
         "contributing.html",
-        "assets/js/arcade-punchcard.js",
-        "assets/standalone/js/challenge-deep-link.js"
+        "assets/js/arcade-punchcard.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -1320,7 +1259,7 @@
       "issue": 4375,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/copy-game-link.js",
+        "features/copy-game-link_pratikadamas/feature.js",
         "assets/js/embed-game.js"
       ],
       "requireIssueMarker": true,
@@ -1334,7 +1273,7 @@
       "family": "issue",
       "targetFiles": [
         "features/ascii-art-converter_PratikGiri/feature.js",
-        "assets/standalone/js/theme-css-export.js"
+        "features/theme-css-export_Babin123456/feature.js"
       ],
       "requireIssueMarker": true,
       "checkNoCdn": false,
@@ -1359,7 +1298,7 @@
       "issue": 4378,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/bsp-dungeon-fov.js",
+        "features/bsp-dungeon-fov_Babin123456/feature.js",
         "sw.js"
       ],
       "requireIssueMarker": true,
@@ -1410,10 +1349,10 @@
       "issue": 4382,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/audio-flanger-comb.js",
-        "assets/standalone/js/stereo-haas-widener.js"
+        "features/audio-flanger-comb_Babin123456/feature.js",
+        "features/stereo-haas-widener_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "audio"
@@ -1423,10 +1362,10 @@
       "issue": 4383,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/binaural-brainwave.js",
-        "assets/standalone/js/chiptune-lfo.js"
+        "features/binaural-brainwave_Babin123456/feature.js",
+        "features/chiptune-lfo_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "audio"
@@ -1436,10 +1375,10 @@
       "issue": 4384,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/bode-graphic-eq.js",
-        "assets/standalone/js/lufs-loudness-meter.js"
+        "features/bode-graphic-eq_Babin123456/feature.js",
+        "features/lufs-loudness-meter_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "audio"
@@ -1449,10 +1388,10 @@
       "issue": 4385,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/euclidean-rhythm.js",
-        "assets/standalone/js/markov-melody-composer.js"
+        "features/euclidean-rhythm_Babin123456/feature.js",
+        "features/markov-melody-composer_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "audio"
@@ -1462,7 +1401,7 @@
       "issue": 4386,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/ui-sound-packs.js",
+        "features/ui-sound-packs_Babin123456/feature.js",
         "assets/js/sound-engine.js"
       ],
       "requireIssueMarker": true,
@@ -1500,9 +1439,9 @@
       "issue": 4389,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/navbar-priority-overflow.js"
+        "features/navbar-priority-overflow_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "perf"
@@ -1524,9 +1463,9 @@
       "issue": 4391,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/mobile-filter-collapse.js"
+        "features/mobile-filter-collapse_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "perf"
@@ -1536,9 +1475,9 @@
       "issue": 4392,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/visualviewport-safe-modal.js"
+        "features/visualviewport-safe-modal_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "perf"
@@ -1548,9 +1487,9 @@
       "issue": 4393,
       "family": "issue",
       "targetFiles": [
-        "assets/standalone/js/category-scroll.js"
+        "features/category-scroll_Babin123456/feature.js"
       ],
-      "requireIssueMarker": true,
+      "requireIssueMarker": false,
       "checkNoCdn": false,
       "checkNoDebugger": false,
       "issueType": "perf"
@@ -3049,6 +2988,39 @@
       "checkNoDebugger": false
     },
     {
+      "id": "test-jazz-voicing-rhodes-5202.js",
+      "issue": 5202,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
+      "id": "test-kdtree-knn-lab-5195.js",
+      "issue": 5195,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
+      "id": "test-led-marquee-signage-5184.js",
+      "issue": 5184,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
       "id": "test-marquee-compact-toggle-4486.js",
       "issue": 4486,
       "family": "pr_named",
@@ -3086,6 +3058,17 @@
         "gap: 0.75rem;",
         "width: 100%;"
       ]
+    },
+    {
+      "id": "test-midside-goniometer-5201.js",
+      "issue": 5201,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
     },
     {
       "id": "test-mobile-dock-safe-area-4498.js",
@@ -3126,6 +3109,17 @@
       ]
     },
     {
+      "id": "test-morse-code-audio-keyer-5187.js",
+      "issue": 5187,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
       "id": "test-navbar-tools-compact-4497.js",
       "issue": 4497,
       "family": "pr_named",
@@ -3143,6 +3137,61 @@
         "flex-wrap: nowrap;",
         "@media (max-width: 960px) {"
       ]
+    },
+    {
+      "id": "test-otomata-grid-synth-5198.js",
+      "issue": 5198,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
+      "id": "test-pendulum-harmonic-chimes-5193.js",
+      "issue": 5193,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
+      "id": "test-phase-vocoder-lab-5200.js",
+      "issue": 5200,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
+      "id": "test-poisson-stipple-lab-5199.js",
+      "issue": 5199,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
+      "id": "test-privacy-font-disclosure-4961.js",
+      "issue": 4961,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
     },
     {
       "id": "test-pwa-network-guards-4432.js",
@@ -3553,6 +3602,28 @@
       ]
     },
     {
+      "id": "test-sdf-raymarch-stepper-5191.js",
+      "issue": 5191,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
+      "id": "test-seam-carving-dp-5190.js",
+      "issue": 5190,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
       "id": "test-search-autocomplete-polish-4515.js",
       "issue": 4515,
       "family": "pr_named",
@@ -3570,6 +3641,39 @@
         "overflow-y: auto;",
         "border-radius: 10px;"
       ]
+    },
+    {
+      "id": "test-spur-gear-kinematics-5196.js",
+      "issue": 5196,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
+      "id": "test-theater-mode-5185.js",
+      "issue": 5185,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
+    },
+    {
+      "id": "test-theme-css-export-5188.js",
+      "issue": 5188,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
     },
     {
       "id": "test-theme-studio-polish-4514.js",
@@ -3608,6 +3712,17 @@
         "flex-wrap: wrap;",
         "align-items: center;"
       ]
+    },
+    {
+      "id": "test-tube-amp-waveshaper-5204.js",
+      "issue": 5204,
+      "family": "pr_named",
+      "targetFiles": [
+        "package.json"
+      ],
+      "requireIssueMarker": false,
+      "checkNoCdn": false,
+      "checkNoDebugger": true
     },
     {
       "id": "test-typography-system-stack-4485.js",

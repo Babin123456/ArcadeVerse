@@ -1,0 +1,12 @@
+{
+  "id": "contributor-rivalry-radar_Babin123456",
+  "name": "Contributor Rivalry Radar",
+  "description": "Hall of Fame side-by-side contributor rivalry radar drawer",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

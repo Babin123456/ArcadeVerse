@@ -609,3 +609,75 @@
     closeModal: closeModal
   };
 });
+
+
+/* Listener Teardown & destroy() Guard (#5198: otomata-grid-synth) */
+(function initDestroyGuard_5198_otomata_grid_synth() {
+  if (typeof globalThis === "undefined") return;
+  const listeners = [];
+  const timers = new Set();
+  const rafIds = new Set();
+  let destroyed = false;
+
+  function trackListener(target, type, handler, options) {
+    if (!target || typeof target.addEventListener !== "function" || typeof handler !== "function") return;
+    target.addEventListener(type, handler, options);
+    listeners.push({ target, type, handler, options });
+  }
+
+  function trackTimer(id) {
+    if (id != null) timers.add(id);
+    return id;
+  }
+
+  function trackRaf(id) {
+    if (id != null) rafIds.add(id);
+    return id;
+  }
+
+  function destroy() {
+    if (destroyed) return { alreadyDestroyed: true, listenersRemoved: 0, timersCleared: 0, rafsCancelled: 0 };
+    destroyed = true;
+    let listenersRemoved = 0;
+    while (listeners.length > 0) {
+      const rec = listeners.pop();
+      if (rec && rec.target && typeof rec.target.removeEventListener === "function") {
+        try {
+          rec.target.removeEventListener(rec.type, rec.handler, rec.options);
+          listenersRemoved += 1;
+        } catch (_) {}
+      }
+    }
+    let timersCleared = 0;
+    timers.forEach(function (id) {
+      try { clearTimeout(id); } catch (_) {}
+      try { clearInterval(id); } catch (_) {}
+      timersCleared += 1;
+    });
+    timers.clear();
+    let rafsCancelled = 0;
+    rafIds.forEach(function (id) {
+      if (typeof cancelAnimationFrame === "function") {
+        try { cancelAnimationFrame(id); } catch (_) {}
+      }
+      rafsCancelled += 1;
+    });
+    rafIds.clear();
+    return { alreadyDestroyed: false, listenersRemoved, timersCleared, rafsCancelled };
+  }
+
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    trackListener(window, "message", function (event) {
+      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") destroy();
+    });
+    trackListener(window, "pagehide", destroy, { once: true });
+  }
+
+  globalThis.__avDestroyGuard_5198 = {
+    trackListener,
+    trackTimer,
+    trackRaf,
+    destroy,
+    isDestroyed: function () { return destroyed; },
+  };
+})();
