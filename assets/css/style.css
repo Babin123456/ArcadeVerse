@@ -151,6 +151,15 @@ html {
   line-height: 1.6;
 }
 
+html.arcade-home {
+  scroll-padding-top: var(--arcade-nav-offset, 80px);
+}
+
+html.arcade-home:has(> body.arcade-reduced-motion),
+html.arcade-home.a11y-reduced-motion {
+  scroll-behavior: auto;
+}
+
 body {
   overflow-x: hidden;
   position: relative;
@@ -167,6 +176,14 @@ body {
 @supports (height: 100dvh) {
   body {
     min-height: 100dvh;
+  }
+}
+
+@media (pointer: coarse) {
+  .arcade-home body {
+    background-attachment: scroll;
+    background-size: 28px 28px, 100% 100svh;
+    background-repeat: repeat, no-repeat;
   }
 }
 
@@ -480,6 +497,27 @@ textarea:focus-visible,
   backdrop-filter: blur(28px) saturate(210%) brightness(105%);
   border-bottom: 1px solid rgba(0, 245, 255, 0.28);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@keyframes avPageScrollProgress {
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root block)) {
+    .arcade-home:not(.a11y-reduced-motion) body:not(.arcade-reduced-motion) .navbar::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: avPageScrollProgress linear both;
+      animation-timeline: scroll(root block);
+      pointer-events: none;
+    }
+  }
 }
 
 /* Stable navbar without fluctuation or layout shifts */
@@ -1037,6 +1075,33 @@ textarea:focus-visible,
   padding: 6.5rem 2rem 3.5rem;
   text-align: center;
   position: relative;
+}
+
+.arcade-home .hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 5% 3% 0;
+  background:
+    radial-gradient(ellipse at 28% 46%, color-mix(in srgb, var(--accent-primary) 16%, transparent), transparent 58%),
+    radial-gradient(ellipse at 72% 56%, color-mix(in srgb, var(--accent-secondary) 14%, transparent), transparent 57%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arcade-home:not(.a11y-reduced-motion) body:not(.arcade-reduced-motion) .hero-section::before {
+    animation: avHeroLightIn 1.2s var(--ease-smooth) both;
+  }
+}
+
+@keyframes avHeroLightIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .av-hero-ambient-canvas {
@@ -2740,16 +2805,33 @@ html.a11y-reduced-motion .game-card.removing-favorite {
   overflow: hidden;
 }
 
-/* Smooth Scroll Section Reveals */
-.av-reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s var(--ease-smooth), transform 0.6s var(--ease-smooth);
+/* Animate once on entry while keeping content visible before the observer runs. */
+@keyframes avSectionEnter {
+  from {
+    opacity: 0.45;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
-.av-reveal.av-revealed {
-  opacity: 1;
-  transform: translateY(0);
+.av-reveal:not(:focus-within) {
+  animation: avSectionEnter 0.52s var(--ease-smooth);
+}
+
+.tools-grid .av-reveal:not(:focus-within) {
+  animation-delay: var(--av-tool-delay, 0ms);
+  animation-fill-mode: backwards;
+}
+
+.tools-grid .tool-portal-card:nth-child(3n + 2) {
+  --av-tool-delay: 65ms;
+}
+
+.tools-grid .tool-portal-card:nth-child(3n) {
+  --av-tool-delay: 130ms;
 }
 
 /* Play count, only rendered while the Most Played sort is active */
@@ -10931,9 +11013,7 @@ html.a11y-reduced-motion .av-page-back-btn {
   }
 
   .av-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+    animation: none !important;
   }
 
   .av-hero-ambient-canvas {
@@ -10976,9 +11056,7 @@ body.arcade-reduced-motion .av-hero-ambient-canvas {
 
 html.a11y-reduced-motion .av-reveal,
 body.arcade-reduced-motion .av-reveal {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
+  animation: none !important;
 }
 
 html.a11y-reduced-motion .loader-spinner-circle,

@@ -645,7 +645,24 @@
       }
     });
 
-    // Smooth In-Page Anchor Scrolling with Fixed Navbar Offset (Redirect to Top of Section)
+    // The homepage uses native fragment navigation with a live fixed-header offset.
+    const root = document.documentElement;
+    if (root.classList.contains("arcade-home")) {
+      if (navbar) {
+        const updateAnchorOffset = () => {
+          root.style.setProperty("--arcade-nav-offset", `${navbar.offsetHeight + 16}px`);
+        };
+        updateAnchorOffset();
+        if (typeof ResizeObserver === "function") {
+          new ResizeObserver(updateAnchorOffset).observe(navbar, { box: "border-box" });
+        } else {
+          window.addEventListener("resize", updateAnchorOffset, { passive: true });
+        }
+      }
+      return;
+    }
+
+    // Smooth in-page anchor scrolling on secondary pages.
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener('click', (e) => {
         const hash = anchor.getAttribute('href');

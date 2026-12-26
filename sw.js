@@ -9,7 +9,7 @@
  */
 
 // Bump when required shell content changes. Scope keeps sibling installations isolated.
-const CACHE_VERSION = 'arcadeverse-v12';
+const CACHE_VERSION = 'arcadeverse-v13';
 const APP_CACHE_PREFIX = `arcadeverse:${encodeURIComponent(new URL(self.registration.scope).pathname)}:`;
 const SHELL_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-runtime`;
@@ -30,6 +30,7 @@ const SHELL_ASSETS = [
   './assets/js/navbar.js',
   './assets/js/virtual-grid.js',
   './assets/js/app.js',
+  './assets/js/mobile-dock.js',
   './assets/js/network-detector.js',
   './assets/js/pwa-cache-prewarmer.js',
   './assets/js/leaderboard.js',
