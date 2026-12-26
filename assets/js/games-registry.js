@@ -1462,6 +1462,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "canopy-glider_Babin123456",
+    "title": "Canopy Glider",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Rainforest treetop wind-glider catching rising warm air pockets and collecting glowing pollen orbs between branches",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/canopy-glider_Babin123456/index.html",
+    "tags": [
+      "racing",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "capstan-anchor_Babin123456",
     "title": "Capstan Anchor",
     "category": "Arcade",
@@ -6375,6 +6394,25 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "maze-cartographer_Babin123456",
+    "title": "Maze Cartographer",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Fog-of-war compass labyrinth where placing chalk breadcrumbs and mapping locked switches reveals the exit route",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/maze-cartographer_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "memory-matrix_debasmita",
     "title": "Quantum Memory Matrix",
     "category": "Puzzle",
@@ -7186,6 +7224,25 @@ const GAMES_REGISTRY = [
     "featured": true,
     "difficulty": "Advanced",
     "releaseDate": "2026-10-28"
+  },
+  {
+    "id": "neon-ricochet_Babin123456",
+    "title": "Neon Ricochet",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Bank-shot neon laser pinball with rotating crystal bumpers, angle-preview reticle, and progressive combo multipliers",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/neon-ricochet_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "neon-runner_babin",
@@ -9183,6 +9240,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "rocket-tether_Babin123456",
+    "title": "Rocket Tether",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Twin-thruster lunar salvage lander hauling swinging cargo pods via spring-damped cable physics through crater cliffs",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/rocket-tether_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "rolling-bascule_Babin123456",
     "title": "Rolling Bascule",
     "category": "Strategy",
@@ -9866,6 +9942,25 @@ const GAMES_REGISTRY = [
     "stars": 25,
     "featured": false,
     "difficulty": "medium"
+  },
+  {
+    "id": "signal-tower_Babin123456",
+    "title": "Signal Tower",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Desert solar-relay network puzzle linking hilltop transmitters with limited battery range and mirror repeaters",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/signal-tower_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "silk-weaver_Babin123456",
@@ -14454,8 +14549,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2554,
-    "gamesCount": 520,
+    "commits": 2564,
+    "gamesCount": 525,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -14532,6 +14627,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Camphor Skiff",
       "Canal Sluice",
       "Canal Tug",
+      "Canopy Glider",
       "Capstan Anchor",
       "Capstan Breakwater",
       "Capstan Winch",
@@ -14737,6 +14833,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Magnetic Drift",
       "Magnetometer Tow",
       "Maple Evaporator",
+      "Maze Cartographer",
       "Mercury Plate",
       "Meteor Catcher",
       "Metronome Pendulum",
@@ -14763,6 +14860,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Neon Pool DX",
       "Neon Precision Target",
       "Neon Rhythm Blaster",
+      "Neon Ricochet",
       "Neon Solitaire",
       "Neon Wave Matcher",
       "Net Mender",
@@ -14847,6 +14945,7 @@ const CONTRIBUTORS_REGISTRY = [
       "River Ferries",
       "Rivet Forge",
       "Rocket Gimbal",
+      "Rocket Tether",
       "Rolling Bascule",
       "Rope Walk",
       "Rotor Relay",
@@ -14882,6 +14981,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Signal Gantry",
       "Signal Jammer",
       "Signal Relay",
+      "Signal Tower",
       "Silk Weaver",
       "Silt Dredger",
       "Siphon Spillway",
