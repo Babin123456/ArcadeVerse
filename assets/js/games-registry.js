@@ -4609,6 +4609,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "glacier-drift_Babin123456",
+    "title": "Glacier Drift",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Top-down Arctic ice-sheet rally racer featuring counter-steer slip physics, dynamic snowbank grip, and thermal turbo strips",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/glacier-drift_Babin123456/index.html",
+    "tags": [
+      "racing",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "glass-annealing_Babin123456",
     "title": "Glass Annealing",
     "category": "Strategy",
@@ -8489,6 +8508,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pulse-weaver_Babin123456",
+    "title": "Pulse Weaver",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Dual-ring concentric synth beat-slicer where rotating gates align with polyrhythmic bass and treble pulses",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/pulse-weaver_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "pumpkin-express_joitapaul",
     "title": "Pumpkin Express: Haunted Rails",
     "category": "Puzzle",
@@ -9197,6 +9235,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "rune-cascader_Babin123456",
+    "title": "Rune Cascader",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Gravity-shifting hexagonal rune cluster puzzle where rotating board orientation triggers cascading elemental chain clears",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/rune-cascader_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "saffron-harvest_Babin123456",
     "title": "Saffron Harvest",
     "category": "Arcade",
@@ -9596,6 +9653,25 @@ const GAMES_REGISTRY = [
       "sextant",
       "chronometer",
       "maritime"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "shadow-courier_Babin123456",
+    "title": "Shadow Courier",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Top-down stealth parcel runner weaving through sweeping rooftop searchlights and flickering neon streetlamps before dawn",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/shadow-courier_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -10253,6 +10329,25 @@ const GAMES_REGISTRY = [
       "glazing",
       "geometry",
       "craft"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "starforge-harbor_Babin123456",
+    "title": "Starforge Harbor",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Zero-gravity orbital dockyard dispatcher guiding thruster tugs to dock incoming freighters without cross-lane collisions",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/starforge-harbor_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -14359,8 +14454,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2549,
-    "gamesCount": 515,
+    "commits": 2554,
+    "gamesCount": 520,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -14566,6 +14661,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Gimbal Compass",
       "Glacial Esker",
       "Glacier Core",
+      "Glacier Drift",
       "Glass Annealing",
       "Glassblower Loop",
       "Glyph Weaver",
@@ -14722,6 +14818,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Prism Foundry",
       "Prism Heliostat",
       "Pulleys Reeving",
+      "Pulse Weaver",
       "Quadrant Sight",
       "Quantum 2048",
       "Quantum Match Matrix",
@@ -14753,6 +14850,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Rolling Bascule",
       "Rope Walk",
       "Rotor Relay",
+      "Rune Cascader",
       "Saffron Harvest",
       "Sail Tabling",
       "Sakia Wheel",
@@ -14774,6 +14872,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Semaphore Post",
       "Sextant Shot",
       "Sextant Watch",
+      "Shadow Courier",
       "Shard Reflex",
       "Shellac Polish",
       "Shingle Riven",
@@ -14804,6 +14903,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Spreader Twist",
       "Spud Barge",
       "Stained Lead",
+      "Starforge Harbor",
       "Steam Governor",
       "Stellar Echo Catcher",
       "Stellar Miner Probe",
