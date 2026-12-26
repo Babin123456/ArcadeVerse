@@ -6280,6 +6280,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "meteor-catcher_Babin123456",
+    "title": "Meteor Catcher",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Orbital magnetic claw station swinging across a 180deg arc to snag falling ore meteors and deflect jagged debris",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/meteor-catcher_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "meteor-minecart_joitapaul",
     "title": "Meteor Minecart",
     "category": "Arcade",
@@ -14093,8 +14112,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2531,
-    "gamesCount": 501,
+    "commits": 2536,
+    "gamesCount": 502,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -14370,6 +14389,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Magnetometer Tow",
       "Maple Evaporator",
       "Mercury Plate",
+      "Meteor Catcher",
       "Metronome Pendulum",
       "Mezzotint Rocker",
       "Microgrid Balance",
