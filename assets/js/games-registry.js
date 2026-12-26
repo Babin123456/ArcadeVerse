@@ -396,6 +396,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "arcade-skee_Babin123456",
+    "title": "Arcade Skee",
+    "category": "Sports",
+    "lucideIcon": "gamepad-2",
+    "description": "Classic inertial ramp skee-ball alley with flick velocity physics, rebound bumpers, and 1000-pt bonus pockets",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/arcade-skee_Babin123456/index.html",
+    "tags": [
+      "sports",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "arch-keystone_babin123456",
     "title": "Arch Keystone",
     "category": "Puzzle",
@@ -795,6 +814,25 @@ const GAMES_REGISTRY = [
     "path": "games/beacon-buoy_babin/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "beacon-watch_Babin123456",
+    "title": "Beacon Watch",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Foggy coastal lighthouse operator sweeping twin spotlight beams to guide cargo vessels around shifting reef shoals",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/beacon-watch_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -2013,6 +2051,25 @@ const GAMES_REGISTRY = [
     "path": "games/chronometer-cage_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "cinder-block_Babin123456",
+    "title": "Cinder Block",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Thermal cascade brick-breaker launching superheated embers that crack armored obsidian blocks with splash chains",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cinder-block_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -6090,6 +6147,25 @@ const GAMES_REGISTRY = [
     "difficulty": "Hard"
   },
   {
+    "id": "laser-matrix_Babin123456",
+    "title": "Laser Matrix",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Mirror-shield reflex survival arena angling a handheld deflector shield against crisscrossing turret laser sweeps",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/laser-matrix_Babin123456/index.html",
+    "tags": [
+      "action",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "lathe-turner_pratikadamas",
     "title": "Lathe Turner",
     "category": "Simulation",
@@ -7756,6 +7832,25 @@ const GAMES_REGISTRY = [
     "path": "games/optical-telegraph_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "orbit-skater_Babin123456",
+    "title": "Orbit Skater",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Ring-track cyber skater snapping smoothly between inner and outer orbital rails to clear laser barriers",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/orbit-skater_Babin123456/index.html",
+    "tags": [
+      "racing",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -10984,6 +11079,25 @@ const GAMES_REGISTRY = [
       "hydraulics",
       "swage",
       "engineering"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "switchback-rally_Babin123456",
+    "title": "Switchback Rally",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Technical top-down mountain pass rally managing brake heat, tire grip, and apex drift angles against ghost splits",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/switchback-rally_Babin123456/index.html",
+    "tags": [
+      "racing",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -14967,8 +15081,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2586,
-    "gamesCount": 547,
+    "commits": 2592,
+    "gamesCount": 553,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -14993,6 +15107,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Annealing Lehr",
       "Apogee Kick",
       "Aqueduct Siphon",
+      "Arcade Skee",
       "Arch Keystone",
       "Archimedes Screw",
       "Ashlar Vault",
@@ -15012,6 +15127,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bathyscaphe Dive",
       "Bathytherm Drop",
       "Beacon Buoy",
+      "Beacon Watch",
       "Beam Compass",
       "Bell Buoy",
       "Bell Foundry",
@@ -15072,6 +15188,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Chrono Sentinel",
       "Chrono-Shift: Temporal Paradox",
       "Chronometer Cage",
+      "Cinder Block",
       "Cipher Signal",
       "Circuit Hashi",
       "Clavichord Bebung",
@@ -15241,6 +15358,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Koto Bridge",
       "Lacquer Comb",
       "Laser Loom",
+      "Laser Matrix",
       "Lava Vault",
       "Lebus Spooler",
       "Lehr Anneal",
@@ -15300,6 +15418,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Nodal Chime",
       "Octant Drift",
       "Optical Telegraph",
+      "Orbit Skater",
       "Orbital Gravity Lasso",
       "Orbital Tug",
       "Ore Stamp",
@@ -15450,6 +15569,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Strobe Tachometer",
       "Subspace Sonar",
       "Swage Ferrule",
+      "Switchback Rally",
       "Switchyard Boss",
       "Switchyard Fly",
       "Synth Invaders",
