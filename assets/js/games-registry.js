@@ -3563,6 +3563,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "dune-skimmer_Babin123456",
+    "title": "Dune Skimmer",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Desert wind-sailer carving canyon dune crests for air-time speed boosts while dodging shifting sandbars",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/dune-skimmer_Babin123456/index.html",
+    "tags": [
+      "racing",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "dyke-watch_chanchall26",
     "title": "Dyke Watch: Storm-Surge Patrol",
     "category": "Strategy",
@@ -3615,6 +3634,25 @@ const GAMES_REGISTRY = [
       "raycasting",
       "procedural",
       "canvas"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "echo-diver_Babin123456",
+    "title": "Echo Diver",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Abyssal bathysphere explorer firing directional sonar pings to reveal cavern walls, hydrothermal vents, and sunken relics",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/echo-diver_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -5762,6 +5800,25 @@ const GAMES_REGISTRY = [
       "Crafting",
       "Physics",
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "lava-vault_Babin123456",
+    "title": "Lava Vault",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Rising magma chamber climber with spring-loaded grapple boots, obsidian gates, and timed heat-vent boosts",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/lava-vault_Babin123456/index.html",
+    "tags": [
+      "action",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -8222,6 +8279,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "prism-courier_Babin123456",
+    "title": "Prism Courier",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Three-lane optical hover-runner switching RGB wavelength shields on the fly to pass colored laser gates",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/prism-courier_Babin123456/index.html",
+    "tags": [
+      "action",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "prism-foundry_your-name",
     "title": "Prism Foundry",
     "category": "Puzzle",
@@ -9585,6 +9661,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "signal-jammer_Babin123456",
+    "title": "Signal Jammer",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Tactical frequency-hopping stealth grid where directional jammer cones blind patrolling cyber drones",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/signal-jammer_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "signal-relay",
     "title": "Signal Relay",
     "category": "Puzzle",
@@ -10279,6 +10374,25 @@ const GAMES_REGISTRY = [
       "switchyard",
       "gravity",
       "timing"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "synth-invaders_Babin123456",
+    "title": "Synth Invaders",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Audio-reactive CRT vector formation shooter featuring rhythmic shield parries that reflect enemy plasma salvos",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/synth-invaders_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -14112,8 +14226,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2536,
-    "gamesCount": 502,
+    "commits": 2542,
+    "gamesCount": 508,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -14272,8 +14386,10 @@ const CONTRIBUTORS_REGISTRY = [
       "Dredge Ladder",
       "Dry Stone",
       "Drydock Blocks",
+      "Dune Skimmer",
       "Echo Cavern",
       "Echo Chamber",
+      "Echo Diver",
       "Echolocator Bat",
       "Eddy Current",
       "Electromagnet Crane",
@@ -14368,6 +14484,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Koto Bridge",
       "Lacquer Comb",
       "Laser Loom",
+      "Lava Vault",
       "Lebus Spooler",
       "Lehr Anneal",
       "Lens Morph",
@@ -14463,6 +14580,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Pozzolan Mortar",
       "Press Proof",
       "Pressing Iron",
+      "Prism Courier",
       "Prism Foundry",
       "Prism Heliostat",
       "Pulleys Reeving",
@@ -14525,6 +14643,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Shockwave Bounce",
       "Signal Forge",
       "Signal Gantry",
+      "Signal Jammer",
       "Signal Relay",
       "Silk Weaver",
       "Silt Dredger",
@@ -14558,6 +14677,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Swage Ferrule",
       "Switchyard Boss",
       "Switchyard Fly",
+      "Synth Invaders",
       "Synth Wave Surfer",
       "Synth-Wave Simon Says",
       "Synthwave Highway Racer",
