@@ -1,0 +1,12 @@
+{
+  "id": "weekly-quest-board_Babin123456",
+  "name": "Weekly Quest Board",
+  "description": "Weekly multi-game quest board and streak ledger module",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

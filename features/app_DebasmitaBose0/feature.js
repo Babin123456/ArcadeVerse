@@ -743,7 +743,18 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    function safeGetItem(key, fallbackValue = null) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallbackValue : value;
+      } catch (err) {
+        console.warn(`[ArcadeVerse Storage] Failed to read "${key}":`, err);
+        return fallbackValue;
+      }
+    }
+
     return {
+      safeGetItem,
       safeSetItem,
       showQuotaToast,
       isQuotaError,
@@ -959,7 +970,37 @@ document.addEventListener("DOMContentLoaded", () => {
     modalFavBtn.setAttribute("aria-label", label);
   }
 
+  function findCardByGameId(gameId) {
+    if (!gamesGrid) return null;
+    const cards = gamesGrid.querySelectorAll(".game-card");
+    for (let i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute("data-game-id") === gameId) return cards[i];
+    }
+    return null;
+  }
+
+  function findFavoriteButtonsById(gameId, scope = document) {
+    const result = [];
+    if (!scope) return result;
+    const btns = scope.querySelectorAll(".btn-card-favorite");
+    for (let i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute("data-id") === gameId) result.push(btns[i]);
+    }
+    return result;
+  }
+
+  function syncCardFavoriteButtons(gameId, isFav, scope = document) {
+    const label = isFav ? "Remove from Favorites" : "Save to Favorites";
+    findFavoriteButtonsById(gameId, scope).forEach((cardBtn) => {
+      cardBtn.classList.toggle("favorited", isFav);
+      cardBtn.setAttribute("aria-pressed", isFav ? "true" : "false");
+      cardBtn.title = label;
+      cardBtn.setAttribute("aria-label", label);
+    });
+  }
+
   function toggleFavorite(gameId) {
+    if (!gameId) return;
     const favs = getFavorites();
     const willBeFav = !favs.has(gameId);
     if (willBeFav) {
@@ -969,9 +1010,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     saveFavorites(favs);
 
-    if (currentCategory === "favorites") {
-      const targetCard = gamesGrid.querySelector(`.game-card[data-game-id="${gameId}"]`);
+    if (currentCategory === "favorites" && gamesGrid) {
+      const targetCard = findCardByGameId(gameId);
       if (targetCard && !willBeFav) {
+        if (targetCard._removeFavTimer) {
+          clearTimeout(targetCard._removeFavTimer);
+          targetCard._removeFavTimer = null;
+        }
+
         // Find adjacent game card ID for smooth keyboard focus handover
         const cardNodes = Array.from(gamesGrid.querySelectorAll(".game-card:not(.removing-favorite)"));
         const currentIndex = cardNodes.findIndex((c) => c.getAttribute("data-game-id") === gameId);
@@ -984,46 +1030,34 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
 
-        // Immediately update button style inside the card
-        const cardBtn = targetCard.querySelector(".btn-card-favorite");
-        if (cardBtn) {
-          cardBtn.classList.remove("favorited");
-          cardBtn.setAttribute("aria-pressed", "false");
-          cardBtn.title = "Save to Favorites";
-          cardBtn.setAttribute("aria-label", "Save to Favorites");
-        }
-
-        // Trigger smooth CSS removal animation
+        syncCardFavoriteButtons(gameId, false, targetCard);
         targetCard.classList.add("removing-favorite");
-
-        // Update live results count header immediately
         updateResultsCount(favs.size);
 
-        setTimeout(() => {
-          if (targetCard.parentNode) {
-            targetCard.remove();
-          }
+        targetCard._removeFavTimer = setTimeout(() => {
+          targetCard._removeFavTimer = null;
+          renderGames();
           if (favs.size === 0) {
-            renderGames();
             const resetBtn = document.getElementById("reset-filter-btn");
             if (resetBtn) resetBtn.focus();
           } else if (nextFocusGameId) {
-            const nextBtn = gamesGrid.querySelector(`.btn-card-favorite[data-id="${nextFocusGameId}"]`);
-            if (nextBtn) nextBtn.focus();
+            const nextBtns = findFavoriteButtonsById(nextFocusGameId, gamesGrid);
+            if (nextBtns[0]) nextBtns[0].focus();
           }
-        }, 300);
+        }, 280);
+      } else if (targetCard && willBeFav && targetCard.classList.contains("removing-favorite")) {
+        if (targetCard._removeFavTimer) {
+          clearTimeout(targetCard._removeFavTimer);
+          targetCard._removeFavTimer = null;
+        }
+        targetCard.classList.remove("removing-favorite");
+        syncCardFavoriteButtons(gameId, true, targetCard);
+        updateResultsCount(favs.size);
       } else {
         renderGames();
       }
     } else {
-      const cardBtns = document.querySelectorAll(`.btn-card-favorite[data-id="${gameId}"]`);
-      cardBtns.forEach((cardBtn) => {
-        cardBtn.classList.toggle("favorited", willBeFav);
-        cardBtn.setAttribute("aria-pressed", willBeFav ? "true" : "false");
-        const label = willBeFav ? "Remove from Favorites" : "Save to Favorites";
-        cardBtn.title = label;
-        cardBtn.setAttribute("aria-label", label);
-      });
+      syncCardFavoriteButtons(gameId, willBeFav);
     }
 
     if (activeGame && activeGame.id === gameId) {
@@ -1581,10 +1615,10 @@ document.addEventListener("DOMContentLoaded", () => {
             ${flipBtnHtml}
             <div class="card-options-top">
               <label class="game-compare-label compare-card-toggle-wrap" title="Select to compare with another game">
-                <input type="checkbox" class="game-compare-checkbox compare-card-checkbox" data-game-id="${safeGameId}">
-                <span class="compare-custom-box"></span>
+                <input type="checkbox" class="game-compare-checkbox compare-card-checkbox" data-game-id="${safeGameId}" aria-label="Compare ${escapeAttr(game.title)}">
+                <span class="compare-custom-box" aria-hidden="true"></span>
               </label>
-              <button class="btn-card-favorite ${favorited ? "favorited" : ""}" data-id="${safeGameId}" aria-label="${favorited ? "Remove from Favorites" : "Save to Favorites"}" aria-pressed="${favorited ? "true" : "false"}" title="${favorited ? "Remove from Favorites" : "Save to Favorites"}">
+              <button type="button" class="btn-card-favorite ${favorited ? "favorited" : ""}" data-id="${safeGameId}" aria-label="${favorited ? "Remove from Favorites" : "Save to Favorites"}" aria-pressed="${favorited ? "true" : "false"}" title="${favorited ? "Remove from Favorites" : "Save to Favorites"}">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="fav-heart-icon">
                   <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                 </svg>
@@ -1638,8 +1672,16 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    const compareLabel = card.querySelector(".game-compare-label");
+    if (compareLabel) {
+      compareLabel.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+    }
+
     const favBtn = card.querySelector(".btn-card-favorite");
     favBtn.addEventListener("click", (e) => {
+      e.preventDefault();
       e.stopPropagation();
       toggleFavorite(game.id);
     });
@@ -2169,7 +2211,7 @@ document.addEventListener("DOMContentLoaded", () => {
       catalogVirtualGrid = window.ArcadeVirtualGrid.create({
         container: gamesGrid,
         mode: currentCatalogView === "list" ? "list" : "grid",
-        renderItem: (game) => createGameCardElement(game, favs),
+        renderItem: (game) => createGameCardElement(game),
         getItemKey: (game) => game.id
       });
       catalogVirtualGrid.init(gamesGrid, filtered);
@@ -3517,8 +3559,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  closeModalBtn.addEventListener("click", () => requestModalClose(false));
-  modalOverlay.addEventListener("click", () => requestModalClose(false));
+  if (closeModalBtn) closeModalBtn.addEventListener("click", () => requestModalClose(false));
+  if (modalOverlay) modalOverlay.addEventListener("click", () => requestModalClose(false));
 
   let scratchpadSaveTimer = null;
   let scratchpadHideTimer = null;
@@ -5691,7 +5733,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("arcadeverse:storage-restored", (e) => {
     try {
       console.info("[ArcadeApp] Save backup restore event received, refreshing favorites and catalog state...", e.detail);
-      favoritesSet = null; // force reload from localStorage
+      reconcileFavoritesStorage();
       updateFavoritesBadge();
       renderGames();
     } catch (err) {

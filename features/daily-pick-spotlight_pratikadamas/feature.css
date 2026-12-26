@@ -38,3 +38,26 @@
   font-size: 0.74rem;
   color: #94a3b8;
 }
+
+/* Issue #5319: [data-theme="light"] WCAG AA Contrast Overrides (daily-pick-spotlight) */
+[data-theme="light"] .dps-badge { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .dps-badge:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .dps-badge:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .dps-icon { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .dps-icon:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .dps-icon:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .dps-tag { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .dps-tag:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .dps-tag:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .dps-title { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .dps-title:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .dps-title:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .dps-date { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .dps-date:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .dps-date:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+@media (prefers-contrast: more) {
+  [data-theme="light"] .dps-badge { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .dps-icon { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .dps-tag { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .dps-title { color: #000000; border-color: #0f172a; }
+}
