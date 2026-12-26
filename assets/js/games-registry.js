@@ -1279,6 +1279,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "bramble-tactics_Babin123456",
+    "title": "Bramble Tactics",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn-based hex-grid botanical skirmish with terrain elevation modifiers, unit cooldown abilities, and heuristic AI",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bramble-tactics_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "brick-breaker-dx_babin",
     "title": "Neon Brick Breaker DX: Cyber Shatter",
     "category": "Arcade",
@@ -7972,6 +7991,25 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "orbital-salvage_Babin123456",
+    "title": "Orbital Salvage",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Newtonian thruster-vector rescue simulation towing station modules via spring-tether physics through asteroid belts",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/orbital-salvage_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "orbital-tug",
     "title": "Orbital Tug",
     "category": "Physics",
@@ -10707,23 +10745,6 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
-    "id": "sluice-lock",
-    "title": "Sluice Lock",
-    "category": "Puzzle",
-    "lucideIcon": "gamepad-2",
-    "description": "Multi-reservoir canal gate balancing, hydraulic flow equalization and barge routing puzzle.",
-    "author": "Babin Bid",
-    "github": "Babin123456",
-    "role": "Arcade Developer",
-    "path": "games/sluice-lock_babin/index.html",
-    "tags": [
-      "Arcade"
-    ],
-    "stars": 25,
-    "featured": false,
-    "difficulty": "Medium"
-  },
-  {
     "id": "sluice-lockage_Babin123456",
     "title": "Sluice Lockage",
     "category": "Strategy",
@@ -10742,6 +10763,23 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": false
+  },
+  {
+    "id": "sluice-lock",
+    "title": "Sluice Lock",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Multi-reservoir canal gate balancing, hydraulic flow equalization and barge routing puzzle.",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/sluice-lock_babin/index.html",
+    "tags": [
+      "Arcade"
+    ],
+    "stars": 25,
+    "featured": false,
+    "difficulty": "Medium"
   },
   {
     "id": "sluice-placer_Babin123456",
@@ -11864,6 +11902,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "timber-tycoon_Babin123456",
+    "title": "Timber Tycoon",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Real-time forest stewardship and river-mill logistics sim balancing replanting, floodgates, and sawmill contracts",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/timber-tycoon_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "time-warp_mistu7debnath",
     "title": "Time Warp: Chrono Shift",
     "category": "Puzzle",
@@ -12469,6 +12526,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "volt-breaker_Babin123456",
+    "title": "Volt Breaker",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "8-stage magnetic paddle and turret brick-breaker featuring multi-ball portals, shield bosses, and magnet catch",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/volt-breaker_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "volt-vector",
     "title": "Volt Vector",
     "category": "Action",
@@ -12934,6 +13010,17 @@ const GAMES_REGISTRY = [
 
 const FEATURES_REGISTRY = [
   {
+    "id": "tournament-bracket-8p_Babin123456",
+    "title": "8-Player Tournament Bracket",
+    "category": "UI",
+    "description": "8-player local single-elimination tournament bracket engine",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/tournament-bracket-8p_Babin123456"
+  },
+  {
     "id": "a11y-audio-beacon_PratikGiri",
     "title": "A11y Audio Beacon",
     "category": "A11y",
@@ -13110,6 +13197,17 @@ const FEATURES_REGISTRY = [
     "path": "features/achievement-engine_Babin123456"
   },
   {
+    "id": "achievement-medallion-vault_Babin123456",
+    "title": "Achievement Medallion Vault",
+    "category": "UI",
+    "description": "Interactive 3D-tilt SVG achievement medallion vault",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/achievement-medallion-vault_Babin123456"
+  },
+  {
     "id": "alpha-range-chips_Babin123456",
     "title": "Alpha Range Chips",
     "category": "Tools",
@@ -13196,6 +13294,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/arcade-audio_Babin123456"
+  },
+  {
+    "id": "arcade-boot-preloader_Babin123456",
+    "title": "Arcade Boot Preloader",
+    "category": "VFX",
+    "description": "Arcade boot preloader and theme-matched splash engine",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/arcade-boot-preloader_Babin123456"
   },
   {
     "id": "arcade-gamepad_Babin123456",
@@ -13451,6 +13560,17 @@ const FEATURES_REGISTRY = [
     "path": "features/bug-report-widget_Babin123456"
   },
   {
+    "id": "canvas-stress-profiler_Babin123456",
+    "title": "Canvas Stress Profiler",
+    "category": "Tools",
+    "description": "Canvas render pipeline stress profiler and FPS telemetry lab",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/canvas-stress-profiler_Babin123456"
+  },
+  {
     "id": "capacity-scaling-flow_pratikadamas",
     "title": "Capacity Scaling Flow",
     "category": "Algorithms",
@@ -13660,6 +13780,17 @@ const FEATURES_REGISTRY = [
     "path": "features/chiptune-lfo_Babin123456"
   },
   {
+    "id": "chiptune-sequencer-jukebox_Babin123456",
+    "title": "Chiptune Sequencer Jukebox",
+    "category": "Audio",
+    "description": "Multi-voice Web Audio chiptune sequencer and dynamic jukebox",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "all",
+    "enabled": true,
+    "path": "features/chiptune-sequencer-jukebox_Babin123456"
+  },
+  {
     "id": "christmas-special_DebasmitaBose0",
     "title": "Christmas Special",
     "category": "UI",
@@ -13702,6 +13833,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/contributor-profile-drawer_Babin123456"
+  },
+  {
+    "id": "contributor-rivalry-radar_Babin123456",
+    "title": "Contributor Rivalry Radar",
+    "category": "UI",
+    "description": "Hall of Fame side-by-side contributor rivalry radar drawer",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/contributor-rivalry-radar_Babin123456"
   },
   {
     "id": "controls-tooltip-pill_pratikadamas",
@@ -14111,6 +14253,28 @@ const FEATURES_REGISTRY = [
     "path": "features/input-mode-facet_pratikadamas"
   },
   {
+    "id": "input-profile-editor_Babin123456",
+    "title": "Input Profile Editor",
+    "category": "UX",
+    "description": "Per-game input profile and virtual touch layout editor",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/input-profile-editor_Babin123456"
+  },
+  {
+    "id": "input-replay-studio_Babin123456",
+    "title": "Input Replay Studio",
+    "category": "Tools",
+    "description": "Frame-accurate input timeline scrubber and run replay studio",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/input-replay-studio_Babin123456"
+  },
+  {
     "id": "internal-wave-buoyancy_pratikadamas",
     "title": "Internal Wave Buoyancy",
     "category": "Physics",
@@ -14309,6 +14473,17 @@ const FEATURES_REGISTRY = [
     "path": "features/left-handed-touch-flip_pratikadamas"
   },
   {
+    "id": "local-gameplay-analytics_Babin123456",
+    "title": "Local Gameplay Analytics",
+    "category": "Tools",
+    "description": "Privacy-first local gameplay analytics and SVG chart dashboard",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/local-gameplay-analytics_Babin123456"
+  },
+  {
     "id": "lorentz-dispersion-lab_pratikadamas",
     "title": "Lorentz Dispersion Lab",
     "category": "Physics",
@@ -14351,6 +14526,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/marquee-header_SumitTiwari"
+  },
+  {
+    "id": "master-bus-eq_Babin123456",
+    "title": "Master Bus Equalizer",
+    "category": "Audio",
+    "description": "5-band Web Audio master bus equalizer and preset console",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "all",
+    "enabled": true,
+    "path": "features/master-bus-eq_Babin123456"
   },
   {
     "id": "midside-goniometer_pratikadamas",
@@ -14727,6 +14913,17 @@ const FEATURES_REGISTRY = [
     "path": "features/reduced-motion-toggle_pratikadamas"
   },
   {
+    "id": "release-chronology-rail_Babin123456",
+    "title": "Release Chronology Rail",
+    "category": "UI",
+    "description": "Interactive ArcadeVerse release chronology and milestone rail",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/release-chronology-rail_Babin123456"
+  },
+  {
     "id": "report-bug-helper_Babin123456",
     "title": "Report Bug Helper",
     "category": "Tools",
@@ -14969,6 +15166,17 @@ const FEATURES_REGISTRY = [
     "path": "features/superformula-gielis_pratikadamas"
   },
   {
+    "id": "tag-synergy-matrix_Babin123456",
+    "title": "Tag Synergy Matrix",
+    "category": "UX",
+    "description": "Multi-facet Boolean tag synergy matrix and deck builder",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/tag-synergy-matrix_Babin123456"
+  },
+  {
     "id": "theater-mode_KhushiShah",
     "title": "Theater Mode",
     "category": "Tools",
@@ -15011,6 +15219,17 @@ const FEATURES_REGISTRY = [
     "target": "hub",
     "enabled": true,
     "path": "features/theme-studio_PratikGiri"
+  },
+  {
+    "id": "thumb-zone-radial-dock_Babin123456",
+    "title": "Thumb-Zone Radial Dock",
+    "category": "A11y",
+    "description": "Mobile thumb-zone radial quick-dial and ergonomic dock",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "all",
+    "enabled": true,
+    "path": "features/thumb-zone-radial-dock_Babin123456"
   },
   {
     "id": "touch-joystick_Babin123456",
@@ -15211,6 +15430,28 @@ const FEATURES_REGISTRY = [
     "path": "features/wachspress-coords_pratikadamas"
   },
   {
+    "id": "wcag-contrast-sim_Babin123456",
+    "title": "WCAG Contrast Simulator",
+    "category": "A11y",
+    "description": "Live WCAG AAA contrast and color vision simulation overlay",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "all",
+    "enabled": true,
+    "path": "features/wcag-contrast-sim_Babin123456"
+  },
+  {
+    "id": "weekly-quest-board_Babin123456",
+    "title": "Weekly Quest Board",
+    "category": "UX",
+    "description": "Weekly multi-game quest board and streak ledger module",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "target": "hub",
+    "enabled": true,
+    "path": "features/weekly-quest-board_Babin123456"
+  },
+  {
     "id": "welzl-min-disc_pratikadamas",
     "title": "Welzl Min Disc",
     "category": "Tools",
@@ -15251,7 +15492,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1752,
+    "commits": 1760,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 7,
@@ -15271,10 +15512,10 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2602,
-    "gamesCount": 563,
+    "commits": 2650,
+    "gamesCount": 567,
     "mechanicsBonus": 2,
-    "platformPRs": 104,
+    "platformPRs": 119,
     "qualityPRs": 1,
     "bonusPts": 0,
     "contributions": [
@@ -15342,6 +15583,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Boiler Stoker",
       "Borehole Miner",
       "Braid Maypole",
+      "Bramble Tactics",
       "Brine Shrimp",
       "Bronze Founding",
       "Bungee Catapult",
@@ -15615,6 +15857,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Optical Telegraph",
       "Orbit Skater",
       "Orbital Gravity Lasso",
+      "Orbital Salvage",
       "Orbital Tug",
       "Ore Stamp",
       "Origami Unfold",
@@ -15796,6 +16039,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Timber Boom",
       "Timber Flume",
       "Timber Truss",
+      "Timber Tycoon",
       "Timpani Lug",
       "Tollgate Threads",
       "Torch Brazing",
@@ -15823,6 +16067,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Vellum Frame",
       "Verdigris Patina",
       "Vernier Lathe",
+      "Volt Breaker",
       "Volt Vector",
       "Volvelle Dial",
       "Vortex Hopper",
@@ -15971,7 +16216,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "mistu7debnath",
     "avatarInitial": "M",
     "role": "Contributor (NSOC '26)",
-    "commits": 25,
+    "commits": 26,
     "gamesCount": 14,
     "mechanicsBonus": 1,
     "platformPRs": 0,
@@ -15999,7 +16244,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "hrshjswniii",
     "avatarInitial": "H",
     "role": "Active Contributor (NSOC '26)",
-    "commits": 51,
+    "commits": 54,
     "gamesCount": 9,
     "mechanicsBonus": 0,
     "platformPRs": 2,
@@ -16203,6 +16448,36 @@ const CONTRIBUTORS_REGISTRY = [
     "avatarInitial": "N",
     "role": "Contributor (NSOC '26)",
     "commits": 4,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
+    "name": "sutanjoybhattacharjee",
+    "github": "sutanjoybhattacharjee",
+    "avatarInitial": "S",
+    "role": "Contributor (NSOC '26)",
+    "commits": 2,
+    "gamesCount": 0,
+    "mechanicsBonus": 0,
+    "platformPRs": 0,
+    "qualityPRs": 0,
+    "bonusPts": 0,
+    "contributions": [
+      "Quality & Platform Contribution"
+    ]
+  },
+  {
+    "name": "sutanjoyb",
+    "github": "sutanjoyb",
+    "avatarInitial": "S",
+    "role": "Contributor (NSOC '26)",
+    "commits": 2,
     "gamesCount": 0,
     "mechanicsBonus": 0,
     "platformPRs": 0,

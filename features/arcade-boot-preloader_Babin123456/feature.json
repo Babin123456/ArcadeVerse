@@ -1,9 +1,13 @@
 {
   "id": "arcade-boot-preloader_Babin123456",
   "name": "Arcade Boot Preloader",
+  "title": "Arcade Boot Preloader",
+  "category": "VFX",
   "description": "Arcade boot preloader and theme-matched splash engine",
   "author": "Babin Bid",
   "github": "Babin123456",
+  "target": "hub",
+  "enabled": true,
   "version": "1.0.0",
   "hasJs": true,
   "hasCss": true,
