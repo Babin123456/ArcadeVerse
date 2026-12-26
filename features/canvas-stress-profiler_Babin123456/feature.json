@@ -1,0 +1,12 @@
+{
+  "id": "canvas-stress-profiler_Babin123456",
+  "name": "Canvas Stress Profiler",
+  "description": "Canvas render pipeline stress profiler and FPS telemetry lab",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}
