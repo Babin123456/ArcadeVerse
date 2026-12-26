@@ -76,6 +76,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "aero-slalom_Babin123456",
+    "title": "Aero Slalom",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Alpine paraglider speedrunner carving tight wind-gates while riding visible thermal updraft columns",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/aero-slalom_Babin123456/index.html",
+    "tags": [
+      "racing",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "agate-gilding_Babin123456",
     "title": "Agate Gilding",
     "category": "Puzzle",
@@ -1747,6 +1766,25 @@ const GAMES_REGISTRY = [
     "difficulty": "Medium"
   },
   {
+    "id": "chrono-cog_Babin123456",
+    "title": "Chrono Cog",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Clockwork gear-ratio assembly puzzle coupling brass pinions and escapement latches to power twin tower chimes",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/chrono-cog_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "chrono-domino-fall_babin",
     "title": "Chrono Domino Fall",
     "category": "Puzzle",
@@ -2454,6 +2492,25 @@ const GAMES_REGISTRY = [
     ],
     "stars": 25,
     "featured": true
+  },
+  {
+    "id": "cyber-billiards_Babin123456",
+    "title": "Cyber Billiards",
+    "category": "Sports",
+    "lucideIcon": "gamepad-2",
+    "description": "Magnetic neon cushion pool featuring warp portals, phase bumpers, and limited-shot trick clearances",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cyber-billiards_Babin123456/index.html",
+    "tags": [
+      "sports",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "cyber-block-matrix",
@@ -7986,6 +8043,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "pixel-quarry_Babin123456",
+    "title": "Pixel Quarry",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Retro 8-bit drill-tank excavator digging falling boulder chains while dodging subterranean magma pockets",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/pixel-quarry_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "planimeter-trace_babin123456",
     "title": "Planimeter Trace",
     "category": "Puzzle",
@@ -7997,6 +8073,25 @@ const GAMES_REGISTRY = [
     "path": "games/planimeter-trace_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "plasma-pinion_Babin123456",
+    "title": "Plasma Pinion",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Twin-stick jetpack thruster dogfighter battling homing drones inside destructible cavern corridors",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/plasma-pinion_Babin123456/index.html",
+    "tags": [
+      "action",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -9812,6 +9907,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "skyrail-express_Babin123456",
+    "title": "Skyrail Express",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Elevated city monorail switchboard where players toggle track junctions and station signals to prevent express gridlock",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/skyrail-express_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "slate-riven_Babin123456",
     "title": "Slate Riven",
     "category": "Puzzle",
@@ -11149,6 +11263,25 @@ const GAMES_REGISTRY = [
       "bridge",
       "structural",
       "truss"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "turbine-surge_Babin123456",
+    "title": "Turbine Surge",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Hydroelectric dam sluice and turbine load balancer managing reservoir head pressure during monsoon flash floods",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/turbine-surge_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -14226,8 +14359,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2542,
-    "gamesCount": 508,
+    "commits": 2549,
+    "gamesCount": 515,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -14237,6 +14370,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Acoustic Echo",
       "Acoustic Fork",
       "Acousto Buoy",
+      "Aero Slalom",
       "Agate Gilding",
       "Airlock Valve",
       "Aldis Shutter",
@@ -14317,6 +14451,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Chime Nodal",
       "Chroma Tear",
       "Chrono Breakout: Quantum Time Shatter",
+      "Chrono Cog",
       "Chrono Domino Fall",
       "Chrono Heist",
       "Chrono Laser Mirror",
@@ -14345,6 +14480,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Cryptic Code Breaker: Mastermind Terminal",
       "Cryptic Wordle Hack",
       "Culvert Surge",
+      "Cyber Billiards",
       "Cyber Block Matrix",
       "Cyber Brick Breaker: Precision Breakout",
       "Cyber Circuit Scramble",
@@ -14568,7 +14704,9 @@ const CONTRIBUTORS_REGISTRY = [
       "Pinning Barrel",
       "Pipe Organ Tuner",
       "Pitot Icing",
+      "Pixel Quarry",
       "Planimeter Trace",
+      "Plasma Pinion",
       "Plow Furrow",
       "Plumb & Theodolite",
       "Plumb Sextant",
@@ -14650,6 +14788,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Siphon Spillway",
       "Skerry Pilot",
       "Skew Turning",
+      "Skyrail Express",
       "Slate Riven",
       "Slate Splitter",
       "Sluice Lock",
@@ -14712,6 +14851,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Trim Rudder",
       "Truss Builder",
       "Truss Deflection",
+      "Turbine Surge",
       "Turbine Weir",
       "Turbine Wicket",
       "Turnspan Pier",
