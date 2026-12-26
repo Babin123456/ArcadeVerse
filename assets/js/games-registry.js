@@ -95,6 +95,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "aether-forge_Babin123456",
+    "title": "Aether Forge",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "12-stage alchemy reaction-grid puzzle combining thermal conduits, pressure valves, catalyst prisms, and undo/redo history",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/aether-forge_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "agate-gilding_Babin123456",
     "title": "Agate Gilding",
     "category": "Puzzle",
@@ -1925,6 +1944,25 @@ const GAMES_REGISTRY = [
     "featured": true
   },
   {
+    "id": "chrono-sentinel_Babin123456",
+    "title": "Chrono Sentinel",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Time-looping twin-stick arena survival shooter recording the last 5 seconds as a hologram clone turret",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/chrono-sentinel_Babin123456/index.html",
+    "tags": [
+      "action",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "chrono-shift_babin",
     "title": "Chrono-Shift: Temporal Paradox",
     "category": "Puzzle",
@@ -3618,6 +3656,25 @@ const GAMES_REGISTRY = [
       "craft",
       "precision",
       "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "drift-syndicate_Babin123456",
+    "title": "Drift Syndicate",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Multi-track top-down circuit racing championship against AI rivals with tire-wear pit lanes and slipstream drafting",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/drift-syndicate_Babin123456/index.html",
+    "tags": [
+      "racing",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -6276,6 +6333,25 @@ const GAMES_REGISTRY = [
       "craft",
       "precision",
       "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "lumen-labyrinth_Babin123456",
+    "title": "Lumen Labyrinth",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Procedural 10-floor raycast-shadow stealth dungeon with rotatable light mirrors, patrolling clockwork sentries, and keycards",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/lumen-labyrinth_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -9196,6 +9272,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "resonance-core_Babin123456",
+    "title": "Resonance Core",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Audio-synced multi-phase boss battle where players parry, dash, and trigger counter-chords to procedural Web Audio BPM patterns",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/resonance-core_Babin123456/index.html",
+    "tags": [
+      "action",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "retro-space-lander_babin",
     "title": "Retro Space Lander: Apollo Lunar Descent",
     "category": "Arcade",
@@ -11238,6 +11333,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "tidepool-tactics_Babin123456",
+    "title": "Tidepool Tactics",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn-based coastal tidepool puzzle where raising or lowering water depth frees trapped hermit crabs toward ocean channels",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/tidepool-tactics_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "tilting-express_pratik",
     "title": "Tilting Express",
     "category": "Action",
@@ -11897,6 +12011,25 @@ const GAMES_REGISTRY = [
       "craft",
       "precision",
       "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "vortex-hopper_Babin123456",
+    "title": "Vortex Hopper",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Orbital micro-planet jumper leaping cleanly between rotating gravity wells while dodging orbiting shard rings",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/vortex-hopper_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -14644,8 +14777,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2569,
-    "gamesCount": 530,
+    "commits": 2576,
+    "gamesCount": 537,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -14656,6 +14789,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Acoustic Fork",
       "Acousto Buoy",
       "Aero Slalom",
+      "Aether Forge",
       "Agate Gilding",
       "Airlock Valve",
       "Aldis Shutter",
@@ -14744,6 +14878,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Chrono Heist",
       "Chrono Laser Mirror",
       "Chrono Portal Jump",
+      "Chrono Sentinel",
       "Chrono-Shift: Temporal Paradox",
       "Chronometer Cage",
       "Cipher Signal",
@@ -14808,6 +14943,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Drawbridge Keeper",
       "Drawbridge Winch",
       "Dredge Ladder",
+      "Drift Syndicate",
       "Dry Stone",
       "Drydock Blocks",
       "Dune Skimmer",
@@ -14925,6 +15061,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Lockjaw Truss",
       "Locksmith Gears",
       "Loom Reed",
+      "Lumen Labyrinth",
       "Lunar Sextant",
       "Madder Vat",
       "Magma Forge",
@@ -15040,6 +15177,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Reed Thatcher",
       "Relay Canyon",
       "Relay Rush",
+      "Resonance Core",
       "Retro Space Lander: Apollo Lunar Descent",
       "Ribbon Barnstorm",
       "River Ferries",
@@ -15137,6 +15275,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Tide Mill",
       "Tide Sculptor",
       "Tidepool Microbe",
+      "Tidepool Tactics",
       "Timber Boom",
       "Timber Flume",
       "Timber Truss",
@@ -15166,6 +15305,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Vernier Lathe",
       "Volt Vector",
       "Volvelle Dial",
+      "Vortex Hopper",
       "Waggle Dance",
       "Wampum Loom",
       "Warp Tapestry",
