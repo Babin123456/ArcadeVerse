@@ -1037,6 +1037,25 @@ const GAMES_REGISTRY = [
     "difficulty": "Hard"
   },
   {
+    "id": "bit-blaster_Babin123456",
+    "title": "Bit Blaster",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Crisp 1-bit pocket LCD handheld shooter with boss bullet-curtain patterns and rapid dash invulnerability frames",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/bit-blaster_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "blacksmith-tongs_Babin123456",
     "title": "Blacksmith Tongs",
     "category": "Action",
@@ -2224,6 +2243,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "cloud-shepherd_Babin123456",
+    "title": "Cloud Shepherd",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Thermal valley wind-sculptor drawing air currents to herd rain clouds over parched farms away from lightning peaks",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/cloud-shepherd_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "code-breaker_babin",
     "title": "Cryptic Code Breaker: Mastermind Terminal",
     "category": "Puzzle",
@@ -2517,6 +2555,25 @@ const GAMES_REGISTRY = [
     "featured": true,
     "difficulty": "Intermediate",
     "releaseDate": "2026-10-28"
+  },
+  {
+    "id": "crate-stacker_Babin123456",
+    "title": "Crate Stacker",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Swaying dockside gantry crane stacking magnetized shipping containers onto a bobbing ocean barge",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/crate-stacker_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "cream-separator_pratik",
@@ -5033,6 +5090,25 @@ const GAMES_REGISTRY = [
     "path": "games/harbor-pilot_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "harmonic-pipes_Babin123456",
+    "title": "Harmonic Pipes",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Acoustic brass organ-pipe length and pressure divider puzzle matching target harmonic Web Audio chords",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/harmonic-pipes_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -8769,6 +8845,25 @@ const GAMES_REGISTRY = [
       "rigging",
       "mechanical-advantage",
       "strategy"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "pulse-breaker_Babin123456",
+    "title": "Pulse Breaker",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "360-degree radial beat-ring parrier rotating four quadrant shields to shatter incoming synth notes on rhythm",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/pulse-breaker_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -14872,8 +14967,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2581,
-    "gamesCount": 542,
+    "commits": 2586,
+    "gamesCount": 547,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -14930,6 +15025,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bilge Sweeper",
       "Binnacle Spheres",
       "Bio Hazard",
+      "Bit Blaster",
       "Blacksmith Tongs",
       "Blast Furnace",
       "Bobbin Traverser",
@@ -14984,6 +15080,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Clockwork Beacon",
       "Clockwork Escapement",
       "Cloisonne Frit",
+      "Cloud Shepherd",
       "Coffer Caisson",
       "Coffer Dam",
       "Cofferdam Pump",
@@ -14995,6 +15092,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Coral Lagoon",
       "Cork Bark",
       "Cosmic Orbit Slingshot",
+      "Crate Stacker",
       "Cryostat Trap",
       "Cryptic Code Breaker: Mastermind Terminal",
       "Cryptic Wordle Hack",
@@ -15099,6 +15197,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Gyro Vacuum",
       "Halyard Hoist",
       "Harbor Pilot",
+      "Harmonic Pipes",
       "Harmonic Snake",
       "Harmonic Unison",
       "Harp Regulating",
@@ -15250,6 +15349,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Prism Foundry",
       "Prism Heliostat",
       "Pulleys Reeving",
+      "Pulse Breaker",
       "Pulse Weaver",
       "Quadrant Sight",
       "Quake Guard",
