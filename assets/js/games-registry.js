@@ -2133,6 +2133,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "clockwork-archer_Babin123456",
+    "title": "Clockwork Archer",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Parabolic wind-compensated bow defender shooting brass arrows through flying clockwork wasps and shield balloons",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/clockwork-archer_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "clockwork-beacon_babin123456",
     "title": "Clockwork Beacon",
     "category": "Simulation",
@@ -6430,6 +6449,25 @@ const GAMES_REGISTRY = [
     "difficulty": "hard"
   },
   {
+    "id": "magnet-chess_Babin123456",
+    "title": "Magnet Chess",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Turn-based 6x6 polarity tactics board where North and South pieces attract, repel, or knock rivals into edge pits",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/magnet-chess_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "magnetic-drift_your-name",
     "title": "Magnetic Drift",
     "category": "Racing",
@@ -7073,6 +7111,25 @@ const GAMES_REGISTRY = [
     ],
     "stars": 26,
     "featured": true
+  },
+  {
+    "id": "neon-discus_Babin123456",
+    "title": "Neon Discus",
+    "category": "Sports",
+    "lucideIcon": "gamepad-2",
+    "description": "Cyber stadium aerodynamic discus thrower timing rotational spin power and wind-angle lift for distance records",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/neon-discus_Babin123456/index.html",
+    "tags": [
+      "sports",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
   },
   {
     "id": "neon-drift-racer_joitapaul",
@@ -11667,6 +11724,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "tunnel-driller_Babin123456",
+    "title": "Tunnel Driller",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Real-time subterranean laser-drill digger managing drill bit cooling, oxygen canisters, and collapsing boulder ceilings",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/tunnel-driller_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "turbine-surge_Babin123456",
     "title": "Turbine Surge",
     "category": "Simulation",
@@ -11859,6 +11935,25 @@ const GAMES_REGISTRY = [
       "cryogenic",
       "valves",
       "sequencing"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "vanguard-bastion_Babin123456",
+    "title": "Vanguard Bastion",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "6-wave modular turret and power-conduit tower defense with branching enemy routes and upgrade tiers",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/vanguard-bastion_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -14777,8 +14872,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2576,
-    "gamesCount": 537,
+    "commits": 2581,
+    "gamesCount": 542,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -14885,6 +14980,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Circuit Hashi",
       "Clavichord Bebung",
       "Clock Chiming",
+      "Clockwork Archer",
       "Clockwork Beacon",
       "Clockwork Escapement",
       "Cloisonne Frit",
@@ -15065,6 +15161,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Lunar Sextant",
       "Madder Vat",
       "Magma Forge",
+      "Magnet Chess",
       "Magnetic Drift",
       "Magnetometer Tow",
       "Maple Evaporator",
@@ -15084,6 +15181,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Neon Bowling DX",
       "Neon Brick Breaker DX: Cyber Shatter",
       "Neon Darts 501",
+      "Neon Discus",
       "Neon Gravity Rush",
       "Neon Infiltration",
       "Neon Laser Pathfinder",
@@ -15290,6 +15388,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Trim Rudder",
       "Truss Builder",
       "Truss Deflection",
+      "Tunnel Driller",
       "Turbine Surge",
       "Turbine Weir",
       "Turbine Wicket",
@@ -15298,6 +15397,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Uplink Dish",
       "Valve Lapping",
       "Valve Manifold",
+      "Vanguard Bastion",
       "Vault Cracker",
       "Vector Interceptor",
       "Vellum Frame",
