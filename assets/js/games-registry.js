@@ -1114,6 +1114,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "blade-disc_Babin123456",
+    "title": "Blade Disc",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Top-down cyber arena where one curved-throw energy disc ricochets off angled walls to shatter bot shields",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/blade-disc_Babin123456/index.html",
+    "tags": [
+      "action",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "blast-furnace_babin123456",
     "title": "Blast Furnace",
     "category": "Simulation",
@@ -5437,6 +5456,25 @@ const GAMES_REGISTRY = [
       "craft",
       "precision",
       "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "hover-slalom_Babin123456",
+    "title": "Hover Slalom",
+    "category": "Racing",
+    "lucideIcon": "gamepad-2",
+    "description": "Anti-gravity repulsor craft racing neon canyon chicanes using boost pads and plasma drift shields",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/hover-slalom_Babin123456/index.html",
+    "tags": [
+      "racing",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -11064,6 +11102,25 @@ const GAMES_REGISTRY = [
     "difficulty": "Hard"
   },
   {
+    "id": "sunken-foundry_Babin123456",
+    "title": "Sunken Foundry",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Brass valve and pneumatic pipe pressure puzzle balancing water levels to float sunken gears into dry dock",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/sunken-foundry_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "swage-ferrule_Babin123456",
     "title": "Swage Ferrule",
     "category": "Puzzle",
@@ -11372,6 +11429,25 @@ const GAMES_REGISTRY = [
       "Optics",
       "Science",
       "NSOC26"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "tempo-rail_Babin123456",
+    "title": "Tempo Rail",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Beat-quantized minecart switcher flipping rail gates on downbeats to dodge broken trestles and collect gold veins",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/tempo-rail_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -11729,6 +11805,25 @@ const GAMES_REGISTRY = [
       "craft",
       "precision",
       "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "tollgate-threads_Babin123456",
+    "title": "Tollgate Threads",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "Thread-routing tollgate puzzle balancing lane queues, switch timing, and priority clearance",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/tollgate-threads_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -15081,8 +15176,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2592,
-    "gamesCount": 553,
+    "commits": 2597,
+    "gamesCount": 558,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -15143,6 +15238,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Bio Hazard",
       "Bit Blaster",
       "Blacksmith Tongs",
+      "Blade Disc",
       "Blast Furnace",
       "Bobbin Traverser",
       "Bog Iron",
@@ -15326,6 +15422,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Hologram Prism",
       "Hologram Slit",
       "Hourglass Sift",
+      "Hover Slalom",
       "Hurdy Rosinwheel",
       "Hydraulic Ram",
       "Hydrofoil Craft",
@@ -15568,6 +15665,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Streets Paving",
       "Strobe Tachometer",
       "Subspace Sonar",
+      "Sunken Foundry",
       "Swage Ferrule",
       "Switchback Rally",
       "Switchyard Boss",
@@ -15583,6 +15681,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Tannery Bark",
       "Taper Sinebar",
       "Tectonic Shift",
+      "Tempo Rail",
       "Terracotta Glaze",
       "Terrazzo Grinder",
       "Tethered Rover",
@@ -15598,6 +15697,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Timber Flume",
       "Timber Truss",
       "Timpani Lug",
+      "Tollgate Threads",
       "Torch Brazing",
       "Torricelli Cistern",
       "Torsion Gravimeter",
