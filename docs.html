@@ -636,7 +636,7 @@ jobs:
               <div class="docs-callout note" style="margin-top: 24px;">
                 <div class="docs-callout-icon"><i data-lucide="archive"></i></div>
                 <div>
-                  <h4 style="color: var(--accent-primary); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Atomic Save Backup Recovery & Corrupted JSON Protection (#495)</h4>
+                  <h4 style="color: var(--docs-link-color); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Atomic Save Backup Recovery & Corrupted JSON Protection (#495)</h4>
                   <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
                     Users can export and restore their high scores, completed quest streaks, favorites, and settings via JSON backup archives in the Storage Manager. To protect against partial writes, network aborts, or corrupted JSON syntax:
                   </p>
@@ -1014,7 +1014,7 @@ arcadeverse.requestPause();
                       <div class="sdk-hud-stat-item">SCORE: <span id="sdk-hud-score">000000</span></div>
                       <div class="sdk-hud-stat-item">HIGH: <span id="sdk-hud-high">005000</span></div>
                     </div>
-                    <div id="sdk-hud-status" style="color:#10b981; font-weight:700;">LIVE PREVIEW</div>
+                    <div id="sdk-hud-status" style="color:var(--sdk-ready-color); font-weight:700;">LIVE PREVIEW</div>
                   </div>
                   <canvas id="sdk-preview-canvas" class="sdk-preview-canvas" width="480" height="180" role="img" aria-label="Interactive Game Preview Canvas"></canvas>
                   <div class="sdk-canvas-hint">
@@ -1553,12 +1553,12 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
                 <tr>
                   <td><code>Sprites &amp; Textures</code></td>
                   <td><code>&lt;img src&gt;</code> &amp; <code>new Image().src</code> parsing</td>
-                  <td><span style="color: #f59e0b; font-weight: 600;">Warning / Failure</span></td>
+                  <td><strong class="docs-build-warning">Warning / Failure</strong></td>
                 </tr>
                 <tr>
                   <td><code>Audio Effects (SFX)</code></td>
                   <td><code>new Audio("...")</code> &amp; <code>&lt;source src&gt;</code> audit</td>
-                  <td><span style="color: #3b82f6; font-weight: 600;">Soft Warning</span></td>
+                  <td><strong class="docs-build-warning">Soft Warning</strong></td>
                 </tr>
                 <tr>
                   <td><code>CSS Background Media</code></td>
@@ -2182,7 +2182,7 @@ arcadeverse.audio("jump");`
         const code = codeInput.value;
         if (hudStatus) {
           hudStatus.textContent = "EXECUTING...";
-          hudStatus.style.color = "#3b82f6";
+          hudStatus.style.color = "var(--sdk-running-color)";
         }
 
         try {
@@ -2214,13 +2214,13 @@ arcadeverse.audio("jump");`
 
           if (hudStatus) {
             hudStatus.textContent = "LIVE PREVIEW";
-            hudStatus.style.color = "#10b981";
+            hudStatus.style.color = "var(--sdk-ready-color)";
           }
         } catch (err) {
           logEvent("ERROR", err.toString());
           if (hudStatus) {
             hudStatus.textContent = "RUNTIME ERROR";
-            hudStatus.style.color = "#f43f5e";
+            hudStatus.style.color = "var(--sdk-error-color)";
           }
         }
       }

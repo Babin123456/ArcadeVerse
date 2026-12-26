@@ -90,7 +90,7 @@
     if (typeof window !== "undefined" && window.ThemeCustomizer && typeof window.ThemeCustomizer.switchTheme === "function") {
       window.ThemeCustomizer.switchTheme(next, true);
     } else {
-      ["--bg-main", "--bg-card", "--accent-primary", "--accent-secondary", "--text-primary", "--border-focus"].forEach((p) => {
+      ["--bg-main", "--bg-card", "--accent-primary", "--accent-secondary", "--text-primary", "--text-secondary", "--border-focus"].forEach((p) => {
         root.style.removeProperty(p);
       });
     }
