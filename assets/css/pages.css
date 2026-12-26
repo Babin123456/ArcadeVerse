@@ -4385,3 +4385,11 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
     transition: none;
   }
 }
+
+/* =========================================================================
+ * Docs Content Pane Footer Framing
+ * ========================================================================= */
+.docs-content-pane .footer {
+  margin-top: 3rem;
+  border-radius: var(--radius-lg, 12px);
+}

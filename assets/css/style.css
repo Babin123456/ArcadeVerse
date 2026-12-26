@@ -7187,7 +7187,7 @@ body.modal-pseudo-fullscreen-active #game-frame {
     margin-bottom: 1.5rem;
   }
   .footer {
-    padding: 3rem 1rem 2rem;
+    padding: 3rem 1rem calc(6.75rem + env(safe-area-inset-bottom, 0px));
   }
   .footer-bottom-content {
     align-items: flex-start;
@@ -14295,14 +14295,33 @@ body.light-theme .mutator-ribbon-btn:hover {
   height: 13px;
 }
 
+.footer-bottom-links {
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+
+.footer-bottom-links a,
+.footer-bottom-links .footer-link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.2rem 0.35rem;
+  border-radius: 6px;
+}
+
 .footer-link-btn {
   background: none;
   border: none;
   color: inherit;
   font: inherit;
   cursor: pointer;
-  padding: 0;
   text-decoration: underline;
+}
+
+.footer-link-btn:hover,
+.footer-link-btn:focus-visible {
+  color: var(--accent-primary, #38bdf8);
 }
 
 #backup-file-input {

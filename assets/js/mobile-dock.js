@@ -141,7 +141,9 @@
       const dock = document.getElementById('mobile-dock');
       if (!dock) return;
       const isMobile = window.innerWidth < MOBILE_BREAKPOINT;
+      dock.hidden = !isMobile;
       dock.style.display = isMobile ? 'flex' : 'none';
+      dock.style.pointerEvents = isMobile ? 'auto' : 'none';
     },
 
     announce(text) {
