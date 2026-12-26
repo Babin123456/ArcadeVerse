@@ -48,3 +48,33 @@
 .apf-filter-btn:focus-visible {
   background: #0369a1;
 }
+
+/* Issue #5314: [data-theme="light"] WCAG AA Contrast Overrides (author-portfolio-filter) */
+[data-theme="light"] .apf-popover { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .apf-popover:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .apf-popover:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .apf-head { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .apf-head:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .apf-head:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .apf-count { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .apf-count:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .apf-count:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .apf-cats,
+.apf-top { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .apf-cats,
+.apf-top:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .apf-cats,
+.apf-top:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .apf-top-title { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .apf-top-title:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .apf-top-title:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .apf-filter-btn { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .apf-filter-btn:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .apf-filter-btn:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+@media (prefers-contrast: more) {
+  [data-theme="light"] .apf-popover { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .apf-head { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .apf-count { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .apf-cats,
+.apf-top { color: #000000; border-color: #0f172a; }
+}
