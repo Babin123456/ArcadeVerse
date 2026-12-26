@@ -171,6 +171,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "alloy-smelter_Babin123456",
+    "title": "Alloy Smelter",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Precision metallurgy forge balancing bellows heat curves, quench timing, and rhythmic anvil strikes to grade blades",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/alloy-smelter_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "altimeter-aneroid_Babin123456",
     "title": "Altimeter Aneroid",
     "category": "Simulation",
@@ -1739,6 +1758,25 @@ const GAMES_REGISTRY = [
       "chime",
       "nodal",
       "music"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "chord-striker_Babin123456",
+    "title": "Chord Striker",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Four-lane synthwave arpeggio striker chaining harmonic holds and slide chords for Web Audio chord progressions",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/chord-striker_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -4374,6 +4412,25 @@ const GAMES_REGISTRY = [
       "frost",
       "heat",
       "maze"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "frostbite-courier_Babin123456",
+    "title": "Frostbite Courier",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Blizzard dog-sled dasher leaping widening ice fissures and lighting warmth beacons across frozen tundra nights",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/frostbite-courier_Babin123456/index.html",
+    "tags": [
+      "action",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -7905,6 +7962,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "photon-pong_Babin123456",
+    "title": "Photon Pong",
+    "category": "Sports",
+    "lucideIcon": "gamepad-2",
+    "description": "Curved-paddle neon arena table tennis with spin curves, multi-ball portals, and magnetic power-shots",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/photon-pong_Babin123456/index.html",
+    "tags": [
+      "sports",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "picket-fence_Babin123456",
     "title": "Picket Fence",
     "category": "Strategy",
@@ -8614,6 +8690,25 @@ const GAMES_REGISTRY = [
     "path": "games/quadrant-sight_babin123456/index.html",
     "tags": [
       "Arcade"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "quake-guard_Babin123456",
+    "title": "Quake Guard",
+    "category": "Strategy",
+    "lucideIcon": "gamepad-2",
+    "description": "Structural seismic-damper builder tuning base isolators and cross-braces against multi-frequency earthquake waves",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/quake-guard_Babin123456/index.html",
+    "tags": [
+      "strategy",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -14549,8 +14644,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2564,
-    "gamesCount": 525,
+    "commits": 2569,
+    "gamesCount": 530,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -14565,6 +14660,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Airlock Valve",
       "Aldis Shutter",
       "Alembic Still",
+      "Alloy Smelter",
       "Altimeter Aneroid",
       "Altimeter Baric",
       "Amber Fossil",
@@ -14640,6 +14736,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Chappe Tower",
       "Charcoal Clamp",
       "Chime Nodal",
+      "Chord Striker",
       "Chroma Tear",
       "Chrono Breakout: Quantum Time Shatter",
       "Chrono Cog",
@@ -14745,6 +14842,7 @@ const CONTRIBUTORS_REGISTRY = [
       "FreeReed Suction",
       "Fretsaw Conical",
       "Frost Pane",
+      "Frostbite Courier",
       "Funicular Haul",
       "Funicular Vault",
       "Furnace Bessemer",
@@ -14887,6 +14985,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Permafrost Bore",
       "Pewter Spin",
       "Phantom Ricochet",
+      "Photon Pong",
       "Picket Fence",
       "Picot Tatting",
       "Pietra Dura",
@@ -14918,6 +15017,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Pulleys Reeving",
       "Pulse Weaver",
       "Quadrant Sight",
+      "Quake Guard",
       "Quantum 2048",
       "Quantum Match Matrix",
       "Quantum Minesweeper",
