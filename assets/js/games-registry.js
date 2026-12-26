@@ -345,6 +345,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "apex-gauntlet_Babin123456",
+    "title": "Apex Gauntlet",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Precision momentum platformer across 6 themed sectors with coyote time, wall slides, and speedrun split timer",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/apex-gauntlet_Babin123456/index.html",
+    "tags": [
+      "action",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "apiary-frame_pratik",
     "title": "Apiary Frame",
     "category": "Arcade",
@@ -4456,6 +4475,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "flux-reactor_Babin123456",
+    "title": "Flux Reactor",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Real-time thermal-hydraulic reactor operator balancing control rods, coolant pumps, turbine pressure valves, and SCRAM emergencies",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/flux-reactor_Babin123456/index.html",
+    "tags": [
+      "simulation",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "flywheel-bus_babin123456",
     "title": "Flywheel Bus",
     "category": "Simulation",
@@ -7178,6 +7216,25 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "nebula-armada_Babin123456",
+    "title": "Nebula Armada",
+    "category": "Action",
+    "lucideIcon": "gamepad-2",
+    "description": "Vertical scrolling arcade shoot-em-up with modular wingman drones, weapon evolutions, and graze-bonus multiplier",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/nebula-armada_Babin123456/index.html",
+    "tags": [
+      "action",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "neon-air-hockey_chanchall26",
     "title": "Neon Air Hockey: Plasma Puck Arena",
     "category": "Arcade",
@@ -8943,6 +9000,25 @@ const GAMES_REGISTRY = [
     "difficulty": "Intermediate"
   },
   {
+    "id": "prism-tactics_Babin123456",
+    "title": "Prism Tactics",
+    "category": "Puzzle",
+    "lucideIcon": "gamepad-2",
+    "description": "15-stage chromatic laser-routing puzzle featuring RGB combiners, beam splitters, portals, and par-move medals",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/prism-tactics_Babin123456/index.html",
+    "tags": [
+      "puzzle",
+      "canvas",
+      "vanilla-js",
+      "retro"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
     "id": "protocol-rogue_hrshjswniii",
     "title": "Protocol Rogue: Cyberdeck Tactics",
     "category": "Strategy",
@@ -9305,6 +9381,25 @@ const GAMES_REGISTRY = [
       "craft",
       "precision",
       "vanilla"
+    ],
+    "stars": 25,
+    "featured": false
+  },
+  {
+    "id": "quarry-run_Babin123456",
+    "title": "Quarry Run",
+    "category": "Arcade",
+    "lucideIcon": "gamepad-2",
+    "description": "Endless procedural minecart and ceiling-grapple canyon runner with 3-rail switching and thermal fever mode",
+    "author": "Babin Bid",
+    "github": "Babin123456",
+    "role": "Arcade Developer",
+    "path": "games/quarry-run_Babin123456/index.html",
+    "tags": [
+      "arcade",
+      "canvas",
+      "vanilla-js",
+      "retro"
     ],
     "stars": 25,
     "featured": false
@@ -15176,8 +15271,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "Babin123456",
     "avatarInitial": "B",
     "role": "Arcade Developer (NSOC '26)",
-    "commits": 2597,
-    "gamesCount": 558,
+    "commits": 2602,
+    "gamesCount": 563,
     "mechanicsBonus": 2,
     "platformPRs": 104,
     "qualityPRs": 1,
@@ -15200,6 +15295,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Analemma Dial",
       "Anemometer Watch",
       "Annealing Lehr",
+      "Apex Gauntlet",
       "Apogee Kick",
       "Aqueduct Siphon",
       "Arcade Skee",
@@ -15377,6 +15473,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Flint Knapping",
       "Fluke Scope",
       "Flume Logjam",
+      "Flux Reactor",
       "Flywheel Bus",
       "Foghorn Beacon",
       "Fogsignal Diaphone",
@@ -15491,6 +15588,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Morse Keyer",
       "Mullion Glaze",
       "Mycelium Web",
+      "Nebula Armada",
       "Neon Beat Runner",
       "Neon Bowling DX",
       "Neon Brick Breaker DX: Cyber Shatter",
@@ -15564,6 +15662,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Prism Courier",
       "Prism Foundry",
       "Prism Heliostat",
+      "Prism Tactics",
       "Pulleys Reeving",
       "Pulse Breaker",
       "Pulse Weaver",
@@ -15579,6 +15678,7 @@ const CONTRIBUTORS_REGISTRY = [
       "Quantum Sokoban",
       "Quarry Blaster",
       "Quarry Derrick",
+      "Quarry Run",
       "Quarry Wedges",
       "Quarry Winch",
       "Quartz Tuner",
