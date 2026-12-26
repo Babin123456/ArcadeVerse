@@ -1,0 +1,12 @@
+{
+  "id": "input-replay-studio_Babin123456",
+  "name": "Input Replay Studio",
+  "description": "Frame-accurate input timeline scrubber and run replay studio",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}
