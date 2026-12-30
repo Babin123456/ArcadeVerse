@@ -1,0 +1,16 @@
+{
+  "id": "quarry-air-hose_Babin123456",
+  "title": "Quarry Air Hose",
+  "description": "Route pressurized rubber lines around sharp boulders without pinching pneumatic drills.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9053
+}
