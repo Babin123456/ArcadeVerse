@@ -1,0 +1,16 @@
+{
+  "id": "dam-spillway-gate_Babin123456",
+  "title": "Dam Spillway Gate",
+  "description": "Modulate spillway apertures across three reservoirs to absorb incoming storm surges.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8916
+}
