@@ -1,0 +1,16 @@
+{
+  "id": "quarry-blasting-wire_Babin123456",
+  "title": "Quarry Blasting Wire",
+  "description": "Connect copper firing leads in balanced series loops while avoiding damp rock shorts.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9038
+}
