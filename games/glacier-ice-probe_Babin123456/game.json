@@ -1,0 +1,16 @@
+{
+  "id": "glacier-ice-probe_Babin123456",
+  "title": "Glacier Ice Probe",
+  "description": "Route thermal drill drones through fractured ice shelves to reach subglacial beacons.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8875
+}
