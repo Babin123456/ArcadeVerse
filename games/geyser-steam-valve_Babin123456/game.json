@@ -1,0 +1,16 @@
+{
+  "id": "geyser-steam-valve_Babin123456",
+  "title": "Geyser Steam Valve",
+  "description": "Vent geothermal manifold pipes in strict pressure order to keep turbines spinning safely.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8967
+}
