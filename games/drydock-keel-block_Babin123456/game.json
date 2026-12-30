@@ -1,0 +1,16 @@
+{
+  "id": "drydock-keel-block_Babin123456",
+  "title": "Drydock Keel Block",
+  "description": "Position oak keel blocks under a descending hull blueprint before the drydock drains.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8945
+}
