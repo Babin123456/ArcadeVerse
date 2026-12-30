@@ -1,0 +1,16 @@
+{
+  "id": "orchard-frost-lantern_Babin123456",
+  "title": "Orchard Frost Lantern",
+  "description": "Light and refuel smudge pots between fruit rows whenever cold air sinks into the valley.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8925
+}
