@@ -1,0 +1,16 @@
+{
+  "id": "forge-bellows-sync_Babin123456",
+  "title": "Forge Bellows Sync",
+  "description": "Pump double-chamber leather bellows to keep charcoal beds at glowing welding heat.",
+  "author": "Babin123456",
+  "category": "Rhythm",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "rhythm",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8997
+}
