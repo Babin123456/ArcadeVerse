@@ -1,0 +1,16 @@
+{
+  "id": "orchard-net-drape_Babin123456",
+  "title": "Orchard Net Drape",
+  "description": "Stretch light bird nets smoothly across ripe berry trellises before starling flocks descend.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9136
+}
