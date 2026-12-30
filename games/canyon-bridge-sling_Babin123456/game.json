@@ -1,0 +1,16 @@
+{
+  "id": "canyon-bridge-sling_Babin123456",
+  "title": "Canyon Bridge Sling",
+  "description": "Tension catenary suspension hangers evenly across a footbridge spanning gusty limestone cliffs.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9105
+}
