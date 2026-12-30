@@ -1,0 +1,16 @@
+{
+  "id": "snowplow-drift-clear_Babin123456",
+  "title": "Snowplow Drift Clear",
+  "description": "Carve clean switchbacks up an alpine pass while pushing snowbanks away from guardrails.",
+  "author": "Babin123456",
+  "category": "Racing",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "racing",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8922
+}
