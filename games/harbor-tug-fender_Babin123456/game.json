@@ -1,0 +1,16 @@
+{
+  "id": "harbor-tug-fender_Babin123456",
+  "title": "Harbor Tug Fender",
+  "description": "Rotate worn tire cushions into position along steel bows during tight berth nudges.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9102
+}
