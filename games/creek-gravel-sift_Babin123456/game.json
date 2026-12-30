@@ -1,0 +1,16 @@
+{
+  "id": "creek-gravel-sift_Babin123456",
+  "title": "Creek Gravel Sift",
+  "description": "Tilt stacked wire screens over rushing riffles to separate coarse ballast from fine sand.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9043
+}
