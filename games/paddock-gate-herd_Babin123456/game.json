@@ -1,0 +1,16 @@
+{
+  "id": "paddock-gate-herd_Babin123456",
+  "title": "Paddock Gate Herd",
+  "description": "Toggle split-rail pasture gates to sort grazing sheep into shearing and dipping pens.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8987
+}
