@@ -1,0 +1,16 @@
+{
+  "id": "canal-bank-stake_Babin123456",
+  "title": "Canal Bank Stake",
+  "description": "Mallet willow wattles into crumbling clay embankments before wake surges widen gaps.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9112
+}
