@@ -1,0 +1,16 @@
+{
+  "id": "tramway-pantograph_Babin123456",
+  "title": "Tramway Pantograph",
+  "description": "Keep a spring-loaded roof arm aligned with sagging overhead wires over icy city turns.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8948
+}
