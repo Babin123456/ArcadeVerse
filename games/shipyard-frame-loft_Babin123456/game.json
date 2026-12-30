@@ -1,0 +1,16 @@
+{
+  "id": "shipyard-frame-loft_Babin123456",
+  "title": "Shipyard Frame Loft",
+  "description": "Bend springy wooden battens around chalked floor pins to fair smooth vessel hull curves.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9055
+}
