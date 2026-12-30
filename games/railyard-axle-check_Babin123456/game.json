@@ -1,0 +1,16 @@
+{
+  "id": "railyard-axle-check_Babin123456",
+  "title": "Railyard Axle Check",
+  "description": "Tap freight wheel flanges with a long-handled hammer listening for dull cracked tones.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9051
+}
