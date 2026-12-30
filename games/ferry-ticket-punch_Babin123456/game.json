@@ -1,0 +1,16 @@
+{
+  "id": "ferry-ticket-punch_Babin123456",
+  "title": "Ferry Ticket Punch",
+  "description": "Verify stamped commuter passes and punch zone notches accurately before boarding ramps lift.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9020
+}
