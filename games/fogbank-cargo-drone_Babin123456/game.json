@@ -1,0 +1,16 @@
+{
+  "id": "fogbank-cargo-drone_Babin123456",
+  "title": "Fogbank Cargo Drone",
+  "description": "Guide a tethered quadrotor through narrow harbor cranes using sonar pulse outlines.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8920
+}
