@@ -1,0 +1,16 @@
+{
+  "id": "silo-grain-auger_Babin123456",
+  "title": "Silo Grain Auger",
+  "description": "Route harvested grain through dual augers and moisture vents to prevent hopper jams.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8889
+}
