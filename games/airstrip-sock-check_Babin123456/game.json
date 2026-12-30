@@ -1,0 +1,16 @@
+{
+  "id": "airstrip-sock-check_Babin123456",
+  "title": "Airstrip Sock Check",
+  "description": "Read shifting windsock angles and flare portable runway pots along the active grass strip.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9065
+}
