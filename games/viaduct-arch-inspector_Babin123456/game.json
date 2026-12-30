@@ -1,0 +1,16 @@
+{
+  "id": "viaduct-arch-inspector_Babin123456",
+  "title": "Viaduct Arch Inspector",
+  "description": "Traverse swaying inspection scaffolds beneath a stone viaduct to tag hairline mortar cracks.",
+  "author": "Babin123456",
+  "category": "Platformer",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "platformer",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8926
+}
