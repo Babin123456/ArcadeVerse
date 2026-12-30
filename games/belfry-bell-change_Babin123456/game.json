@@ -1,0 +1,16 @@
+{
+  "id": "belfry-bell-change_Babin123456",
+  "title": "Belfry Bell Change",
+  "description": "Pull numbered hemp sally ropes in mathematical change-ringing order without clashes.",
+  "author": "Babin123456",
+  "category": "Rhythm",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "rhythm",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8962
+}
