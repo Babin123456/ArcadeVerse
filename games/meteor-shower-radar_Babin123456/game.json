@@ -1,0 +1,16 @@
+{
+  "id": "meteor-shower-radar_Babin123456",
+  "title": "Meteor Shower Radar",
+  "description": "Track incoming bolide arcs on a phosphor sweep and fire intercept flares along predicted paths.",
+  "author": "Babin123456",
+  "category": "Defense",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "defense",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8902
+}
