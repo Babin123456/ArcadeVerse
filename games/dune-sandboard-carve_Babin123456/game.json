@@ -1,0 +1,16 @@
+{
+  "id": "dune-sandboard-carve_Babin123456",
+  "title": "Dune Sandboard Carve",
+  "description": "Carve sweeping lines down shifting desert ridges to build momentum through oasis gates.",
+  "author": "Babin123456",
+  "category": "Racing",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "racing",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8894
+}
