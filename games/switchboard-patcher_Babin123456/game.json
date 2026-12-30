@@ -1,0 +1,16 @@
+{
+  "id": "switchboard-patcher_Babin123456",
+  "title": "Switchboard Patcher",
+  "description": "Plug braided copper cords between flashing city exchanges before caller impatience expires.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8904
+}
