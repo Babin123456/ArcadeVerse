@@ -1,0 +1,16 @@
+{
+  "id": "switchyard-lamp-oil_Babin123456",
+  "title": "Switchyard Lamp Oil",
+  "description": "Climb timber gantries to trim flickering signal lanterns before the midnight express arrives.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8939
+}
