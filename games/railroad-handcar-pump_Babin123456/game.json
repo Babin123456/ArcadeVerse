@@ -1,0 +1,16 @@
+{
+  "id": "railroad-handcar-pump_Babin123456",
+  "title": "Railroad Handcar Pump",
+  "description": "Keep alternating lever rhythm to outrun a descending runaway coal car on mountain grades.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8888
+}
