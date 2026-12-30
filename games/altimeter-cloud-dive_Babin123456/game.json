@@ -1,0 +1,16 @@
+{
+  "id": "altimeter-cloud-dive_Babin123456",
+  "title": "Altimeter Cloud Dive",
+  "description": "Thread a biplane through shrinking cloud rings using only barometric needles and compass drift.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8938
+}
