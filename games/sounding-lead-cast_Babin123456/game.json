@@ -1,0 +1,16 @@
+{
+  "id": "sounding-lead-cast_Babin123456",
+  "title": "Sounding Lead Cast",
+  "description": "Cast a weighted hemp line from a moving bow and call fathom depths before hitting shoals.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8972
+}
