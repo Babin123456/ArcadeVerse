@@ -1,0 +1,16 @@
+{
+  "id": "lighthouse-glass-fit_Babin123456",
+  "title": "Lighthouse Glass Fit",
+  "description": "Set curved storm panes into brass lantern mullions with flexible putty glazing strips.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9147
+}
