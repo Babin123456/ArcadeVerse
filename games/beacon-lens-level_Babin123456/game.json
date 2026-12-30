@@ -1,0 +1,16 @@
+{
+  "id": "beacon-lens-level_Babin123456",
+  "title": "Beacon Lens Level",
+  "description": "Shim cast-iron mercury baths beneath Fresnel rings so beams track perfectly horizontal.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9116
+}
