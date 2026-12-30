@@ -1,0 +1,16 @@
+{
+  "id": "canal-ice-breaker_Babin123456",
+  "title": "Canal Ice Breaker",
+  "description": "Ram thinning winter ice sheets with a reinforced bow to clear morning market boat lanes.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9010
+}
