@@ -1,0 +1,16 @@
+{
+  "id": "harbor-foghorn-echo_Babin123456",
+  "title": "Harbor Foghorn Echo",
+  "description": "Use acoustic delay rings and horn bursts to triangulate hidden shoals in thick harbor fog.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8907
+}
