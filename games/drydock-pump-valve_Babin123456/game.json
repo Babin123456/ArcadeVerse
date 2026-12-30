@@ -1,0 +1,16 @@
+{
+  "id": "drydock-pump-valve_Babin123456",
+  "title": "Drydock Pump Valve",
+  "description": "Sequence centrifugal dewatering pumps so heavy vessels settle squarely on keel blocks.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9042
+}
