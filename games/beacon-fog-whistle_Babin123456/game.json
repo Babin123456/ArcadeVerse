@@ -1,0 +1,16 @@
+{
+  "id": "beacon-fog-whistle_Babin123456",
+  "title": "Beacon Fog Whistle",
+  "description": "Release pressurized air blasts on strict nautical intervals through heavy coastal fog.",
+  "author": "Babin123456",
+  "category": "Rhythm",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "rhythm",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9139
+}
