@@ -1,0 +1,16 @@
+{
+  "id": "prism-echo-breaker_Babin123456",
+  "title": "Prism Echo Breaker",
+  "description": "Aim a bouncing photon beam through rotating triangular prisms to shatter matching-color crystal nodes before the harmonic decay timer hits zero. Each reflection shifts the beam's wavelength one step (Cyan → Amber → Magenta), rewarding multi-bounce trick shots with combo multipliers.",
+  "author": "Babin123456",
+  "category": "Arcade / Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade / puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9843
+}
