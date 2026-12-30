@@ -1,0 +1,16 @@
+{
+  "id": "barge-deck-tarpaulin_Babin123456",
+  "title": "Barge Deck Tarpaulin",
+  "description": "Stretch and lash flapping canvas sheets across piled grain sacks before squalls hit.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9027
+}
