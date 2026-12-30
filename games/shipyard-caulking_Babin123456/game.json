@@ -1,0 +1,16 @@
+{
+  "id": "shipyard-caulking_Babin123456",
+  "title": "Shipyard Caulking",
+  "description": "Drive twisted oakum strands into hull deck seams with steady mallet strikes.",
+  "author": "Babin123456",
+  "category": "Rhythm",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "rhythm",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9124
+}
