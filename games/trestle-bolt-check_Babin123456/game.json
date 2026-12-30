@@ -1,0 +1,16 @@
+{
+  "id": "trestle-bolt-check_Babin123456",
+  "title": "Trestle Bolt Check",
+  "description": "Walk narrow timber bridge ties tightening vibrating gusset bolts between passing trains.",
+  "author": "Babin123456",
+  "category": "Platformer",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "platformer",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8984
+}
