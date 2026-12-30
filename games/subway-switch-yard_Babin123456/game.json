@@ -1,0 +1,16 @@
+{
+  "id": "subway-switch-yard_Babin123456",
+  "title": "Subway Switch Yard",
+  "description": "Toggle track points and signal lamps to guide express trains through congested junctions.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8878
+}
