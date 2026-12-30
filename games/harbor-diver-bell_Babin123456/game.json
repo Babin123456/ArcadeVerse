@@ -1,0 +1,16 @@
+{
+  "id": "harbor-diver-bell_Babin123456",
+  "title": "Harbor Diver Bell",
+  "description": "Lower a pressurized diving bell past kelp currents and recover stamped brass salvage plates.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8959
+}
