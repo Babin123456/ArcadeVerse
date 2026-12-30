@@ -1,0 +1,16 @@
+{
+  "id": "breakwater-crane-lift_Babin123456",
+  "title": "Breakwater Crane Lift",
+  "description": "Hoist steel caissons over crashing surf and set them cleanly on seabed survey markers.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8951
+}
