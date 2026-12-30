@@ -1,0 +1,16 @@
+{
+  "id": "platform-tag-autocomplete-add-forced-colors-acti_Babin123456",
+  "title": "[Platform]: Tag Autocomplete - Add forced-colors active outlines",
+  "description": "Playable HTML5 Canvas implementation of [Platform]: Tag Autocomplete - Add forced-colors active outlines.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 7863
+}
