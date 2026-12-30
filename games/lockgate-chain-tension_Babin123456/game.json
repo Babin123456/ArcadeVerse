@@ -1,0 +1,16 @@
+{
+  "id": "lockgate-chain-tension_Babin123456",
+  "title": "Lockgate Chain Tension",
+  "description": "Balance dual steel winch chains while opening heavy canal miter gates against uneven headwater pressure.",
+  "author": "Babin123456",
+  "category": "Simulation",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "simulation",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9075
+}
