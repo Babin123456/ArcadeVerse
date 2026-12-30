@@ -1,0 +1,16 @@
+{
+  "id": "archipelago-ferry-hop_Babin123456",
+  "title": "Archipelago Ferry Hop",
+  "description": "Plot multi-stop ferry loops between island docks as commuter demand surges at dusk.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8912
+}
