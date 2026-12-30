@@ -1,0 +1,16 @@
+{
+  "id": "timber-flume-ride_Babin123456",
+  "title": "Timber Flume Ride",
+  "description": "Ride chained pine logs down rushing sluices while kicking branches out of the chute.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8903
+}
