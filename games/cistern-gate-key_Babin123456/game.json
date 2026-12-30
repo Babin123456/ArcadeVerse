@@ -1,0 +1,16 @@
+{
+  "id": "cistern-gate-key_Babin123456",
+  "title": "Cistern Gate Key",
+  "description": "Turn weighted iron keys across vaulted stone aqueduct junctions to route spring water.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9084
+}
