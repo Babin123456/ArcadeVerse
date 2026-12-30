@@ -1,0 +1,16 @@
+{
+  "id": "dune-fence-stake_Babin123456",
+  "title": "Dune Fence Stake",
+  "description": "Angle slatted snow fences across drifting crests to trap blowing sand behind seawalls.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9013
+}
