@@ -1,0 +1,16 @@
+{
+  "id": "harbor-radar-sweep_Babin123456",
+  "title": "Harbor Radar Sweep",
+  "description": "Tag slow drifting mines on a rotating amber CRT scope before merchant convoys cross.",
+  "author": "Babin123456",
+  "category": "Defense",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "defense",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9008
+}
