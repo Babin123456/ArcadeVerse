@@ -1,0 +1,16 @@
+{
+  "id": "bridge-winch-cable_Babin123456",
+  "title": "Bridge Winch Cable",
+  "description": "Reel dual swing-bridge cables in sync to clear incoming tall-masted schooners.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9017
+}
