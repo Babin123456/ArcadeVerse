@@ -1,0 +1,16 @@
+{
+  "id": "derrick-guy-tension_Babin123456",
+  "title": "Derrick Guy Tension",
+  "description": "Adjust four anchor winches on a wooden cargo derrick while lifting asymmetric crates.",
+  "author": "Babin123456",
+  "category": "Simulation",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "simulation",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9082
+}
