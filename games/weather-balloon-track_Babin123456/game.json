@@ -1,0 +1,16 @@
+{
+  "id": "weather-balloon-track_Babin123456",
+  "title": "Weather Balloon Track",
+  "description": "Adjust parabolic dish azimuth and elevation to keep telemetry locked on a rising sonde.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8956
+}
