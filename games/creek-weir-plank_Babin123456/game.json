@@ -1,0 +1,16 @@
+{
+  "id": "creek-weir-plank_Babin123456",
+  "title": "Creek Weir Plank",
+  "description": "Seat cedar flashboards in stepped spillway notches to keep fish ladders flowing steadily.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9125
+}
