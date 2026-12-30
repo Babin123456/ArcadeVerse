@@ -1,0 +1,16 @@
+{
+  "id": "relay-tower-climb_Babin123456",
+  "title": "Relay Tower Climb",
+  "description": "Scale steel lattice towers through gusting crosswinds to swap damaged microwave transceivers.",
+  "author": "Babin123456",
+  "category": "Platformer",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "platformer",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8973
+}
