@@ -1,0 +1,16 @@
+{
+  "id": "dike-sluice-watch_Babin123456",
+  "title": "Dike Sluice Watch",
+  "description": "Balance coastal flap gates and sandbag crews against incoming high-tide surges.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8978
+}
