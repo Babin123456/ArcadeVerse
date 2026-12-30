@@ -1,0 +1,16 @@
+{
+  "id": "bazaar-spice-weigher_Babin123456",
+  "title": "Bazaar Spice Weigher",
+  "description": "Combine brass counterweights on a double-pan scale to fill caravan orders in minimal moves.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8887
+}
