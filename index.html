@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="arcade-home">
+<html lang="en" class="arcade-home" data-theme="dark">
 
 <head>
   <meta charset="UTF-8">
@@ -140,16 +140,16 @@
   </script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
-  <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
+  <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");r.setAttribute("data-theme",(t&&t.trim())?t.trim():"dark");var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
   <style id="av-hero-fullbleed">
     :root {
-      --hero-scrim: linear-gradient(180deg, rgba(6, 10, 22, 0.58) 0%, rgba(6, 10, 22, 0.84) 72%, var(--bg, #070a10) 100%);
+      --hero-scrim: linear-gradient(180deg, rgba(6, 10, 22, 0.52) 0%, rgba(6, 10, 22, 0.68) 100%);
       --hero-ink: #f8fafc;
       --hero-surface: rgba(8, 13, 28, 0.78);
     }
     [data-theme="light"],
     [data-theme="solarized-light"] {
-      --hero-scrim: linear-gradient(180deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.86) 76%, var(--bg, #f8fafc) 100%);
+      --hero-scrim: linear-gradient(180deg, rgba(15, 23, 42, 0.62) 0%, rgba(15, 23, 42, 0.78) 100%);
       --hero-ink: #f8fafc;
       --hero-surface: rgba(15, 23, 42, 0.86);
     }
@@ -185,7 +185,7 @@
       width: 100% !important;
       height: 100% !important;
       object-fit: cover !important;
-      object-position: center 42% !important;
+      object-position: center center !important;
       display: block !important;
       transform: none !important;
     }
@@ -679,10 +679,6 @@
           <button class="pill" type="button" data-category="Strategy" role="tab" aria-selected="false">Strategy</button>
           <button class="pill" type="button" data-category="Rhythm" role="tab" aria-selected="false">Rhythm</button>
         </div>
-        <button class="pill pill-playlists" id="trigger-playlists-btn" type="button"
-          aria-label="Open Custom Playlists" aria-controls="playlist-drawer" aria-expanded="false">
-          <span class="pill-playlist-icon"><i data-lucide="library"></i></span> Playlists
-        </button>
       </div>
 
       <!-- Secondary Horizontal Multi-Select Tag Filter Bar (#738) -->
