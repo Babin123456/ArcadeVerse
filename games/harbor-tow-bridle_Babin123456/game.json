@@ -1,0 +1,16 @@
+{
+  "id": "harbor-tow-bridle_Babin123456",
+  "title": "Harbor Tow Bridle",
+  "description": "Rig balanced triangular bridle chains so towed dredgers track straight behind tugs.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9072
+}
