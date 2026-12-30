@@ -1,0 +1,16 @@
+{
+  "id": "quarry-derrick-boom_Babin123456",
+  "title": "Quarry Derrick Boom",
+  "description": "Rotate jib cranes across terraced pits to clear loose shale blocks off narrow haul ramps.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9086
+}
