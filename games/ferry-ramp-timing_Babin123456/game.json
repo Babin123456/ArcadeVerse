@@ -1,0 +1,16 @@
+{
+  "id": "ferry-ramp-timing_Babin123456",
+  "title": "Ferry Ramp Timing",
+  "description": "Lower and raise steel loading ramps in sync with swell crests to embark vehicles safely.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8934
+}
