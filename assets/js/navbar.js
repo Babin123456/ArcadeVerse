@@ -782,9 +782,6 @@
     const audio = group('Audio');
     const access = group('Accessibility');
     const shortcuts = group('Keyboard shortcuts');
-    const storage = group('Storage & backup');
-    const advanced = group('Advanced');
-    const library = group('My library');
     const developers = document.createElement('details');
     developers.innerHTML = '<summary>Developer tools</summary>';
     dialog.append(developers);
@@ -808,30 +805,10 @@
         else location.assign('index.html?hubAction=' + action);
       });
     }
-    const recent = document.createElement('div');
-    recent.id = 'recently-played-mount';
-    if (hub) {
-      library.append(recent);
-      recent.addEventListener('click', event => {
-        if (event.target.closest('.btn-recent-play')) dialog.close();
-      }, true);
-    }
     const links = document.querySelector('.nav-links');
     if (links) {
       const guide = links.querySelector('a[href*="CONTRIBUTING.md"]');
       if (guide) developers.append(guide);
-      const libraryButton = document.createElement('button');
-      libraryButton.type = 'button';
-      libraryButton.className = 'nav-item hub-library';
-      libraryButton.textContent = 'My library';
-      libraryButton.setAttribute('aria-haspopup', 'dialog');
-      libraryButton.setAttribute('aria-controls', dialog.id);
-      libraryButton.onclick = () => {
-        dialog.showModal();
-        library.querySelector('button').focus();
-        library.scrollIntoView({ block: 'center' });
-      };
-      links.querySelector('a[href="index.html"]')?.after(libraryButton);
     }
     // Shortcuts and tool modals own focus after Settings closes.
     dialog.addEventListener('cancel', event => event.stopPropagation());
@@ -841,13 +818,9 @@
         document.querySelector('#category-pills [data-category="favorites"]')?.click();
         byId('games')?.scrollIntoView();
       },
-      playlists: () => byId('trigger-playlists-btn')?.click(),
       marathon: () => byId('hero-marathon-btn')?.click()
     };
     hubAction(appearance, 'Theme Studio', 'themes', routes.themes);
-    hubAction(library, 'Favorites', 'favorites', routes.favorites);
-    hubAction(library, 'Playlists', 'playlists', routes.playlists);
-    hubAction(library, 'Survival Marathon', 'marathon', routes.marathon);
     option(developers, 'Documentation', () => location.assign('docs.html'));
     option(developers, 'Synth Studio', () => {
       if (hub && byId('footer-synth-studio-btn')) byId('footer-synth-studio-btn').click();
@@ -883,16 +856,15 @@
     const categories = {
       'theme-toggle-btn': [appearance, 'Toggle light or dark mode'],
       'a11y-trigger-btn': [access, 'Accessibility preferences'],
-      'backup-restore-trigger-btn': [storage, 'Manage saves'],
-      'shortcuts-trigger-btn': [shortcuts, 'View shortcuts'],
-      'hardware-bridge-trigger-btn': [advanced, 'Hardware bridge']
+      'shortcuts-trigger-btn': [shortcuts, 'View shortcuts']
     };
     const retained = new Set([trigger.id, 'mobile-menu-btn', 'hamburger-btn']);
     function organize() {
       for (const item of Array.from(actions.children)) {
         if (retained.has(item.id) || !item.matches('button, a')) continue;
         if (item.id === 'gamepad-indicator-btn') continue;
-        if (item.id === 'hero-marathon-btn' || item.id === 'theme-studio-trigger-btn') {
+        if (item.id === 'hero-marathon-btn' || item.id === 'theme-studio-trigger-btn' ||
+            item.id === 'backup-restore-trigger-btn' || item.id === 'hardware-bridge-trigger-btn') {
           item.hidden = true;
           continue;
         }
