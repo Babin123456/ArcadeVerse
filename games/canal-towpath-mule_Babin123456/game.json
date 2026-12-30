@@ -1,0 +1,16 @@
+{
+  "id": "canal-towpath-mule_Babin123456",
+  "title": "Canal Towpath Mule",
+  "description": "Manage towline slack and bend angles to pull heavy grain barges past sharp canal locks.",
+  "author": "Babin123456",
+  "category": "Simulation",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "simulation",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8950
+}
