@@ -1,0 +1,16 @@
+{
+  "id": "foundry-pattern-pull_Babin123456",
+  "title": "Foundry Pattern Pull",
+  "description": "Lift tapered wooden casting patterns vertically out of packed sand without crumbling edges.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9088
+}
