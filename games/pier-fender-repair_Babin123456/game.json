@@ -1,0 +1,16 @@
+{
+  "id": "pier-fender-repair_Babin123456",
+  "title": "Pier Fender Repair",
+  "description": "Swing oak bumper timbers into place between rolling ferry arrivals before pilings crack.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8966
+}
