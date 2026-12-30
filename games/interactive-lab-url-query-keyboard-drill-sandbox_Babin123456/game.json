@@ -1,0 +1,16 @@
+{
+  "id": "interactive-lab-url-query-keyboard-drill-sandbox_Babin123456",
+  "title": "[Interactive Lab]: URL Query Keyboard Drill Sandbox",
+  "description": "Playable HTML5 Canvas implementation of [Interactive Lab]: URL Query Keyboard Drill Sandbox.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 7865
+}
