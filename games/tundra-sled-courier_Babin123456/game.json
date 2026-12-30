@@ -1,0 +1,16 @@
+{
+  "id": "tundra-sled-courier_Babin123456",
+  "title": "Tundra Sled Courier",
+  "description": "Steer a supply sled over cracking pack ice while conserving lantern oil and dog stamina.",
+  "author": "Babin123456",
+  "category": "Racing",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "racing",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8884
+}
