@@ -1,0 +1,16 @@
+{
+  "id": "quarry-screen-mesh_Babin123456",
+  "title": "Quarry Screen Mesh",
+  "description": "Swap worn gravel sieve frames to keep aggregate sorting accurate under heavy dump loads.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9098
+}
