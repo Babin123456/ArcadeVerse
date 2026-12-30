@@ -1,0 +1,16 @@
+{
+  "id": "marsh-boardwalk-hop_Babin123456",
+  "title": "Marsh Boardwalk Hop",
+  "description": "Leap between buoyant cedar planks over tidal reeds before high water submerges the trail.",
+  "author": "Babin123456",
+  "category": "Platformer",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "platformer",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8892
+}
