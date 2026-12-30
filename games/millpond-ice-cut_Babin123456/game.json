@@ -1,0 +1,16 @@
+{
+  "id": "millpond-ice-cut_Babin123456",
+  "title": "Millpond Ice Cut",
+  "description": "Score neat rectangular blocks across frozen millponds while steering clear of thin spring cracks.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9087
+}
