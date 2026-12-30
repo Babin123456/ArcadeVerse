@@ -1,0 +1,16 @@
+{
+  "id": "cistern-pump-prime_Babin123456",
+  "title": "Cistern Pump Prime",
+  "description": "Route leather check valves and priming cups to draw clear water from deep stone reservoirs.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9019
+}
