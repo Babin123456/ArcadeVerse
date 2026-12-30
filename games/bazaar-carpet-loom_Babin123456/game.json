@@ -1,0 +1,16 @@
+{
+  "id": "bazaar-carpet-loom_Babin123456",
+  "title": "Bazaar Carpet Loom",
+  "description": "Throw weighted wooden shuttles across colored warp threads to match geometric borders.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9041
+}
