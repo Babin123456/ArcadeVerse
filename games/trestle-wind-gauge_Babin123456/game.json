@@ -1,0 +1,16 @@
+{
+  "id": "trestle-wind-gauge_Babin123456",
+  "title": "Trestle Wind Gauge",
+  "description": "Monitor ridge anemometers and halt crossing freights whenever peak gusts exceed limits.",
+  "author": "Babin123456",
+  "category": "Simulation",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "simulation",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9182
+}
