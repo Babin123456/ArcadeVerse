@@ -1,0 +1,16 @@
+{
+  "id": "ropeway-ice-chipper_Babin123456",
+  "title": "Ropeway Ice Chipper",
+  "description": "Slide along iced-over haul cables knocking frost sleeves free before towers overload.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8957
+}
