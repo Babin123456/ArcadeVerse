@@ -1,0 +1,16 @@
+{
+  "id": "ferry-mooring-winch_Babin123456",
+  "title": "Ferry Mooring Winch",
+  "description": "Match drum payout speed with stern tug thrust to settle ramps gently against abutments.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9063
+}
