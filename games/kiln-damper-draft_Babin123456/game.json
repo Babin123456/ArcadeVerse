@@ -1,0 +1,16 @@
+{
+  "id": "kiln-damper-draft_Babin123456",
+  "title": "Kiln Damper Draft",
+  "description": "Adjust flue brick dampers to hold even reducing atmospheres during overnight pottery burns.",
+  "author": "Babin123456",
+  "category": "Simulation",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "simulation",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9015
+}
