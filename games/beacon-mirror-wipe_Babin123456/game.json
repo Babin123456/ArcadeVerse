@@ -1,0 +1,16 @@
+{
+  "id": "beacon-mirror-wipe_Babin123456",
+  "title": "Beacon Mirror Wipe",
+  "description": "Buff salt haze off parabolic reflector dishes while avoiding hot lamp filament arcs.",
+  "author": "Babin123456",
+  "category": "Arcade",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "arcade",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9052
+}
