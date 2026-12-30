@@ -1,0 +1,16 @@
+{
+  "id": "barge-ballast-trim_Babin123456",
+  "title": "Barge Ballast Trim",
+  "description": "Pump seawater between hull compartments to keep an uneven cargo barge level in chop.",
+  "author": "Babin123456",
+  "category": "Simulation",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "simulation",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8931
+}
