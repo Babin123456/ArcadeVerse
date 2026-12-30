@@ -1,0 +1,16 @@
+{
+  "id": "harbor-ice-boom_Babin123456",
+  "title": "Harbor Ice Boom",
+  "description": "Float chained timber booms across river mouths to deflect drifting floes away from piers.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9050
+}
