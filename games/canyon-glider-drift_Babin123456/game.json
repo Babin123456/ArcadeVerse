@@ -1,0 +1,16 @@
+{
+  "id": "canyon-glider-drift_Babin123456",
+  "title": "Canyon Glider Drift",
+  "description": "Ride rising sandstone thermals through narrow canyon arches against a checkpoint timer.",
+  "author": "Babin123456",
+  "category": "Racing",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "racing",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8876
+}
