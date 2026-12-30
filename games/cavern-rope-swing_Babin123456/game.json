@@ -1,0 +1,16 @@
+{
+  "id": "cavern-rope-swing_Babin123456",
+  "title": "Cavern Rope Swing",
+  "description": "Time pendulum swings between stalactite pitons while avoiding dripping mineral curtains.",
+  "author": "Babin123456",
+  "category": "Platformer",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "platformer",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8913
+}
