@@ -1,0 +1,16 @@
+{
+  "id": "brick-kiln-stack_Babin123456",
+  "title": "Brick Kiln Stack",
+  "description": "Arrange unfired clay bricks in staggered flues so heat drafts evenly through every arch.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9081
+}
