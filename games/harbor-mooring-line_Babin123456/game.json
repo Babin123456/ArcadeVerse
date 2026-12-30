@@ -1,0 +1,16 @@
+{
+  "id": "harbor-mooring-line_Babin123456",
+  "title": "Harbor Mooring Line",
+  "description": "Coil and toss weighted heaving lines to approaching bows while compensating for drift.",
+  "author": "Babin123456",
+  "category": "Action",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "action",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8985
+}
