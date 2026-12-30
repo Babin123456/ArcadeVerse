@@ -1,0 +1,16 @@
+{
+  "id": "subway-token-press_Babin123456",
+  "title": "Subway Token Press",
+  "description": "Punch stamped brass transit tokens along a moving conveyor strip in steady factory tempo.",
+  "author": "Babin123456",
+  "category": "Rhythm",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "rhythm",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8991
+}
