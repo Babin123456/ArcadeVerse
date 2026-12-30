@@ -1,0 +1,16 @@
+{
+  "id": "meadow-hay-rake_Babin123456",
+  "title": "Meadow Hay Rake",
+  "description": "Sweep dry cut grass into straight parallel windrows before dark storm clouds arrive.",
+  "author": "Babin123456",
+  "category": "Racing",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "racing",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9119
+}
