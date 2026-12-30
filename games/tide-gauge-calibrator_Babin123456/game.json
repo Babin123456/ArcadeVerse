@@ -1,0 +1,16 @@
+{
+  "id": "tide-gauge-calibrator_Babin123456",
+  "title": "Tide Gauge Calibrator",
+  "description": "Align counterweighted brass floats with harbor tide markers across changing barometric pressure.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8941
+}
