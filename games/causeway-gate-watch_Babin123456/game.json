@@ -1,0 +1,16 @@
+{
+  "id": "causeway-gate-watch_Babin123456",
+  "title": "Causeway Gate Watch",
+  "description": "Time barrier arms along a tidal causeway so convoys cross before waves flood the road.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8961
+}
