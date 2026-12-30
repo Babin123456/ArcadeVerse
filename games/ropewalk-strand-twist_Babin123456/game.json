@@ -1,19 +1,16 @@
 {
+  "id": "ropewalk-strand-twist_Babin123456",
   "title": "Ropewalk Strand Twist",
-  "category": "puzzle",
-  "lucideIcon": "layers",
-  "description": "Tension three hemp strands independently so the braid finishes balanced.",
-  "author": "Babin Bid",
-  "github": "Babin123456",
-  "role": "Arcade Developer",
+  "description": "Turn hooked wooden jacks in steady cadence so hemp strands lay tight without kinking.",
+  "author": "Babin123456",
+  "category": "Rhythm",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
   "tags": [
-    "NSOC26",
-    "puzzle",
-    "strategy",
-    "logic"
+    "rhythm",
+    "nsoc26",
+    "canvas",
+    "arcade"
   ],
-  "stars": 0,
-  "featured": false,
-  "difficulty": "Medium",
-  "releaseDate": "2026-12-28"
+  "issue": 9018
 }

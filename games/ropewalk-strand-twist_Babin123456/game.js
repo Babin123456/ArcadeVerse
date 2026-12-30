@@ -1,254 +1,411 @@
 (function () {
-  'use strict';
+  "use strict";
 
-  const GRID_SIZE = 5;
-  const CELL_COUNT = GRID_SIZE * GRID_SIZE;
+  const STORAGE_KEY = "arcadeverse_ropewalk_strand_twist_best";
+  const canvas = document.getElementById("game-canvas");
+  const ctx = canvas.getContext("2d");
+
+  const hudScore = document.getElementById("hud-score");
+  const hudBest = document.getElementById("hud-best");
+  const hudLevel = document.getElementById("hud-level");
+  const hudLives = document.getElementById("hud-lives");
+  const finalScore = document.getElementById("final-score");
+  const finalBest = document.getElementById("final-best");
+  const finalLevel = document.getElementById("final-level");
+
+  const overlayStart = document.getElementById("overlay-start");
+  const overlayPause = document.getElementById("overlay-pause");
+  const overlayGameOver = document.getElementById("overlay-gameover");
+
+  const W = canvas.width;
+  const H = canvas.height;
+  const ACCENT = "#34d399";
 
   const state = {
-    round: 1,
+    mode: "start",
     score: 0,
     best: 0,
-    streak: 0,
-    turns: 0,
-    phase: 'plan',
-    paused: false,
-    cursor: 0,
-    targets: new Set(),
-    blocked: new Set(),
-    marked: new Set(),
-    history: [],
-    logs: [],
+    level: 1,
+    lives: 3,
+    combo: 0,
+    pulseCooldown: 0,
+    spawnTimer: 0,
+    elapsed: 0,
+    shake: 0,
+    wind: 0,
+    rafId: null,
+    lastTime: 0,
+    player: {
+      x: W / 2,
+      y: H - 72,
+      vx: 0,
+      vy: 0,
+      radius: 18,
+      speed: 320,
+      invuln: 0
+    },
+    targets: [],
+    hazards: [],
+    particles: [],
+    keys: new Set()
   };
 
-  const els = {
-    roundNum: document.getElementById('round-num'),
-    scoreVal: document.getElementById('score-val'),
-    turnVal: document.getElementById('turn-val'),
-    streakVal: document.getElementById('streak-val'),
-    bestVal: document.getElementById('best-val'),
-    phaseLabel: document.getElementById('phase-label'),
-    statusMsg: document.getElementById('status-msg'),
-    board: document.getElementById('grid-board'),
-    matchedVal: document.getElementById('matched-val'),
-    remainingVal: document.getElementById('remaining-val'),
-    markersVal: document.getElementById('markers-val'),
-    modeVal: document.getElementById('mode-val'),
-    eventLog: document.getElementById('event-log'),
-    btnWait: document.getElementById('btn-wait'),
-    btnUndo: document.getElementById('btn-undo'),
-    btnAction: document.getElementById('btn-action'),
-    btnNext: document.getElementById('btn-next'),
-    btnPause: document.getElementById('btn-pause'),
-    btnResume: document.getElementById('btn-resume'),
-    btnRestart: document.getElementById('btn-restart'),
-    btnHelp: document.getElementById('btn-help'),
-    btnCloseHelp: document.getElementById('btn-close-help'),
-    pauseOverlay: document.getElementById('pause-overlay'),
-    helpModal: document.getElementById('help-modal'),
-  };
-
-  function logEvent(msg) {
-    state.logs.unshift('T' + state.turns + ': ' + msg);
-    if (state.logs.length > 8) state.logs.pop();
+  try {
+    state.best = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10) || 0;
+  } catch (_) {
+    state.best = 0;
   }
 
-  function snapshot() {
-    state.history.push({
-      turns: state.turns,
-      marked: Array.from(state.marked),
-    });
-    if (state.history.length > 30) state.history.shift();
-  }
-
-  function pickUnique(count, exclude) {
-    const out = new Set();
-    let guard = 0;
-    while (out.size < count && guard < 200) {
-      guard++;
-      const idx = Math.floor(Math.random() * CELL_COUNT);
-      if (!exclude.has(idx) && !out.has(idx)) out.add(idx);
+  function saveBest() {
+    if (state.score > state.best) {
+      state.best = state.score;
+      try {
+        localStorage.setItem(STORAGE_KEY, String(state.best));
+      } catch (_) {}
     }
-    return out;
   }
 
-  function startRound(roundNum) {
-    state.round = roundNum;
-    state.turns = 0;
-    state.phase = 'plan';
-    state.cursor = 0;
-    state.history = [];
-    state.marked = new Set();
-    const targetCount = Math.min(8, 3 + Math.floor((roundNum + 1) / 2));
-    const blockCount = Math.min(6, 2 + Math.floor(roundNum / 2));
-    state.targets = pickUnique(targetCount, new Set());
-    state.blocked = pickUnique(blockCount, state.targets);
-    state.logs = [];
-    logEvent('Round ' + roundNum + ' initialized. Rule: ** Zero-twist turns never advance strand tension.');
-    els.btnAction.classList.remove('hidden');
-    els.btnNext.classList.add('hidden');
-    els.statusMsg.textContent = 'Select all ' + state.targets.size + ' target tiles while avoiding blocked markers, then press Resolve Step.';
-    render();
+  function setOverlay(el, show) {
+    if (!el) return;
+    el.classList.toggle("active", show);
+    el.setAttribute("aria-hidden", show ? "false" : "true");
   }
 
-  function toggleCell(idx) {
-    if (state.paused || state.phase === 'solved') return;
-    state.cursor = idx;
-    if (state.blocked.has(idx)) {
-      logEvent('Cell ' + (idx + 1) + ' is blocked by rule guard.');
-      els.statusMsg.textContent = 'That tile is locked for this turn.';
-      render();
-      return;
+  function updateHud() {
+    hudScore.textContent = String(state.score);
+    hudBest.textContent = String(state.best);
+    hudLevel.textContent = String(state.level);
+    hudLives.textContent = String(state.lives);
+  }
+
+  function emitParticles(x, y, color, count) {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      const spd = 60 + Math.random() * 190;
+      state.particles.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 0.35 + Math.random() * 0.35,
+        maxLife: 0.7,
+        size: 2 + Math.random() * 4,
+        color
+      });
     }
-    snapshot();
-    state.turns++;
-    if (state.marked.has(idx)) {
-      state.marked.delete(idx);
-      logEvent('Removed marker on tile ' + (idx + 1) + '.');
+  }
+
+  function spawnEntities() {
+    const levelFactor = 1 + (state.level - 1) * 0.14;
+    if (Math.random() < 0.62) {
+      state.targets.push({
+        x: 42 + Math.random() * (W - 84),
+        y: -24,
+        vy: (95 + Math.random() * 75) * levelFactor,
+        radius: 14,
+        points: 100,
+        phase: Math.random() * Math.PI * 2
+      });
     } else {
-      state.marked.add(idx);
-      logEvent('Placed marker on tile ' + (idx + 1) + '.');
+      state.hazards.push({
+        x: 42 + Math.random() * (W - 84),
+        y: -28,
+        vx: (Math.random() - 0.5) * 80 * levelFactor,
+        vy: (125 + Math.random() * 95) * levelFactor,
+        size: 22 + Math.random() * 14,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 4
+      });
     }
-    render();
   }
 
-  function waitTurn() {
-    if (state.paused || state.phase === 'solved') return;
-    snapshot();
-    state.turns++;
-    logEvent('Waited 1 turn — board state preserved.');
-    els.statusMsg.textContent = 'Turn advanced cleanly with no unrequested changes.';
-    render();
-  }
-
-  function undoMove() {
-    if (state.paused || state.history.length === 0) return;
-    const prev = state.history.pop();
-    state.turns = prev.turns;
-    state.marked = new Set(prev.marked);
-    logEvent('Undid last action.');
-    render();
-  }
-
-  function resolveStep() {
-    if (state.paused || state.phase === 'solved') return;
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    const exact = matched === state.targets.size && state.marked.size === state.targets.size;
-    if (exact) {
-      state.phase = 'solved';
-      state.streak++;
-      const pts = Math.max(60, 120 + state.round * 25 - state.turns * 2);
-      state.score += pts;
-      if (state.score > state.best) state.best = state.score;
-      logEvent('Round cleared! +' + pts + ' pts.');
-      els.statusMsg.textContent = 'Round ' + state.round + ' solved (+' + pts + ' pts)!';
-      els.btnAction.classList.add('hidden');
-      els.btnNext.classList.remove('hidden');
-    } else {
-      state.streak = 0;
-      logEvent('Checked: ' + matched + '/' + state.targets.size + ' matched.');
-      els.statusMsg.textContent = matched + '/' + state.targets.size + ' targets matched (' + state.marked.size + ' marked). Adjust and retry.';
+  function triggerPulse() {
+    if (state.mode !== "playing" || state.pulseCooldown > 0) return;
+    state.pulseCooldown = 1.6;
+    emitParticles(state.player.x, state.player.y, ACCENT, 18);
+    const radius = 145;
+    for (let i = state.hazards.length - 1; i >= 0; i--) {
+      const h = state.hazards[i];
+      const d = Math.hypot(h.x - state.player.x, h.y - state.player.y);
+      if (d < radius) {
+        emitParticles(h.x, h.y, "#f43f5e", 10);
+        state.hazards.splice(i, 1);
+        state.score += 35;
+      }
     }
-    render();
+    saveBest();
+    updateHud();
+  }
+
+  function resetRun() {
+    state.score = 0;
+    state.level = 1;
+    state.lives = 3;
+    state.combo = 0;
+    state.pulseCooldown = 0;
+    state.spawnTimer = 0.2;
+    state.elapsed = 0;
+    state.shake = 0;
+    state.wind = 0;
+    state.player.x = W / 2;
+    state.player.y = H - 72;
+    state.player.vx = 0;
+    state.player.vy = 0;
+    state.player.invuln = 0;
+    state.targets = [];
+    state.hazards = [];
+    state.particles = [];
+    updateHud();
+  }
+
+  function startGame() {
+    resetRun();
+    state.mode = "playing";
+    setOverlay(overlayStart, false);
+    setOverlay(overlayPause, false);
+    setOverlay(overlayGameOver, false);
+    state.lastTime = performance.now();
+    loop(state.lastTime);
   }
 
   function togglePause() {
-    state.paused = !state.paused;
-    els.pauseOverlay.classList.toggle('hidden', !state.paused);
-    els.btnPause.textContent = state.paused ? 'Resume' : 'Pause';
+    if (state.mode === "playing") {
+      state.mode = "paused";
+      setOverlay(overlayPause, true);
+    } else if (state.mode === "paused") {
+      state.mode = "playing";
+      setOverlay(overlayPause, false);
+      state.lastTime = performance.now();
+      loop(state.lastTime);
+    }
   }
 
-  function render() {
-    let matched = 0;
-    state.marked.forEach((idx) => {
-      if (state.targets.has(idx)) matched++;
-    });
-    els.roundNum.textContent = String(state.round);
-    els.scoreVal.textContent = String(state.score);
-    els.turnVal.textContent = String(state.turns);
-    els.streakVal.textContent = String(state.streak);
-    els.bestVal.textContent = String(state.best);
-    els.phaseLabel.textContent = state.phase === 'solved' ? 'Cleared' : 'Active';
-    els.matchedVal.textContent = matched + '/' + state.targets.size;
-    els.remainingVal.textContent = String(Math.max(0, state.targets.size - matched));
-    els.markersVal.textContent = String(state.marked.size);
-    els.modeVal.textContent = state.phase === 'solved' ? 'Done' : 'Plan';
-
-    els.board.innerHTML = '';
-    for (let i = 0; i < CELL_COUNT; i++) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cell';
-      if (i === state.cursor) btn.classList.add('cursor');
-      if (state.blocked.has(i)) btn.classList.add('blocked');
-      else if (state.marked.has(i)) btn.classList.add('active');
-      else if (state.targets.has(i)) btn.classList.add('target');
-
-      const label = state.blocked.has(i)
-        ? 'LOCK'
-        : state.marked.has(i)
-          ? 'MARK'
-          : state.targets.has(i)
-            ? 'GOAL'
-            : 'OPEN';
-      btn.innerHTML = '<span class="cell-code">#' + (i + 1) + '</span><span>' + label + '</span>';
-      btn.addEventListener('click', () => toggleCell(i));
-      els.board.appendChild(btn);
-    }
-
-    els.eventLog.innerHTML = '';
-    state.logs.forEach((entry) => {
-      const li = document.createElement('li');
-      li.textContent = entry;
-      els.eventLog.appendChild(li);
-    });
+  function endGame() {
+    state.mode = "gameover";
+    saveBest();
+    updateHud();
+    finalScore.textContent = String(state.score);
+    finalBest.textContent = String(state.best);
+    finalLevel.textContent = String(state.level);
+    setOverlay(overlayGameOver, true);
   }
 
-  function onKeyDown(e) {
-    const lower = e.key.toLowerCase();
-    if (e.key === 'Escape') return els.helpModal.classList.add('hidden');
-    if (lower === 'p') return togglePause();
-    if (lower === 'h') return els.helpModal.classList.toggle('hidden');
-    if (lower === 'r') {
-      state.score = 0;
-      state.streak = 0;
-      return startRound(1);
+  function step(dt) {
+    state.elapsed += dt;
+    state.level = 1 + Math.floor(state.score / 750);
+    state.wind = Math.sin(state.elapsed * 0.55) * (12 + state.level * 3);
+    if (state.pulseCooldown > 0) state.pulseCooldown = Math.max(0, state.pulseCooldown - dt);
+    if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 20);
+    if (state.player.invuln > 0) state.player.invuln = Math.max(0, state.player.invuln - dt);
+
+    let mx = 0;
+    let my = 0;
+    if (state.keys.has("ArrowLeft") || state.keys.has("KeyA")) mx -= 1;
+    if (state.keys.has("ArrowRight") || state.keys.has("KeyD")) mx += 1;
+    if (state.keys.has("ArrowUp") || state.keys.has("KeyW")) my -= 1;
+    if (state.keys.has("ArrowDown") || state.keys.has("KeyS")) my += 1;
+    if (mx !== 0 && my !== 0) {
+      mx *= 0.7071;
+      my *= 0.7071;
     }
-    if (lower === 'w') return waitTurn();
-    if (lower === 'u') return undoMove();
-    if (e.key === 'Enter') {
-      if (state.phase === 'solved') startRound(state.round + 1);
-      else resolveStep();
-      return;
+
+    state.player.x += (mx * state.player.speed + state.wind * 0.25) * dt;
+    state.player.y += my * state.player.speed * dt;
+    state.player.x = Math.max(26, Math.min(W - 26, state.player.x));
+    state.player.y = Math.max(46, Math.min(H - 28, state.player.y));
+
+    state.spawnTimer -= dt;
+    if (state.spawnTimer <= 0) {
+      spawnEntities();
+      state.spawnTimer = Math.max(0.28, 0.85 - (state.level - 1) * 0.06);
     }
-    if (e.key === ' ') {
+
+    for (let i = state.targets.length - 1; i >= 0; i--) {
+      const t = state.targets[i];
+      t.phase += dt * 3;
+      t.y += t.vy * dt;
+      t.x += Math.sin(t.phase) * 28 * dt;
+
+      if (Math.hypot(t.x - state.player.x, t.y - state.player.y) < t.radius + state.player.radius) {
+        state.combo += 1;
+        state.score += t.points + Math.min(100, state.combo * 10);
+        emitParticles(t.x, t.y, ACCENT, 12);
+        state.targets.splice(i, 1);
+        saveBest();
+        updateHud();
+        continue;
+      }
+      if (t.y > H + 30) {
+        state.combo = 0;
+        state.targets.splice(i, 1);
+      }
+    }
+
+    for (let i = state.hazards.length - 1; i >= 0; i--) {
+      const h = state.hazards[i];
+      h.x += (h.vx + state.wind * 0.3) * dt;
+      h.y += h.vy * dt;
+      h.rot += h.vrot * dt;
+      if (h.x < 20 || h.x > W - 20) h.vx *= -1;
+
+      const hit = Math.hypot(h.x - state.player.x, h.y - state.player.y) < h.size * 0.55 + state.player.radius;
+      if (hit && state.player.invuln <= 0) {
+        state.lives -= 1;
+        state.combo = 0;
+        state.shake = 10;
+        state.player.invuln = 1.15;
+        emitParticles(state.player.x, state.player.y, "#f43f5e", 18);
+        state.hazards.splice(i, 1);
+        updateHud();
+        if (state.lives <= 0) {
+          endGame();
+          return;
+        }
+        continue;
+      }
+      if (h.y > H + 40) state.hazards.splice(i, 1);
+    }
+
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.life -= dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 120 * dt;
+      if (p.life <= 0) state.particles.splice(i, 1);
+    }
+  }
+
+  function draw() {
+    ctx.save();
+    if (state.shake > 0) {
+      ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
+    }
+
+    ctx.fillStyle = "#060912";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 60) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    for (let y = 0; y <= H; y += 60) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+
+    for (const t of state.targets) {
+      ctx.save();
+      ctx.translate(t.x, t.y);
+      ctx.fillStyle = ACCENT;
+      ctx.shadowColor = ACCENT;
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.arc(0, 0, t.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#020617";
+      ctx.beginPath();
+      ctx.arc(0, 0, t.radius * 0.42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    for (const h of state.hazards) {
+      ctx.save();
+      ctx.translate(h.x, h.y);
+      ctx.rotate(h.rot);
+      ctx.fillStyle = "#f43f5e";
+      ctx.fillRect(-h.size / 2, -h.size / 2, h.size, h.size);
+      ctx.strokeStyle = "#ffe4e6";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-h.size / 2, -h.size / 2, h.size, h.size);
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(state.player.x, state.player.y);
+    if (state.player.invuln > 0 && Math.floor(state.player.invuln * 14) % 2 === 0) {
+      ctx.globalAlpha = 0.45;
+    }
+    ctx.fillStyle = ACCENT;
+    ctx.beginPath();
+    ctx.moveTo(0, -state.player.radius - 4);
+    ctx.lineTo(state.player.radius, state.player.radius);
+    ctx.lineTo(-state.player.radius, state.player.radius);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    for (const p of state.particles) {
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = "rgba(248, 250, 252, 0.72)";
+    ctx.font = "600 13px system-ui, sans-serif";
+    ctx.fillText("Combo x" + Math.max(1, state.combo), 16, 26);
+    ctx.fillText(
+      state.pulseCooldown > 0 ? "Pulse: " + state.pulseCooldown.toFixed(1) + "s" : "Pulse: READY [Space]",
+      110,
+      26
+    );
+    ctx.restore();
+  }
+
+  function loop(now) {
+    if (state.mode !== "playing") return;
+    const dt = Math.min(0.05, Math.max(0, (now - state.lastTime) / 1000));
+    state.lastTime = now;
+    step(dt);
+    draw();
+    state.rafId = requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
       e.preventDefault();
-      return toggleCell(state.cursor);
     }
-    if (e.key === 'ArrowRight') state.cursor = (state.cursor + 1) % CELL_COUNT;
-    else if (e.key === 'ArrowLeft') state.cursor = (state.cursor + CELL_COUNT - 1) % CELL_COUNT;
-    else if (e.key === 'ArrowDown') state.cursor = (state.cursor + GRID_SIZE) % CELL_COUNT;
-    else if (e.key === 'ArrowUp') state.cursor = (state.cursor + CELL_COUNT - GRID_SIZE) % CELL_COUNT;
-    else return;
-    render();
-  }
-
-  els.btnWait.addEventListener('click', waitTurn);
-  els.btnUndo.addEventListener('click', undoMove);
-  els.btnAction.addEventListener('click', resolveStep);
-  els.btnNext.addEventListener('click', () => startRound(state.round + 1));
-  els.btnPause.addEventListener('click', togglePause);
-  els.btnResume.addEventListener('click', togglePause);
-  els.btnRestart.addEventListener('click', () => {
-    state.score = 0;
-    state.streak = 0;
-    startRound(1);
+    state.keys.add(e.code);
+    if (e.code === "Space") triggerPulse();
+    if (e.code === "KeyP") togglePause();
+    if (e.code === "KeyR" && state.mode !== "start") startGame();
   });
-  els.btnHelp.addEventListener('click', () => els.helpModal.classList.remove('hidden'));
-  els.btnCloseHelp.addEventListener('click', () => els.helpModal.classList.add('hidden'));
-  document.addEventListener('keydown', onKeyDown);
 
-  startRound(1);
+  window.addEventListener("keyup", (e) => state.keys.delete(e.code));
+
+  canvas.addEventListener("pointerdown", () => triggerPulse());
+
+  document.getElementById("btn-start").addEventListener("click", startGame);
+  document.getElementById("btn-retry").addEventListener("click", startGame);
+  document.getElementById("btn-restart").addEventListener("click", startGame);
+  document.getElementById("btn-pause-restart").addEventListener("click", startGame);
+  document.getElementById("btn-pause").addEventListener("click", togglePause);
+  document.getElementById("btn-resume").addEventListener("click", togglePause);
+
+  document.querySelectorAll(".touch-btn").forEach((btn) => {
+    const dir = btn.dataset.dir;
+    const map = { left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", down: "ArrowDown" };
+    btn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (dir === "action") triggerPulse();
+      else state.keys.add(map[dir]);
+    });
+    btn.addEventListener("pointerup", () => {
+      if (map[dir]) state.keys.delete(map[dir]);
+    });
+    btn.addEventListener("pointerleave", () => {
+      if (map[dir]) state.keys.delete(map[dir]);
+    });
+  });
+
+  updateHud();
+  draw();
 })();
