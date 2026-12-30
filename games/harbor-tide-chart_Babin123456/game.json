@@ -1,0 +1,16 @@
+{
+  "id": "harbor-tide-chart_Babin123456",
+  "title": "Harbor Tide Chart",
+  "description": "Schedule coastal departures across shifting sandbar depth windows and incoming fog banks.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9085
+}
