@@ -1,0 +1,16 @@
+{
+  "id": "quarry-dynamite-grid_Babin123456",
+  "title": "Quarry Dynamite Grid",
+  "description": "Place timed demolition charges along fault lines to drop ore cleanly onto conveyor carts.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8882
+}
