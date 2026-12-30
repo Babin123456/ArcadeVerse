@@ -1,0 +1,16 @@
+{
+  "id": "polder-gate-float_Babin123456",
+  "title": "Polder Gate Float",
+  "description": "Calibrate buoyant wooden trigger floats so drainage flaps open only at falling tides.",
+  "author": "Babin123456",
+  "category": "Simulation",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "simulation",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9057
+}
