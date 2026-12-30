@@ -1,0 +1,16 @@
+{
+  "id": "pier-net-mender_Babin123456",
+  "title": "Pier Net Mender",
+  "description": "Weave torn hemp trawl meshes back into intact diamond grids under a dockside lantern.",
+  "author": "Babin123456",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "puzzle",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9000
+}
