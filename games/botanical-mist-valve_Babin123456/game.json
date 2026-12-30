@@ -1,0 +1,16 @@
+{
+  "id": "botanical-mist-valve_Babin123456",
+  "title": "Botanical Mist Valve",
+  "description": "Balance humidity, shade louvers, and mist valves across four glasshouse biomes.",
+  "author": "Babin123456",
+  "category": "Simulation",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "simulation",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 8891
+}
