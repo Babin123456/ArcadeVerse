@@ -1,0 +1,16 @@
+{
+  "id": "quarry-cart-switch_Babin123456",
+  "title": "Quarry Cart Switch",
+  "description": "Flip gravity tipple switches so full ore tubs reach the crusher while empties return.",
+  "author": "Babin123456",
+  "category": "Strategy",
+  "entry": "index.html",
+  "controls": "WASD / Arrow Keys to move, Space or click for Pulse, P to pause, R to restart",
+  "tags": [
+    "strategy",
+    "nsoc26",
+    "canvas",
+    "arcade"
+  ],
+  "issue": 9024
+}
