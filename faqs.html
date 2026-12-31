@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Frequently Asked Questions (FAQs) | ArcadeVerse (NSOC '26)</title>
-  <meta name="description" content="Frequently asked questions about ArcadeVerse, NSOC Winter Edition 2026, game contribution guidelines, in-app scoring, and platform architecture.">
-  <!-- Favicon and Brand Icons -->
+  <title>Frequently Asked Questions | ArcadeVerse (NSOC '26)</title>
+  <meta name="description" content="Find answers about playing games, managing preferences, contributing to ArcadeVerse, and resolving common issues.">
   <link rel="icon" type="image/x-icon" href="assets/public/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/public/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/public/favicon-192x192.png">
@@ -13,29 +12,26 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
-  <link rel="stylesheet" href="features/crt-page-transitions_pratikadamas/feature.css">
+  <link rel="stylesheet" href="assets/css/hub-navigation.css">
+  <link rel="stylesheet" href="assets/css/theme-studio.css">
+  <link rel="stylesheet" href="assets/css/theme-solarized-cyber.css">
+  <link rel="stylesheet" href="assets/css/theme-vector-green.css">
+  <link rel="stylesheet" href="assets/css/theme-synthwave-outrun.css">
+  <link rel="stylesheet" href="assets/css/theme-gameboy-dmg.css">
+  <link rel="stylesheet" href="assets/css/theme-amber-terminal.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
   <link rel="stylesheet" href="assets/css/sound-engine.css">
   <link rel="stylesheet" href="features/keyboard-shortcuts_Babin123456/feature.css">
-  <link rel="stylesheet" href="assets/css/network-detector.css">
-  <link rel="stylesheet" href="features/trophy-card_Babin123456/feature.css">
-  <!-- Lucide Icons -->
+  <link rel="stylesheet" href="assets/css/faqs.css">
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
-  <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
-  <link rel="stylesheet" href="assets/css/theme-studio.css">
-  <link rel="stylesheet" href="assets/css/hub-navigation.css">
+  <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");r.setAttribute("data-theme",(t&&t.trim())?t.trim():"dark");}catch(_){}})();</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <!-- Ambient background lighting -->
-  <div class="cyber-grid"></div>
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
 
-  <!-- Header / Navigation -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
       <a href="index.html" class="logo" aria-label="ArcadeVerse Home">
@@ -43,7 +39,6 @@
         <span class="logo-text">Arcade<span class="gradient-accent">Verse</span></span>
         <span class="nsoc-tag">NSOC '26</span>
       </a>
-
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html" class="nav-item"><i data-lucide="gamepad-2"></i> Explore Games</a>
         <a href="leaderboard.html" class="nav-item"><i data-lucide="trophy"></i> Hall of Fame</a>
@@ -51,825 +46,342 @@
         <a href="faqs.html" class="nav-item active" aria-current="page"><i data-lucide="help-circle"></i> FAQs</a>
         <a href="https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="nav-item"><i data-lucide="book-open"></i> Contributor Guide</a>
       </nav>
-
       <div class="nav-actions">
-                <button class="keyboard-shortcuts-btn" id="shortcuts-trigger-btn" type="button" aria-label="View keyboard shortcuts cheatsheet (?)" title="Keyboard Shortcuts (?)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-            <path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001M8 12h.001M12 12h.001M16 12h.001M7 16h10"></path>
-          </svg>
-        </button>
-        <button class="a11y-btn-trigger" id="a11y-trigger-btn" type="button" aria-label="Open Accessibility Hub" title="Accessibility Hub">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="m4.93 4.93 4.24 4.24"></path>
-            <path d="m14.83 9.17 4.24-4.24"></path>
-            <path d="m14.83 14.83 4.24 4.24"></path>
-            <path d="m9.17 14.83-4.24 4.24"></path>
-            <circle cx="12" cy="12" r="4"></circle>
-          </svg>
-        </button>
         <button class="theme-toggle-btn" id="theme-toggle-btn" type="button" aria-label="Toggle dark/light theme" title="Toggle dark/light theme">
           <span class="theme-icon-wrap"><i data-lucide="sun"></i></span>
         </button>
-        <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="View repository on GitHub">
-          <span><i data-lucide="star"></i> GitHub</span>
-        </a>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
-      <nav class="mobile-nav-content" aria-label="Mobile navigation">
-        <a href="index.html" class="mobile-nav-item">
-          <span class="mobile-nav-icon"><i data-lucide="gamepad-2"></i></span>
-          <span>Explore Games</span>
-        </a>
-        <a href="leaderboard.html" class="mobile-nav-item">
-          <span class="mobile-nav-icon"><i data-lucide="trophy"></i></span>
-          <span>Hall of Fame</span>
-        </a>
-        <a href="docs.html" class="mobile-nav-item">
-          <span class="mobile-nav-icon"><i data-lucide="file-code-2"></i></span>
-          <span>Documentation</span>
-        </a>
-        <a href="faqs.html" class="mobile-nav-item active" aria-current="page">
-          <span class="mobile-nav-icon"><i data-lucide="help-circle"></i></span>
-          <span>FAQs & Answers</span>
-        </a>
-        <a href="https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="mobile-nav-item">
-          <span class="mobile-nav-icon"><i data-lucide="book-open"></i></span>
-          <span>Contributor Guide</span>
-        </a>
-        <div class="mobile-nav-divider"></div>
-        <button type="button" class="mobile-nav-item theme-toggle-btn" style="width: 100%; border: none; background: transparent; cursor: pointer; text-align: left; padding: 0.75rem 1rem;">
-          <span class="mobile-nav-icon theme-icon-wrap"><i data-lucide="sun"></i></span>
-          <span>Toggle Dark / Light Theme</span>
-        </button>
-        <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer" class="mobile-github-btn">
-          <span><i data-lucide="star"></i> Star on GitHub</span>
-        </a>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main id="main-content" tabindex="-1">
-    <div class="page-hero">
-      <div class="page-hero-badge">
-        <span class="pulse-dot"></span> Knowledge Base & Support
+  <main id="main-content" class="faq-shell">
+    <section class="faq-hero">
+      <span class="faq-hero-badge"><i data-lucide="help-circle" aria-hidden="true"></i> Support Center</span>
+      <h1>Frequently Asked Questions</h1>
+      <p class="faq-hero-subtitle">Find answers about playing games, managing preferences, contributing to ArcadeVerse, and resolving common problems.</p>
+
+      <div class="faq-search-bar">
+        <i data-lucide="search" class="faq-search-icon" aria-hidden="true"></i>
+        <input type="search" id="faq-search-input" class="faq-search-input" placeholder="Search FAQs (e.g., theme, favorites, blurry, merge conflict, level3)..." aria-label="Search frequently asked questions">
+        <button type="button" id="faq-search-clear" class="faq-search-clear" aria-label="Clear search">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
       </div>
-      <h1 class="page-hero-title">Frequently Asked <span class="gradient-text">Questions</span></h1>
-      <p class="page-hero-subtitle">
-        Everything you need to know about ArcadeVerse, game development guidelines, isolated directory standards, scoring metrics, and open-source collaboration in NSOC Winter Edition 2026.
-      </p>
-      <div class="page-meta-row">
-        <span class="page-meta-item"><i data-lucide="check-circle-2"></i> 22 Detailed Answers</span>
-        <span>•</span>
-        <span class="page-meta-item"><i data-lucide="cpu"></i> NSOC 2026 Ready</span>
-        <span>•</span>
-        <span class="page-meta-item"><i data-lucide="zap"></i> Instant Search Filter</span>
+
+      <div class="faq-hero-meta">
+        <span><strong id="faq-total-count">0</strong> verified questions across 10 categories</span>
+      </div>
+
+      <div class="faq-quick-links">
+        <a href="docs.html" class="faq-btn faq-btn-primary"><i data-lucide="book-open" aria-hidden="true"></i> Read Documentation</a>
+        <a href="https://github.com/DebasmitaBose0/ArcadeVerse/issues" target="_blank" rel="noopener noreferrer" class="faq-btn"><i data-lucide="bug" aria-hidden="true"></i> GitHub Issues</a>
+      </div>
+    </section>
+
+    <div class="faq-toolbar">
+      <div id="faq-status" class="faq-status" role="status" aria-live="polite">Loading questions...</div>
+      <div class="faq-toolbar-actions">
+        <button type="button" id="faq-expand-all" class="faq-btn"><i data-lucide="unfold-vertical" aria-hidden="true"></i> Expand All</button>
+        <button type="button" id="faq-collapse-all" class="faq-btn"><i data-lucide="fold-vertical" aria-hidden="true"></i> Collapse All</button>
       </div>
     </div>
 
-    <section class="faq-container-section" style="max-width: 960px; margin: 0 auto; padding: 0 1.5rem 5rem;">
-      <!-- Search Filter Bar -->
-      <div class="faq-search-wrapper">
-        <i data-lucide="search" class="faq-search-icon"></i>
-        <input type="text" id="faq-search-input" class="faq-search-input" placeholder="Search questions, keywords, or guidelines (e.g. scoring, validator, PR, assets)..." aria-label="Search frequently asked questions">
-      </div>
+    <div class="faq-categories" role="group" aria-label="Filter FAQs by category">
+      <button type="button" class="faq-pill active" data-category="all" aria-pressed="true">All <span class="faq-pill-count">0</span></button>
+      <button type="button" class="faq-pill" data-category="general" aria-pressed="false">General <span class="faq-pill-count">0</span></button>
+      <button type="button" class="faq-pill" data-category="gameplay" aria-pressed="false">Gameplay <span class="faq-pill-count">0</span></button>
+      <button type="button" class="faq-pill" data-category="favorites" aria-pressed="false">Favorites <span class="faq-pill-count">0</span></button>
+      <button type="button" class="faq-pill" data-category="settings" aria-pressed="false">Settings <span class="faq-pill-count">0</span></button>
+      <button type="button" class="faq-pill" data-category="accessibility" aria-pressed="false">Accessibility <span class="faq-pill-count">0</span></button>
+      <button type="button" class="faq-pill" data-category="privacy" aria-pressed="false">Data &amp; Privacy <span class="faq-pill-count">0</span></button>
+      <button type="button" class="faq-pill" data-category="contributing" aria-pressed="false">Contributing <span class="faq-pill-count">0</span></button>
+      <button type="button" class="faq-pill" data-category="github" aria-pressed="false">GitHub Workflow <span class="faq-pill-count">0</span></button>
+      <button type="button" class="faq-pill" data-category="leaderboard" aria-pressed="false">Leaderboard &amp; NSoC <span class="faq-pill-count">0</span></button>
+      <button type="button" class="faq-pill" data-category="troubleshooting" aria-pressed="false">Troubleshooting <span class="faq-pill-count">0</span></button>
+    </div>
 
-      <!-- Category Filter Pills -->
-      <div class="faq-filter-pills" role="group" aria-label="Filter questions by category">
-        <button type="button" class="faq-pill active" aria-pressed="true" data-category="all">All Questions (22)</button>
-        <button type="button" class="faq-pill" aria-pressed="false" data-category="general">General & Overview</button>
-        <button type="button" class="faq-pill" aria-pressed="false" data-category="contributing">Contributing & Rules</button>
-        <button type="button" class="faq-pill" aria-pressed="false" data-category="architecture">Architecture & Tools</button>
-        <button type="button" class="faq-pill" aria-pressed="false" data-category="scoring">Scoring & Badges</button>
-        <button type="button" class="faq-pill" aria-pressed="false" data-category="features">Engines & Accessibility</button>
-      </div>
+    <div id="faq-empty" class="faq-empty">
+      <p>No questions matched your search. Try a shorter keyword or reset the filters.</p>
+      <button type="button" id="faq-reset-search" class="faq-btn">Reset Search &amp; Category</button>
+    </div>
 
-      <!-- Accordion Mount (Opens and Closes One at a Time Smoothly) -->
-      <div class="faq-accordion-container" id="faq-accordion-container">
+    <div class="faq-groups">
+      <!-- 1. General Information -->
+      <section class="faq-category-card" data-category="general">
+        <div class="faq-category-header">
+          <h2 class="faq-category-title"><i data-lucide="info" aria-hidden="true"></i> General Information</h2>
+          <span class="faq-category-count"></span>
+        </div>
 
-        <!-- Question 1 -->
-        <div class="faq-accordion-item" data-category="general" id="faq-1">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-1">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">General</span>
-              1. What is ArcadeVerse?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-1" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p><strong>ArcadeVerse</strong> is the open-source community arcade gaming station engineered specifically for <em>Nexus Spring of Code (NSOC) – Winter Edition 2026</em>. It showcases playable mini-games created by developers worldwide using standard modern web technologies.</p>
-                <p>The platform is designed around <strong>zero framework fatigue</strong> and <strong>zero merge conflicts</strong>. All games operate inside isolated directories, and the platform provides rich integrated capabilities including a Web Audio sound synthesizer, accessibility hub, live GitHub sync, holographic certificates, and interactive player modals.</p>
-              </div>
-            </div>
+        <details class="faq-item" id="what-is-arcadeverse" data-category="general" data-keywords="about overview open source platform nsoc">
+          <summary class="faq-summary"><span class="faq-summary-text">What is ArcadeVerse?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>ArcadeVerse is an open-source, browser-based arcade platform built for Nexus Spring of Code (NSOC) Winter Edition 2026. Community contributors build standalone HTML5, CSS3, and Vanilla JavaScript games that run safely inside isolated iframes.</p></div>
+        </details>
+
+        <details class="faq-item" id="is-arcadeverse-free" data-category="general" data-keywords="free cost price subscription payment">
+          <summary class="faq-summary"><span class="faq-summary-text">Is ArcadeVerse free to use?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Yes. ArcadeVerse is completely free and open source under the MIT License. There are no subscriptions, ads, or paywalls.</p></div>
+        </details>
+
+        <details class="faq-item" id="need-account" data-category="general" data-keywords="account login signup authentication">
+          <summary class="faq-summary"><span class="faq-summary-text">Do I need to create an account?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>No. You can browse and play every game without signing in. Preferences such as theme and favorites are stored locally in your browser via <code>localStorage</code> and do not sync across devices.</p></div>
+        </details>
+
+        <details class="faq-item" id="download-install" data-category="general" data-keywords="download install browser pwa">
+          <summary class="faq-summary"><span class="faq-summary-text">Do I need to download or install anything?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>No. Games run directly in your browser without installers or plugins. You only need to clone the repository if you are contributing code or running ArcadeVerse locally.</p></div>
+        </details>
+
+        <details class="faq-item" id="supported-browsers" data-category="general" data-keywords="chrome edge firefox safari browser compatibility">
+          <summary class="faq-summary"><span class="faq-summary-text">Which browsers are supported?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Modern evergreen versions of Chrome, Microsoft Edge, Firefox, and Safari are supported. Older browsers may lack full CSS variable, Canvas, or Web Audio support.</p></div>
+        </details>
+
+        <details class="faq-item" id="mobile-support" data-category="general" data-keywords="mobile phone tablet touch responsive">
+          <summary class="faq-summary"><span class="faq-summary-text">Can I use ArcadeVerse on mobile devices?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Yes. The hub layout adapts to mobile viewports. However, individual games are developed independently, so some games may require a keyboard and work best on desktop.</p></div>
+        </details>
+
+        <details class="faq-item" id="internet-required" data-category="general" data-keywords="offline internet connection cache service worker">
+          <summary class="faq-summary"><span class="faq-summary-text">Is an internet connection required?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>An internet connection is recommended to load the catalog, games, and external icon fonts. A service worker caches core shell assets for faster repeat loads, but full offline gameplay across all games is not guaranteed.</p></div>
+        </details>
+
+        <details class="faq-item" id="who-develops-games" data-category="general" data-keywords="authors contributors community attribution">
+          <summary class="faq-summary"><span class="faq-summary-text">Who develops the games?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Games are built by open-source contributors around the world. Each game lives in its own isolated folder under <code>games/&lt;game-name&gt;_&lt;github-handle&gt;/</code> with author attribution displayed on its catalog card.</p></div>
+        </details>
+      </section>
+
+      <!-- 2. Discovering and Playing Games -->
+      <section class="faq-category-card" data-category="gameplay">
+        <div class="faq-category-header">
+          <h2 class="faq-category-title"><i data-lucide="gamepad-2" aria-hidden="true"></i> Discovering &amp; Playing Games</h2>
+          <span class="faq-category-count"></span>
+        </div>
+
+        <details class="faq-item" id="how-to-play" data-category="gameplay" data-keywords="start play launch game modal">
+          <summary class="faq-summary"><span class="faq-summary-text">How do I start playing a game?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><ol><li>Open the <a href="index.html">Home page</a> and scroll to the game catalog.</li><li>Browse or search for a game card.</li><li>Click <strong>Play Now</strong> to launch it inside the embedded modal.</li><li>Read the game's on-screen instructions and press Start.</li></ol></div>
+        </details>
+
+        <details class="faq-item" id="search-games" data-category="gameplay" data-keywords="search find title tag author category">
+          <summary class="faq-summary"><span class="faq-summary-text">How do I search for a game?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Use the catalog search bar to match game titles, descriptions, tags, categories, and contributor handles in real time. Clear the search box or reset filters to view the full catalog again.</p></div>
+        </details>
+
+        <details class="faq-item" id="game-categories" data-category="gameplay" data-keywords="categories pills filter genres">
+          <summary class="faq-summary"><span class="faq-summary-text">How do game categories work?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Category filter pills are generated dynamically from the active game registry. Selecting a pill filters the catalog immediately to games registered under that category.</p></div>
+        </details>
+
+        <details class="faq-item" id="play-random-game" data-category="gameplay" data-keywords="random surprise me roulette">
+          <summary class="faq-summary"><span class="faq-summary-text">Can ArcadeVerse choose a random game for me?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Yes. Click <strong>Play random game</strong> in the hero section to pick a game from the currently available catalog. Active search and category filters narrow the pool when applicable.</p></div>
+        </details>
+
+        <details class="faq-item" id="fullscreen-restart" data-category="gameplay" data-keywords="fullscreen reload restart new tab exit">
+          <summary class="faq-summary"><span class="faq-summary-text">How do I use fullscreen, reload, or exit a game?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Inside the game modal toolbar, you can toggle fullscreen, reload the iframe (note: unsaved progress in that run resets), open the game in a new tab, or close the modal. Pressing <code>Esc</code> also exits fullscreen or closes the modal when focus is outside the game.</p></div>
+        </details>
+
+        <details class="faq-item" id="different-controls" data-category="gameplay" data-keywords="controls keyboard mouse touch controller">
+          <summary class="faq-summary"><span class="faq-summary-text">Why do different games have different controls?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Each game is an independent project authored by a community contributor. Always check the controls legend shown inside the game modal or on the game's start screen.</p></div>
+        </details>
+      </section>
+
+      <!-- 3. Favorites & Game Management -->
+      <section class="faq-category-card" data-category="favorites">
+        <div class="faq-category-header">
+          <h2 class="faq-category-title"><i data-lucide="heart" aria-hidden="true"></i> Favorites &amp; Game Management</h2>
+          <span class="faq-category-count"></span>
+        </div>
+
+        <details class="faq-item" id="manage-favorites" data-category="favorites" data-keywords="favorites bookmark heart save remove">
+          <summary class="faq-summary"><span class="faq-summary-text">How do I add or remove Favorites?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Click the heart button on any game card to add it to Favorites, and click it again to remove it. Removing a favorite never deletes the game from ArcadeVerse.</p></div>
+        </details>
+
+        <details class="faq-item" id="favorites-sync" data-category="favorites" data-keywords="sync device browser localstorage missing disappeared">
+          <summary class="faq-summary"><span class="faq-summary-text">Why don't my Favorites appear on another device?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Favorites are stored locally in your current browser's <code>localStorage</code>. Switching devices, using a different browser, opening a private window, or clearing site data will start with an empty list.</p></div>
+        </details>
+
+        <details class="faq-item" id="playlists-library-removed" data-category="favorites" data-keywords="my library playlists removed simplified">
+          <summary class="faq-summary"><span class="faq-summary-text">What happened to My Library and Playlists?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>As part of platform simplification, the standalone <strong>My Library</strong> and <strong>Playlists</strong> sections were removed from the Settings modal and main navigation so ArcadeVerse stays focused on fast game discovery and play.</p></div>
+        </details>
+      </section>
+
+      <!-- 4. Settings & Personalization -->
+      <section class="faq-category-card" data-category="settings">
+        <div class="faq-category-header">
+          <h2 class="faq-category-title"><i data-lucide="settings" aria-hidden="true"></i> Settings &amp; Personalization</h2>
+          <span class="faq-category-count"></span>
+        </div>
+
+        <details class="faq-item" id="change-theme" data-category="settings" data-keywords="theme dark light mode studio appearance">
+          <summary class="faq-summary"><span class="faq-summary-text">How do I switch between dark and light mode?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>ArcadeVerse defaults to dark mode on first visit. Click the sun/moon theme toggle in the navbar or inside Settings to switch between dark and light mode; your choice persists across every page via <code>localStorage</code>.</p></div>
+        </details>
+
+        <details class="faq-item" id="available-themes" data-category="settings" data-keywords="themes solarized vector green synthwave gameboy amber">
+          <summary class="faq-summary"><span class="faq-summary-text">Which themes are supported?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>In addition to Default Dark and Light modes, Theme Studio supports Solarized Cyber, Vector Green, Synthwave Outrun, GameBoy DMG, and Amber Terminal presets.</p></div>
+        </details>
+
+        <details class="faq-item" id="audio-settings" data-category="settings" data-keywords="sound audio mute volume autoplay">
+          <summary class="faq-summary"><span class="faq-summary-text">Why is audio muted or unavailable until I click?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Modern browsers block autoplay audio until you interact with the page. Use the Audio toggle in Settings to enable or mute hub sound effects. Because games run inside isolated iframes, some games manage their own internal audio controls.</p></div>
+        </details>
+      </section>
+
+      <!-- 5. Accessibility & Controls -->
+      <section class="faq-category-card" data-category="accessibility">
+        <div class="faq-category-header">
+          <h2 class="faq-category-title"><i data-lucide="accessibility" aria-hidden="true"></i> Accessibility &amp; Controls</h2>
+          <span class="faq-category-count"></span>
+        </div>
+
+        <details class="faq-item" id="a11y-features" data-category="accessibility" data-keywords="accessibility reduced motion high contrast keyboard focus screen reader">
+          <summary class="faq-summary"><span class="faq-summary-text">What accessibility features does ArcadeVerse provide?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>ArcadeVerse includes skip-to-content links, semantic landmarks, visible keyboard focus indicators, WCAG-conscious color contrast, and <code>prefers-reduced-motion</code> fallbacks across the hub, Documentation, and FAQs.</p></div>
+        </details>
+
+        <details class="faq-item" id="keyboard-shortcuts" data-category="accessibility" data-keywords="shortcuts hotkeys escape tab enter">
+          <summary class="faq-summary"><span class="faq-summary-text">Which keyboard shortcuts are available?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Press <code>Tab</code> / <code>Shift+Tab</code> to move focus, <code>Enter</code> or <code>Space</code> to activate controls, <code>Esc</code> to close active modals or clear FAQ search, and <code>?</code> to open the shortcuts dialog when available. Retired shortcuts such as Theater Mode have been removed.</p></div>
+        </details>
+      </section>
+
+      <!-- 6. Data, Storage & Privacy -->
+      <section class="faq-category-card" data-category="privacy">
+        <div class="faq-category-header">
+          <h2 class="faq-category-title"><i data-lucide="shield" aria-hidden="true"></i> Data, Storage &amp; Privacy</h2>
+          <span class="faq-category-count"></span>
+        </div>
+
+        <details class="faq-item" id="where-data-stored" data-category="privacy" data-keywords="storage localstorage data privacy personal details">
+          <summary class="faq-summary"><span class="faq-summary-text">Where is my data stored, and are personal details required?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Preferences (theme, accessibility, and favorites) and any game-specific high scores stay in your browser's local storage. No account or personal details are required. See the <a href="privacy.html">Privacy Policy</a> for full details.</p></div>
+        </details>
+
+        <details class="faq-item" id="retired-rewards" data-category="privacy" data-keywords="streaks xp tokens rewards daily quests removed">
+          <summary class="faq-summary"><span class="faq-summary-text">Why are daily streaks and personal reward systems no longer available?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>ArcadeVerse was simplified to remove site-wide streaks, arcade tokens, XP, and daily quests. Individual games may still keep their own local high scores, and open-source contributors remain recognized on the <a href="leaderboard.html">Hall of Fame</a>.</p></div>
+        </details>
+
+        <details class="faq-item" id="storage-backup-removed" data-category="privacy" data-keywords="backup export import storage manager removed">
+          <summary class="faq-summary"><span class="faq-summary-text">Where did Storage &amp; Backup go?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>The Storage &amp; Backup panel and Manage Game Data footer shortcut were removed during platform cleanup. You can clear site storage anytime through your browser's developer tools or privacy settings.</p></div>
+        </details>
+      </section>
+
+      <!-- 7. Contributing to ArcadeVerse -->
+      <section class="faq-category-card" data-category="contributing">
+        <div class="faq-category-header">
+          <h2 class="faq-category-title"><i data-lucide="code-2" aria-hidden="true"></i> Contributing to ArcadeVerse</h2>
+          <span class="faq-category-count"></span>
+        </div>
+
+        <details class="faq-item" id="contribute-game" data-category="contributing" data-keywords="contribute new game directory structure index style game.js game.json">
+          <summary class="faq-summary"><span class="faq-summary-text">How do I contribute a new game?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer">
+            <p>Find or request an assigned issue on GitHub, create a branch from <code>main</code>, and add an isolated folder:</p>
+            <pre>games/your-game-name_GitHubUsername/
+├── index.html
+├── style.css
+├── game.js
+└── game.json</pre>
+            <p>Follow the step-by-step guide in <a href="docs.html#game-workflow">Documentation → Game Workflow</a>.</p>
           </div>
+        </details>
+
+        <details class="faq-item" id="validation-commands" data-category="contributing" data-keywords="validate registry scripts npm run build-registry">
+          <summary class="faq-summary"><span class="faq-summary-text">Should I edit generated registry files manually?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>No. Avoid editing generated registry files directly unless requested. GitHub Actions runs <code>build-registry.yml</code> to regenerate and validate registries automatically, preventing merge conflicts. See <a href="docs.html#registry-automation">Registry Automation</a> for details.</p></div>
+        </details>
+
+        <details class="faq-item" id="run-locally" data-category="contributing" data-keywords="local http server live server python localhost">
+          <summary class="faq-summary"><span class="faq-summary-text">How do I run ArcadeVerse locally?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Always serve the repo over HTTP (for example, VS Code Live Server or <code>python -m http.server 8000</code>). Do not double-click <code>index.html</code> over <code>file://</code>, because browsers block fetch requests and iframe features. See <a href="docs.html#getting-started">Local Setup</a>.</p></div>
+        </details>
+      </section>
+
+      <!-- 8. GitHub & Pull Request Workflow -->
+      <section class="faq-category-card" data-category="github">
+        <div class="faq-category-header">
+          <h2 class="faq-category-title"><i data-lucide="git-pull-request" aria-hidden="true"></i> GitHub &amp; Pull Request Workflow</h2>
+          <span class="faq-category-count"></span>
         </div>
 
-        <!-- Question 2 -->
-        <div class="faq-accordion-item" data-category="general" id="faq-2">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-2">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">General</span>
-              2. Which tech stack does ArcadeVerse use?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-2" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>ArcadeVerse adheres strictly to vanilla web fundamentals:</p>
-                <ul>
-                  <li><strong>HTML5 Canvas & Semantic DOM:</strong> For performant 60 FPS graphics, fluid responsive layouts, and standard accessibility.</li>
-                  <li><strong>CSS3 Modern Stylesheet Engine:</strong> Custom property themes, cyber grid textures, glassmorphism, responsive breakpoints, and animations without heavy CSS frameworks.</li>
-                  <li><strong>Vanilla JavaScript (ES6+):</strong> Native modules, LocalStorage, Web Audio API, and Fetch API without React, Vue, webpack, or external bundlers.</li>
-                  <li><strong>Node.js Automation Tools:</strong> Lightweight pre-flight test suites (<code>scripts/validate-games.js</code>) and registry compilation (<code>scripts/build-registry.js</code>).</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+        <details class="faq-item" id="create-branch-pr" data-category="github" data-keywords="fork clone branch pull request pr issue link">
+          <summary class="faq-summary"><span class="faq-summary-text">How should I structure my branch and pull request?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Create a dedicated branch per issue from an up-to-date <code>main</code>, commit only files related to that issue, and include <code>Fixes #&lt;issue-number&gt;</code> in your PR description along with testing notes or screenshots.</p></div>
+        </details>
+
+        <details class="faq-item" id="resolve-merge-conflicts" data-category="github" data-keywords="merge conflict sync fork upstream rebase">
+          <summary class="faq-summary"><span class="faq-summary-text">How do I avoid or resolve merge conflicts?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Keep your fork synced with <code>upstream/main</code>, isolate games inside their own directory, and avoid touching unrelated core files or generated registries. See <a href="docs.html#git-workflow">Git &amp; GitHub Workflow</a> for step-by-step commands.</p></div>
+        </details>
+      </section>
+
+      <!-- 9. Leaderboard & NSoC 2026 -->
+      <section class="faq-category-card" data-category="leaderboard">
+        <div class="faq-category-header">
+          <h2 class="faq-category-title"><i data-lucide="trophy" aria-hidden="true"></i> Leaderboard &amp; NSoC 2026</h2>
+          <span class="faq-category-count"></span>
         </div>
 
-        <!-- Question 3 -->
-        <div class="faq-accordion-item" data-category="general" id="faq-3">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-3">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">General</span>
-              3. What is Nexus Spring of Code (NSOC) Winter Edition 2026?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-3" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p><strong>Nexus Spring of Code (NSOC)</strong> is a premier open-source event designed to foster collaboration, learning, and real-world project contributions. The Winter Edition 2026 runs over a 45-day period, giving student developers and experienced engineers an opportunity to build portfolio-grade projects, collaborate on pull requests, and earn recognition in an international community.</p>
-              </div>
-            </div>
-          </div>
+        <details class="faq-item" id="leaderboard-scoring" data-category="leaderboard" data-keywords="leaderboard hall of fame score ranking contributor">
+          <summary class="faq-summary"><span class="faq-summary-text">What is the Hall of Fame leaderboard?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>The <a href="leaderboard.html">Hall of Fame</a> recognizes open-source contributors who have merged pull requests into ArcadeVerse. It is separate from individual game high scores and official external event grading.</p></div>
+        </details>
+
+        <details class="faq-item" id="nsoc-labels" data-category="leaderboard" data-keywords="nsoc26 level1 level2 level3 labels difficulty points">
+          <summary class="faq-summary"><span class="faq-summary-text">What are the nsoc26 and level1 / level2 / level3 labels?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p><code>nsoc26</code> identifies contributions participating in NSOC Winter Edition 2026. Maintainers assign difficulty labels (<code>level1</code>, <code>level2</code>, <code>level3</code>) based on actual scope, code quality, and issue resolution — not artificial line counts.</p></div>
+        </details>
+      </section>
+
+      <!-- 10. Technical Support & Troubleshooting -->
+      <section class="faq-category-card" data-category="troubleshooting">
+        <div class="faq-category-header">
+          <h2 class="faq-category-title"><i data-lucide="wrench" aria-hidden="true"></i> Technical Support &amp; Troubleshooting</h2>
+          <span class="faq-category-count"></span>
         </div>
 
-        <!-- Question 4 -->
-        <div class="faq-accordion-item" data-category="contributing" id="faq-4">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-4">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Contributing</span>
-              4. How do I contribute a new game to ArcadeVerse?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-4" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Contributing a new game follows a seamless 6-step workflow:</p>
-                <ol>
-                  <li><strong>Fork & Clone:</strong> Fork <code>DebasmitaBose0/ArcadeVerse</code> on GitHub and clone your fork locally.</li>
-                  <li><strong>Create Branch:</strong> Run <code>git checkout -b feat/game-&lt;your-game-name&gt;</code>.</li>
-                  <li><strong>Create Directory:</strong> Create a folder under <code>games/&lt;game-name&gt;_&lt;your-github-username&gt;/</code>.</li>
-                  <li><strong>Create 4 Mandatory Files:</strong> Include <code>index.html</code>, <code>style.css</code>, <code>game.js</code>, and <code>game.json</code>.</li>
-                  <li><strong>Validate Locally:</strong> Run <code>npm test</code> (or <code>node scripts/validate-games.js</code>) to ensure all tests pass.</li>
-                  <li><strong>Compile & Submit:</strong> Run <code>npm run build</code>, commit your changes, push your branch, and open a Pull Request.</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </div>
+        <details class="faq-item" id="blurry-page" data-category="troubleshooting" data-keywords="blur blurred overlay modal stuck">
+          <summary class="faq-summary"><span class="faq-summary-text">Why does the page look blurred or stuck?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>An outdated cached stylesheet or stuck modal backdrop can cause blur. Do a hard refresh (<code>Ctrl+Shift+R</code> on Windows/Linux or <code>Cmd+Shift+R</code> on macOS) and press <code>Esc</code> to dismiss any active overlay.</p></div>
+        </details>
 
-        <!-- Question 5 -->
-        <div class="faq-accordion-item" data-category="architecture" id="faq-5">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-5">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Architecture</span>
-              5. What is the mandatory 4-file game structure?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-5" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Every game folder under <code>games/&lt;game-name&gt;_&lt;your-name&gt;/</code> must contain exactly these 4 self-contained files:</p>
-                <ul>
-                  <li><code>index.html</code>: Standalone HTML page with your canvas or game UI. Must link only its own <code>style.css</code> and <code>game.js</code>.</li>
-                  <li><code>style.css</code>: Dedicated CSS scoped specifically to your game.</li>
-                  <li><code>game.js</code>: Pure JavaScript gameplay logic, state machine, event listeners, and controls.</li>
-                  <li><code>game.json</code>: Game metadata descriptor containing <code>title</code>, <code>category</code>, <code>author</code>, <code>github</code>, <code>description</code>, <code>tags</code>, and <code>lucideIcon</code>.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <details class="faq-item" id="game-not-loading" data-category="troubleshooting" data-keywords="game not opening blank black screen loading failed">
+          <summary class="faq-summary"><span class="faq-summary-text">Why is a game not opening or showing a blank screen?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><ul><li>Confirm you are running ArcadeVerse over HTTP rather than <code>file://</code>.</li><li>Try reloading the game from the modal toolbar or opening it in a new tab.</li><li>Open browser DevTools (<code>F12</code> → Console) to check for missing asset paths or runtime errors.</li></ul></div>
+        </details>
 
-        <!-- Question 6 -->
-        <div class="faq-accordion-item" data-category="architecture" id="faq-6">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-6">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Architecture</span>
-              6. Why must community games be kept in isolated directories?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-6" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>The <strong>isolated directory architecture</strong> guarantees:</p>
-                <ul>
-                  <li><strong>Zero Merge Conflicts:</strong> Multiple developers can build and submit games concurrently without modifying shared platform files.</li>
-                  <li><strong>Sandboxed Gameplay:</strong> Games run cleanly inside their own <code>&lt;iframe&gt;</code> player modals, preventing global variable collision, CSS leakage, and audio context conflicts.</li>
-                  <li><strong>Automated Ingestion:</strong> The registry build script automatically indexes your <code>game.json</code> to register your game into the catalog and assign leaderboard credit.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <details class="faq-item" id="report-a-bug" data-category="troubleshooting" data-keywords="bug report issue github template">
+          <summary class="faq-summary"><span class="faq-summary-text">How do I report a bug?</span><span class="faq-summary-actions"><button type="button" class="faq-anchor-btn" aria-label="Copy link to this question">#</button><i data-lucide="chevron-down" class="faq-chevron" aria-hidden="true"></i></span></summary>
+          <div class="faq-answer"><p>Open an issue on <a href="https://github.com/DebasmitaBose0/ArcadeVerse/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> with the affected page/game, steps to reproduce, expected vs. actual behavior, browser/OS version, screenshots, and any console errors. Never share passwords or tokens.</p></div>
+        </details>
+      </section>
+    </div>
 
-        <!-- Question 7 -->
-        <div class="faq-accordion-item" data-category="architecture" id="faq-7">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-7">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Architecture</span>
-              7. What is the Pre-Flight Game Validator and how do I run it?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-7" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>The Pre-Flight Game Validator (<code>scripts/validate-games.js</code>) is an automated CLI tool that audits all games in the <code>games/</code> directory before pull requests are submitted. It checks:</p>
-                <ul>
-                  <li>Naming conventions (<code>&lt;game-name&gt;_&lt;github-username&gt;</code>)</li>
-                  <li>Presence and syntax of all 4 required files (<code>index.html</code>, <code>style.css</code>, <code>game.js</code>, <code>game.json</code>)</li>
-                  <li>Schema integrity and valid fields in <code>game.json</code></li>
-                  <li>Relative asset paths ensuring games do not break across different deployment paths</li>
-                </ul>
-                <p>You can execute the validator anytime by running: <code>npm test</code>.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 8 -->
-        <div class="faq-accordion-item" data-category="scoring" id="faq-8">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-8">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Scoring</span>
-              8. How does the in-app Arcade Scoring engine calculate points?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-8" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>ArcadeVerse features a transparent, client-side algorithmic scoring formula:</p>
-                <ul>
-                  <li><strong>Verified Game:</strong> <code>+100 pts</code> per playable game integrated under <code>games/</code></li>
-                  <li><strong>Mechanics & Physics Bonus:</strong> <code>+25 pts</code> per advanced simulation (Canvas 2D, AI opponent, particle systems, procedural sound)</li>
-                  <li><strong>Platform Feature PR:</strong> <code>+50 pts</code> per merged architectural feature or UI tool</li>
-                  <li><strong>Quality & Bug Fix PR:</strong> <code>+25 pts</code> per merged maintenance or bug fix</li>
-                  <li><strong>Verified Git Commits:</strong> <code>+5 pts</code> per merged git commit (rewards sustained development)</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 9 -->
-        <div class="faq-accordion-item" data-category="scoring" id="faq-9">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-9">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Scoring</span>
-              9. What is the difference between In-App Points and official NSOC PR points?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-9" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p><strong>In-App Arcade Points</strong> and <strong>Official NSOC Evaluation Points</strong> serve two distinct purposes:</p>
-                <ul>
-                  <li><strong>Official NSOC Evaluation:</strong> Managed by project administrators through GitHub PR labels (<em>Level 1: 3 pts</em>, <em>Level 2: 5 pts</em>, <em>Level 3: 10 pts</em>). These determine your official NSOC certificate and competition standings.</li>
-                  <li><strong>In-App Arcade Score:</strong> A platform gamification engine that rewards sustained open-source craftsmanship, commits, multiple games, and unlocks holographic Hall of Fame badges.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 10 -->
-        <div class="faq-accordion-item" data-category="scoring" id="faq-10">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-10">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Scoring</span>
-              10. How do I unlock Hall of Fame rank badges?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-10" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Badges are assigned dynamically across two concurrent recognition tracks:</p>
-                <ol>
-                  <li><strong>Games Dedicated Track:</strong> Evaluated by count of verified games:
-                    <ul>
-                      <li><em>Novice Game Creator:</em> 1 Verified Game</li>
-                      <li><em>Junior Game Crafter:</em> 2 Verified Games</li>
-                      <li><em>Arcade Developer:</em> 3–4 Verified Games</li>
-                      <li><em>Senior Arcade Developer:</em> 5–6 Verified Games</li>
-                      <li><em>Hyper Game Developer:</em> 7–9 Verified Games</li>
-                      <li><em>Veteran Game Developer:</em> 10–14 Verified Games</li>
-                      <li><em>Master Game Architect:</em> 15–24 Verified Games</li>
-                      <li><em>Grandmaster Game Designer:</em> 25–39 Verified Games</li>
-                      <li><em>Legendary Game Architect:</em> 40–54 Verified Games</li>
-                      <li><em>Mythic Overlord Architect:</em> 55–74 Verified Games</li>
-                      <li><em>Celestial Game Deity:</em> 75–99 Verified Games</li>
-                      <li><em>Arcade Omnipresent Primordial:</em> 100+ Verified Games</li>
-                    </ul>
-                  </li>
-                  <li><strong>Platform & Universal Score Track:</strong> Based on cumulative Arcade XP (from <em>Apprentice Contributor</em> at 1 pt up to <em>Singularity Sovereign Architect</em> at 15,000+ pts, and <em>Apex Core Pioneer</em> at 10,000+ pts).</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 11 -->
-        <div class="faq-accordion-item" data-category="scoring" id="faq-11">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-11">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Scoring</span>
-              11. How can I earn the highest rank badges like Master Game Architect or Immortal Legend?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-11" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>To reach top-tier badges:</p>
-                <ul>
-                  <li>Build and submit multiple diverse arcade mini-games across different categories (Puzzle, Action, Physics, Rhythm, Retro).</li>
-                  <li>Incorporate advanced HTML5 Canvas mechanics, custom sound synthesis, and particle effects to secure physics multipliers.</li>
-                  <li>Contribute to platform-level subsystems (UI engines, accessibility features, testing tools) to collect feature points.</li>
-                  <li>Keep contributing regularly; every merged git commit adds points to your cumulative standing!</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 12 -->
-        <div class="faq-accordion-item" data-category="features" id="faq-12">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-12">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              12. Where are my favorites and game progress saved?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-12" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Favorites and supported game saves stay in this browser. They do not automatically sync across devices. Use Backup &amp; Restore to transfer supported data manually.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 13 -->
-        <div class="faq-accordion-item" data-category="features" id="faq-13">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-13">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              13. What is the Holographic Certificate / Trophy Card and how do I download it?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-13" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>The <strong>Trophy Card Generator</strong> renders an ultra high-resolution <code>1200x750</code> credential directly in your browser using the native Canvas API. It features:</p>
-                <ul>
-                  <li>Your GitHub profile avatar and verified username handle</li>
-                  <li>Official NSOC '26 rosette seal and Project Lead signature</li>
-                  <li>Your highest earned Hall of Fame rank and total arcade score</li>
-                  <li>One-click high-resolution PNG download and instant clipboard copying</li>
-                </ul>
-                <p>Click the <em>Trophy Certificate</em> button on any contributor card in the Hall of Fame to generate your certificate.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 14 -->
-        <div class="faq-accordion-item" data-category="features" id="faq-14">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-14">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              14. How does Quick Resume / Recently Played history work?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-14" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Whenever you launch a game inside the modal player, the <strong>Recently Played Engine</strong> automatically records the game ID and timestamp to your browser's LocalStorage (up to 6 recent titles). The Quick Resume drawer lets you jump straight back into your latest games with one click, or clear your history at any time.</p>
-                <p>If your browser storage ever reaches its 5MB capacity limit, our resilient storage quota engine automatically prunes stale session logs and search caches to guarantee your favorited games and star ratings are never lost.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 14b (Security/Sandbox) -->
-        <div class="faq-accordion-item" data-category="features" id="faq-14b">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-14b">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Security</span>
-              14b. How does ArcadeVerse isolate embedded games and prevent rogue redirects?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-14b" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>All community arcade games execute inside a secure sandboxed iframe that strictly omits top-level window navigation permissions (<code>allow-top-navigation</code>). This ensures a game script can never redirect or hijack the parent ArcadeVerse portal. Additionally, active sessions feature an automatic beforeunload confirmation lock to protect against accidental navigation away from ongoing gameplay.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 15 -->
-        <div class="faq-accordion-item" data-category="features" id="faq-15">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-15">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              15. What keyboard shortcuts are supported throughout the platform?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-15" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>ArcadeVerse supports a comprehensive set of keyboard navigation shortcuts:</p>
-                <ul>
-                  <li><kbd>?</kbd> or <kbd>Shift</kbd>+<kbd>/</kbd>: Open Keyboard Shortcuts Cheatsheet</li>
-                  <li><kbd>/</kbd>: Instantly focus game catalog search input</li>
-                  <li><kbd>H</kbd>: Navigate to Home / Explore Games page</li>
-                  <li><kbd>L</kbd>: Navigate to Hall of Fame & Leaderboard page</li>
-                  <li><kbd>D</kbd>: Navigate to Developer Documentation</li>
-                  <li><kbd>Q</kbd>: Navigate to Frequently Asked Questions</li>
-                  <li><kbd>T</kbd>: Toggle Dark / Light visual theme</li>
-                  <li><kbd>M</kbd>: Toggle procedural UI sound synthesis</li>
-                  <li><kbd>Esc</kbd>: Close modal player, cheatsheet, or accessibility drawer</li>
-                  <li><kbd>1</kbd>–<kbd>8</kbd>: Filter catalog by game category</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 16 -->
-        <div class="faq-accordion-item" data-category="features" id="faq-16">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-16">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              16. How does the Universal Accessibility (a11y) Hub work?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-16" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Clicking the accessibility icon in the top navbar opens the <strong>Universal a11y Hub</strong>, providing WCAG 2.1 AA compliant adjustments:</p>
-                <ul>
-                  <li><strong>Reduced Motion:</strong> Eliminates non-essential animations, spins, and parallax transitions.</li>
-                  <li><strong>High Contrast Mode:</strong> Enhances text borders, buttons, and card separation.</li>
-                  <li><strong>Large Text:</strong> Increases font sizes proportionally across the entire UI.</li>
-                  <li><strong>Enhanced Focus Indicators:</strong> High-visibility outlines for keyboard-only navigation.</li>
-                </ul>
-                <p>All preferences are saved to LocalStorage and persist seamlessly across sessions.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 17 -->
-        <div class="faq-accordion-item" data-category="features" id="faq-17">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-17">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              17. How does the Web Audio procedural sound synthesizer work?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-17" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Instead of downloading large <code>.mp3</code> or <code>.wav</code> files, ArcadeVerse uses the native <strong>Web Audio API</strong> to generate procedural mechanical switch clicks, hover cues, and modal sounds mathematically using oscillators and gain ramps. It requires zero network bandwidth and operates completely offline!</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 18 -->
-        <div class="faq-accordion-item" data-category="features" id="faq-18">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-18">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              18. How do community 5-star ratings work?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-18" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Every game card in the catalog features an interactive 5-star rating widget. When you click any star rating, your vote is recorded instantly in LocalStorage. You can sort the catalog by <em>Community Rating (High to Low)</em> to discover the top-rated community games.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 19 -->
-        <div class="faq-accordion-item" data-category="features" id="faq-19">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-19">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              19. How does the game Favorites system work?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-19" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Every game card in the catalog and the game player modal features an interactive heart icon. When you click the heart (or press <kbd>B</kbd> on your keyboard), the game is instantly saved to your personal Favorites collection.</p>
-                <p>Your saved favorites are persisted in browser LocalStorage under <code>arcadeverse_favorite_games</code> and synchronized in real time across browser tabs. You can view all your saved favorites anytime by clicking the <strong>Favorites</strong> category filter pill or from the mobile navigation drawer.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 19b: Save Data Vault -->
-        <div class="faq-accordion-item" data-category="features" id="faq-19b">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-19b">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              20. How do I backup, export, or reset my game save data?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-19b" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Use the <strong>Save Data Vault & Storage Manager</strong> available from the floating controls or keyboard shortcuts. It provides a real-time byte breakdown of data stored across games, high scores, favorites, and playlists. You can export your entire state as a single timestamped JSON file or restore progression on a new device with zero backend dependencies.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 19c: Retro Snapshot Studio -->
-        <div class="faq-accordion-item" data-category="features" id="faq-19c">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-19c">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              21. How can I take retro gameplay screenshots?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-19c" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>While playing any game in the active modal player, click the <strong>Snapshot Studio</strong> camera icon. The platform captures the game's active canvas, applies authentic CRT vignette overlays, adds title and timestamp metadata, and generates an instant download link or clipboard copy.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 19d: Surprise Me Random Game Picker -->
-        <div class="faq-accordion-item" data-category="features" id="faq-19d">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-19d">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              22. Can ArcadeVerse randomly pick a game for me?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-19d" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Yes! Click the <strong>Surprise Me!</strong> button on the home page. ArcadeVerse will instantly choose and launch a random surprise game from the <span data-av-registry-count="games">612+</span> verified community titles in the catalog for you to play.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 19e: Reporting a Bug -->
-        <div class="faq-accordion-item" data-category="features" id="faq-19e">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-19e">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Features</span>
-              23. How do I report a bug in a specific game?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-19e" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>In the game modal player header, click the <strong>Report Bug</strong> button. ArcadeVerse will automatically collect diagnostic context (game ID, author handle, browser version, screen dimensions, and recent console errors) and format a pre-filled GitHub issue ready for submission.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 20 -->
-        <div class="faq-accordion-item" data-category="contributing" id="faq-20">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-20">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Contributing</span>
-              20. Can I use external frameworks like React, Vue, Phaser, or Three.js?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-20" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p><strong>No.</strong> ArcadeVerse strictly enforces <strong>pure vanilla HTML5, CSS3, and JavaScript</strong>. Heavy client-side frameworks (React, Vue, Angular, Svelte) and heavyweight game engines (Phaser, Babylon.js, Three.js) are not permitted.</p>
-                <p>This standard ensures ultra-fast load times, zero bundler dependencies, and allows developers to hone fundamental JavaScript and Canvas API skills.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 21 -->
-        <div class="faq-accordion-item" data-category="contributing" id="faq-21">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-21">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Contributing</span>
-              21. Are external game assets, fonts, and audio allowed?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-21" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Yes, subject to strict open-source criteria:</p>
-                <ul>
-                  <li><strong>License Compliance:</strong> All images, audio, or fonts must be public domain (CC0) or open source (MIT/SIL OFL) with proper attribution.</li>
-                  <li><strong>Local Storage:</strong> Assets must be stored inside your own game directory (e.g. <code>games/&lt;your-game&gt;/assets/</code>) so the game works offline.</li>
-                  <li><strong>File Size Budget:</strong> Total game assets should remain lightweight (under 2 MB) to preserve instant modal launch speeds.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 22 -->
-        <div class="faq-accordion-item" data-category="contributing" id="faq-22">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-22">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Contributing</span>
-              22. What should I do if my game encounters a bug or merge conflict?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-22" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>If you encounter issues:</p>
-                <ul>
-                  <li>Ensure your branch is rebased on latest upstream: <code>git fetch upstream &amp;&amp; git rebase upstream/main</code>.</li>
-                  <li>Verify that you only modified files inside your own <code>games/&lt;your-game&gt;/</code> directory plus running <code>npm run build</code>.</li>
-                  <li>Check browser DevTools console (F12) for iframe communication errors or missing asset paths.</li>
-                  <li>Open an issue on GitHub with your error logs and reproduction steps.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 23 -->
-        <div class="faq-accordion-item" data-category="contributing" id="faq-23">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-23">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Contributing</span>
-              23. How are Pull Requests reviewed, evaluated, and merged?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-23" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Every pull request is reviewed manually by Project Lead <strong>Debasmita Bose</strong> and core maintainers:</p>
-                <ul>
-                  <li><strong>Automated CI Verification:</strong> GitHub Actions runs <code>npm test</code> on every PR to verify game files.</li>
-                  <li><strong>Manual Gameplay & Responsiveness Check:</strong> Maintainers test your game modal across desktop and mobile screens.</li>
-                  <li><strong>PR Label Assignment:</strong> Merged PRs receive official NSOC evaluation tags (Level 1, Level 2, Level 3) according to difficulty, gameplay polish, and architectural complexity.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 26 -->
-        <div class="faq-accordion-item" data-category="architecture" id="faq-26">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-26">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Architecture</span>
-              26. How does the Storage Manager handle corrupted JSON backups during restore?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-26" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>The ArcadeVerse Storage Manager uses an atomic transaction pipeline with automated error recovery:</p>
-                <ul>
-                  <li><strong>Heuristic Repair:</strong> Minor syntax flaws like trailing commas or single quotes are cleaned automatically.</li>
-                  <li><strong>Schema Auditing:</strong> Keys are validated against size limits (1MB per entry, 2,000 keys max) and dangerous properties (<code>__proto__</code>) are stripped.</li>
-                  <li><strong>Rollback Guarantee:</strong> A snapshot of your existing browser state is captured before writes begin. If writing fails midway, all original settings and scores are restored instantly.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 32 (#506) -->
-        <div class="faq-accordion-item" data-category="architecture" id="faq-32">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-32">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Audio</span>
-              32. How does muting the parent hub mute sounds inside all game iframes?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-32" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>Parent mute and volume changes are propagated to game engines via postMessage:</p>
-                <ul>
-                  <li><strong>Gain Synchronization:</strong> The parent SoundEngine broadcasts <code>AV_MUTE_CHANGE</code> and <code>ARCADEVERSE_AUDIO_CONFIG</code>.</li>
-                  <li><strong>Master Gain Node:</strong> The SDK's <code>createMasterGainBridge()</code> sets the master gain to 0 with a smooth 50ms ramp, preventing pops.</li>
-                  <li><strong>Initial State Inheritance:</strong> Games query the parent hub upon launch so muted status is preserved seamlessly.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Question 33 (#510) -->
-        <div class="faq-accordion-item" data-category="architecture" id="faq-33">
-          <button class="faq-accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-ans-33">
-            <span class="faq-question-text">
-              <span class="faq-category-badge">Audio</span>
-              33. How do games generate retro sound effects without loading external audio files?
-            </span>
-            <i data-lucide="chevron-down" class="faq-chevron"></i>
-          </button>
-          <div class="faq-accordion-content" id="faq-ans-33" role="region">
-            <div class="faq-accordion-inner">
-              <div class="faq-answer-text">
-                <p>ArcadeVerse provides <code>features/arcade-audio_Babin123456/feature.js</code>, a procedural 8-bit sound utility:</p>
-                <ul>
-                  <li><strong>Zero File Assets:</strong> Sounds are synthesized in real-time via Web Audio API oscillators and noise buffers.</li>
-                  <li><strong>Preset Functions:</strong> Call <code>ArcadeAudio.playJump()</code>, <code>playLaser()</code>, <code>playHit()</code>, or <code>playExplosion()</code> directly.</li>
-                  <li><strong>Zero Network Drops:</strong> Eliminates 404 missing audio asset errors and CORS file request failures completely.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Quick Help & Issues CTA Banner -->
-      <div class="faq-cta-banner">
-        <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--text-primary); margin-bottom: 0.75rem;">Still Have Questions?</h3>
-        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 1.5rem; font-size: 1rem; line-height: 1.6;">
-          Can't find what you're looking for? Reach out on GitHub Issues, start a discussion with fellow contributors, or review our detailed documentation.
-        </p>
-        <div style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
-          <a href="docs.html" class="btn btn-primary">
-            <span><i data-lucide="file-code-2"></i> Browse Documentation</span>
-          </a>
-          <a href="https://github.com/DebasmitaBose0/ArcadeVerse/issues/new" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            <span><i data-lucide="help-circle"></i> Ask a Question on GitHub</span>
-          </a>
-        </div>
+    <section class="faq-support-card" aria-labelledby="still-need-help">
+      <h2 id="still-need-help">Still Need Help?</h2>
+      <p>Explore the full Documentation, check open GitHub issues, or review the repository guidelines.</p>
+      <div class="faq-support-links">
+        <a href="docs.html" class="faq-btn faq-btn-primary"><i data-lucide="book-open" aria-hidden="true"></i> Read Documentation</a>
+        <a href="https://github.com/DebasmitaBose0/ArcadeVerse/issues" target="_blank" rel="noopener noreferrer" class="faq-btn"><i data-lucide="bug" aria-hidden="true"></i> Report a Bug</a>
+        <a href="contributing.html" class="faq-btn"><i data-lucide="git-pull-request" aria-hidden="true"></i> Contributing Guidelines</a>
+        <a href="privacy.html" class="faq-btn"><i data-lucide="shield" aria-hidden="true"></i> Privacy Policy</a>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="footer-inner-wrap">
       <div class="footer-admin-strip">
@@ -930,8 +442,6 @@
               rel="noopener noreferrer"><i data-lucide="file-check"></i> MIT License</a></li>
         </ul>
       </div>
-
-
     </div>
 
     <div class="footer-bottom">
@@ -959,124 +469,12 @@
     </div>
   </footer>
 
-  <!-- Page Transition Circular Loader -->
-  <div id="page-transition-loader" class="page-loader-overlay" aria-hidden="true">
-    <div class="loader-spinner-wrap">
-      <div class="loader-spinner-circle"></div>
-      <span class="loader-text">Loading...</span>
-    </div>
-  </div>
-
-  <!-- Back to Top Floating Button -->
-  <button class="back-to-top-btn" id="back-to-top-btn" type="button" aria-label="Back to top" title="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="m18 15-6-6-6 6"/>
-    </svg>
-  </button>
-
-  <!-- Scripts -->
   <script src="assets/js/navbar.js"></script>
-  <script src="features/crt-page-transitions_pratikadamas/feature.js"></script>
   <script src="assets/js/a11y-engine.js"></script>
   <script src="assets/js/sound-engine.js"></script>
   <script src="features/keyboard-shortcuts_Babin123456/feature.js"></script>
-  <script src="assets/js/network-detector.js"></script>
-  <script>
-    // Accordion Engine: Smooth open and close ONE AT A TIME with smooth scroll to top of active section
-    document.addEventListener('DOMContentLoaded', () => {
-      const accordionItems = document.querySelectorAll('.faq-accordion-item');
-      const searchInput = document.getElementById('faq-search-input');
-      const pills = document.querySelectorAll('.faq-pill');
-      let currentFilter = 'all';
-      let searchQuery = '';
-
-      function filterItems() {
-        accordionItems.forEach(item => {
-          const category = item.dataset.category || '';
-          const text = item.textContent.toLowerCase();
-          const matchesCategory = (currentFilter === 'all' || category === currentFilter);
-          const matchesSearch = (!searchQuery || text.includes(searchQuery));
-
-          if (matchesCategory && matchesSearch) {
-            item.style.display = 'block';
-          } else {
-            item.style.display = 'none';
-          }
-        });
-      }
-
-      // Pill filter clicks
-      pills.forEach(pill => {
-        pill.addEventListener('click', () => {
-          pills.forEach(p => p.classList.remove('active'));
-          pill.classList.add('active');
-          currentFilter = pill.dataset.category || 'all';
-          filterItems();
-        });
-      });
-
-      // Search input filtering
-      if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-          searchQuery = e.target.value.toLowerCase().trim();
-          filterItems();
-        });
-      }
-
-      // Accordion toggle: Open/close strictly one at a time
-      accordionItems.forEach(item => {
-        const trigger = item.querySelector('.faq-accordion-trigger');
-        if (!trigger) return;
-
-        trigger.addEventListener('click', () => {
-          const isOpen = item.classList.contains('active');
-
-          // Close all other items smoothly first
-          accordionItems.forEach(other => {
-            if (other !== item) {
-              other.classList.remove('active');
-              const otherTrigger = other.querySelector('.faq-accordion-trigger');
-              if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
-            }
-          });
-
-          // Toggle the clicked item
-          if (isOpen) {
-            item.classList.remove('active');
-            trigger.setAttribute('aria-expanded', 'false');
-          } else {
-            item.classList.add('active');
-            trigger.setAttribute('aria-expanded', 'true');
-
-            // Sound feedback if sound engine enabled
-            if (window.SoundEngine && typeof window.SoundEngine.playClick === 'function') {
-              window.SoundEngine.playClick();
-            }
-
-            // Item toggled in place naturally without unwanted screen jumping
-          }
-        });
-      });
-
-      if (window.lucide) {
-        lucide.createIcons();
-      }
-    });
-  </script>
   <script src="assets/js/theme-customizer.js"></script>
   <script src="assets/js/theme-studio.js"></script>
+  <script src="assets/js/faqs.js"></script>
 </body>
 </html>
-
-
-<!-- Issue #4356: mobile drawer nav landmark and button types verified -->
-
-<!-- Issue #4354: faq-pill button type and aria-pressed verified -->
-
-<!-- Issue #4406: Add Canonical/OpenGraph/Twitter Meta Audit in docs.html & faqs.html -->
-
-<!-- Issue #4410: Document Non-Blocking Google Fonts Conversion Across Root Pages -->
-
-<!-- Issue #4414: Audit Lighthouse Target HTML Pages -->
-
-<!-- Issue #4425: HTML Integrity Check Documentation Markers -->
