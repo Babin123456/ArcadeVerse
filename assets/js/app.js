@@ -1209,72 +1209,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Update Stats & 60 FPS Animated Count-Up Engine (#1057)
-  function animateCountUp(el, targetVal, durationMs = 1200) {
-    if (!el || typeof targetVal !== "number") return;
-    const isReduced = typeof window !== "undefined" && (
-      (window.ArcadeVerseA11y && typeof window.ArcadeVerseA11y.isReducedMotion === "function" && window.ArcadeVerseA11y.isReducedMotion()) ||
-      (window.A11yEngine && window.A11yEngine.prefs && window.A11yEngine.prefs.reducedMotion) ||
-      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    );
-
-    if (isReduced) {
-      el.textContent = targetVal;
-      return;
-    }
-
-    const startTime = performance.now();
-    const startVal = 0;
-
-    function step(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / durationMs);
-      // easeOutExpo: progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress)
-      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const current = Math.floor(startVal + (targetVal - startVal) * ease);
-      el.textContent = current;
-
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      } else {
-        el.textContent = targetVal;
-      }
-    }
-
-    requestAnimationFrame(step);
+  // Publish only final registry totals, including an empty catalog.
+  if (totalGamesCount && typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
+    totalGamesCount.textContent = String(GAMES_REGISTRY.length);
   }
-
-  function hydrateStatsTelemetry() {
-    try {
-      const gCount = (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) ? GAMES_REGISTRY.length : 0;
-      const cCount = (typeof CONTRIBUTORS_REGISTRY !== "undefined" && Array.isArray(CONTRIBUTORS_REGISTRY)) ? CONTRIBUTORS_REGISTRY.length : 0;
-      if (gCount <= 0 && cCount <= 0) return;
-
-      const statsContainer = document.querySelector(".quick-stats");
-      if (statsContainer && "IntersectionObserver" in window) {
-        let hasAnimated = false;
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && !hasAnimated) {
-              hasAnimated = true;
-              if (totalGamesCount && gCount > 0) animateCountUp(totalGamesCount, gCount);
-              if (totalContributorsCount && cCount > 0) animateCountUp(totalContributorsCount, cCount);
-              observer.disconnect();
-            }
-          });
-        }, { threshold: 0.2 });
-        observer.observe(statsContainer);
-      } else {
-        if (totalGamesCount && gCount > 0) totalGamesCount.textContent = gCount;
-        if (totalContributorsCount && cCount > 0) totalContributorsCount.textContent = cCount;
-      }
-    } catch (_) {
-      if (totalGamesCount) totalGamesCount.textContent = "—";
-      if (totalContributorsCount) totalContributorsCount.textContent = "—";
-    }
+  if (totalContributorsCount && typeof CONTRIBUTORS_REGISTRY !== "undefined" && Array.isArray(CONTRIBUTORS_REGISTRY)) {
+    totalContributorsCount.textContent = String(CONTRIBUTORS_REGISTRY.length);
   }
-
-  hydrateStatsTelemetry();
   updateFavoritesBadge();
 
   // Interactive Telemetry Popover / Micro-Drawer (#1057)

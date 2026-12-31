@@ -47,6 +47,122 @@
     ctx.restore();
   }
 
+  // Standings are supplied by the leaderboard before search or sorting.
+  function drawStanding(ctx, data) {
+    const rank = data.placement;
+    const [paper, ink, accent, title, numeral] = [
+      ['#f7f6ef', '#202540', '#4945a1', 'Certificate of Contribution', ''],
+      ['#101b32', '#fff5da', '#efc778', 'Grand Champion', 'I'],
+      ['#e7f2fa', '#122f4c', '#376582', 'Second Place', 'II'],
+      ['#fff1da', '#462820', '#984627', 'Third Place', 'III']
+    ][rank <= 3 ? rank : 0];
+
+    ctx.save();
+    ctx.fillStyle = paper;
+    ctx.fillRect(0, 0, 1200, 750);
+    ctx.strokeStyle = accent;
+    ctx.fillStyle = accent;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    function label(value, x, y, size, color = ink, serif = false, width = 990) {
+      const family = serif ? 'Georgia, serif' : 'Arial, sans-serif';
+      ctx.font = 'bold ' + size + 'px ' + family;
+      const measured = ctx.measureText(value).width;
+      if (measured > width) ctx.font = 'bold ' + Math.max(24, size * width / measured) + 'px ' + family;
+      ctx.fillStyle = color;
+      ctx.fillText(value, x, y, width);
+    }
+
+    function line(points, weight = 2) {
+      ctx.beginPath();
+      points.forEach(([x, y]) => ctx.lineTo(x, y));
+      ctx.lineWidth = weight;
+      ctx.stroke();
+    }
+
+    function circle(x, y, radius) {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.lineWidth = 2;
+    ctx.strokeRect(26, 26, 1148, 698);
+    for (const x of [0, 1200]) {
+      for (const y of [0, 750]) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(x ? -1 : 1, y ? -1 : 1);
+        if (rank === 1) {
+          for (let i = 0; i < 6; i++) circle(26, 26, 51 + i * 8);
+          line([[42, 214], [42, 42], [214, 42]], 4);
+        } else if (rank === 2) {
+          for (let i = 0; i < 4; i++) {
+            const d = 41 + 11 * i;
+            line([[d, 255], [d, 158], [158, d], [255, d]]);
+          }
+        } else if (rank === 3) {
+          for (let i = 0; i < 7; i++) {
+            ctx.rotate(Math.PI / 16);
+            ctx.beginPath();
+            ctx.ellipse(95, 0, 65, 8, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else {
+          ctx.fillRect(26, 26, 86, 9);
+          ctx.fillRect(26, 26, 9, 86);
+        }
+        ctx.restore();
+      }
+    }
+
+    label('ARCADEVERSE    /    NSOC 2026', 600, 83, 19, accent);
+    if (rank === 1) {
+      circle(600, 186, 55);
+      circle(600, 186, 61);
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.translate(600, 186);
+        ctx.scale(side, 1);
+        for (let i = 0; i < 10; i++) {
+          ctx.rotate(0.21);
+          ctx.beginPath();
+          ctx.ellipse(0, 82, 13, 5, -0.65, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    } else if (rank === 2) {
+      for (const d of [57, 66]) {
+        line([[600, 186-d], [600+d, 186], [600, 186+d], [600-d, 186], [600, 186-d]]);
+      }
+      for (const y of [178, 186, 194]) {
+        line([[408, y], [515, y]]);
+        line([[685, y], [792, y]]);
+      }
+    } else if (rank === 3) {
+      line([[552, 127], [648, 127], [648, 220], [600, 251], [552, 220], [552, 127]], 4);
+      line([[564, 139], [636, 139]], 3);
+    } else {
+      line([[420, 182], [780, 182]]);
+      label('HALL OF FAME', 600, 152, 24);
+    }
+    if (numeral) label(numeral, 600, 188, 46, accent, true);
+    label(title, 600, rank <= 3 ? 312 : 260, 59, accent, true);
+    label('PRESENTED TO', 600, 382, 17);
+    label(data.playerName, 600, 452, 72, ink, true);
+    label('@' + data.handle.replace(/^@/, ''), 600, 516, 24, accent);
+    line([[115, 575], [1085, 575]], 1);
+    label('RANK', 260, 614, 16, accent);
+    label('STANDING', 600, 614, 16, accent);
+    label('DATE ISSUED', 940, 614, 16, accent);
+    label('#' + rank, 260, 658, 32);
+    label(data.score, 600, 658, 30, ink, false, 310);
+    label(data.issueDate, 940, 658, 28);
+    ctx.restore();
+  }
+
   const TrophyCardEngine = {
     canvas: null,
     ctx: null,
@@ -85,6 +201,11 @@
 
       // Reset
       ctx.clearRect(0, 0, W, H);
+
+      if (Number.isSafeInteger(data.placement) && data.placement > 0) {
+        drawStanding(ctx, { ...data, playerName, handle, score });
+        return this.canvas.toDataURL('image/png');
+      }
 
       // Resolve Direct CORS-Enabled Avatar URL for any verified contributor
       let resolvedAvatar = avatarUrl;
@@ -555,8 +676,8 @@
       return this.canvas.toDataURL('image/png');
     },
 
-    async downloadCard(data) {
-      const dataUrl = await this.generateCard(data);
+    async downloadCard(data, preview) {
+      const dataUrl = preview || await this.generateCard(data);
       const link = document.createElement('a');
       const filename = (data.playerName || 'contributor').toLowerCase().replace(/\s+/g, '_');
       link.download = `ArcadeVerse_Certificate_${filename}.png`;
@@ -578,7 +699,11 @@
           const avatarUrl = trigger.dataset.avatar || '';
           const rank = trigger.dataset.rank || 'Verified Contributor';
           const badge = trigger.dataset.badge || 'NSOC 2026';
-          this.showModal({ gameTitle: game, score, playerName: player, handle, avatarUrl, rank, badge }, trigger);
+          const placement = Number(trigger.dataset.placement);
+          const issueDate = new Date().toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'short', year: 'numeric'
+          });
+          this.showModal({ placement, issueDate, gameTitle: game, score, playerName: player, handle, avatarUrl, rank, badge }, trigger);
         }
       });
     },
@@ -726,6 +851,9 @@
       const dataUrl = await this.generateCard(data);
 
       if (img) {
+        if (data.placement) {
+          img.alt = data.playerName + ', rank #' + data.placement + ', ' + data.score + ', issued ' + data.issueDate;
+        }
         img.src = dataUrl;
         img.style.display = 'block';
       }
@@ -745,7 +873,7 @@
           const originalText = btnDownload.textContent;
           btnDownload.textContent = 'Downloading...';
           try {
-            await this.downloadCard(data);
+            await this.downloadCard(data, dataUrl);
             btnDownload.textContent = 'Certificate Downloaded!';
             setTimeout(() => {
               btnDownload.textContent = originalText;
@@ -814,7 +942,7 @@
             }, 2000);
           } catch (_) {
             try {
-              await this.downloadCard(data);
+              await this.downloadCard(data, dataUrl);
               btnCopy.textContent = 'Downloaded (Clipboard Blocked)';
             } catch (e) {
               btnCopy.textContent = originalText;

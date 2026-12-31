@@ -958,7 +958,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="podium-actions-row">
-          <button type="button" class="podium-trophy-btn" data-action="open-trophy-card" data-player="${escapeAttr(item.name || item.login)}" data-handle="${escapeAttr(item.login)}" data-avatar="${escapeAttr(item.avatar_url || '')}" data-score="${score} PTS" data-game="NSOC 2026 Hall of Fame" data-rank="${escapeAttr(slot.badgeLabel)}" data-badge="NSOC 2026" title="Generate Verified Achievement Certificate">
+          <button type="button" class="podium-trophy-btn" data-action="open-trophy-card" data-player="${escapeAttr(item.name || item.login)}" data-handle="${escapeAttr(item.login)}" data-avatar="${escapeAttr(item.avatar_url || '')}" data-score="${score} PTS" data-game="NSOC 2026 Hall of Fame" data-placement="${slot.rank}" data-rank="${escapeAttr(slot.badgeLabel)}" data-badge="NSOC 2026" title="Generate Verified Achievement Certificate">
             <i data-lucide="award"></i> Trophy Certificate
           </button>
           <button type="button" class="podium-share-btn" data-action="share-standing" data-name="${escapeAttr(item.name)}" data-handle="${escapeAttr(item.login)}" data-rank="${slot.rank}" data-score="${score}" title="Share Contributor Standing">
@@ -1338,7 +1338,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <a href="https://github.com/DebasmitaBose0/ArcadeVerse/pulls?q=author%3A${escapeAttr(item.login)}" target="_blank" rel="noopener noreferrer" class="activity-link-btn" title="View Pull Requests by @${escapeAttr(item.login)}">
               <i data-lucide="git-pull-request"></i> PRs
             </a>
-            <button type="button" class="activity-link-btn table-trophy-btn" data-action="open-trophy-card" data-player="${escapeAttr(item.name || item.login)}" data-handle="${escapeAttr(item.login)}" data-avatar="${escapeAttr(item.avatar_url || '')}" data-score="${score} PTS" data-game="Contributor Milestone" data-rank="#${rank} Contributor" data-badge="NSOC 2026" title="Generate Verified Achievement Certificate">
+            <button type="button" class="activity-link-btn table-trophy-btn" data-action="open-trophy-card" data-player="${escapeAttr(item.name || item.login)}" data-handle="${escapeAttr(item.login)}" data-avatar="${escapeAttr(item.avatar_url || '')}" data-score="${score} PTS" data-game="Contributor Milestone" data-placement="${rank}" data-rank="#${rank} Contributor" data-badge="NSOC 2026" title="Generate Verified Achievement Certificate">
               <i data-lucide="award"></i> Certificate
             </button>
           </div>
