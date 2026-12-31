@@ -2,7 +2,7 @@
   "title": "Railing Step Exchange",
   "category": "puzzle",
   "lucideIcon": "layers",
-  "description": "> Swap positions with a passing visitor only when both stand next to a railing latch.",
+  "description": "Swap positions with a passing visitor only when both stand next to a railing latch.",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",

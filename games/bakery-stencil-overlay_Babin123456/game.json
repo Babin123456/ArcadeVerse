@@ -2,7 +2,7 @@
   "title": "Bakery Stencil Overlay",
   "category": "puzzle",
   "lucideIcon": "layers",
-  "description": "> Rotate and stack translucent stencil plates so only the target glyph silhouette remains unblocked.",
+  "description": "Rotate and stack translucent stencil plates so only the target glyph silhouette remains unblocked.",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",

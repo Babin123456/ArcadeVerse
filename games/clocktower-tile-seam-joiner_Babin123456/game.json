@@ -2,7 +2,7 @@
   "title": "Clocktower Tile Seam Joiner",
   "category": "puzzle",
   "lucideIcon": "layers",
-  "description": "> Swap ceramic border tiles so every adjacent seam joins matching color channels across the board.",
+  "description": "Swap ceramic border tiles so every adjacent seam joins matching color channels across the board.",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",

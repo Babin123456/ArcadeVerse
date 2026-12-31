@@ -2,7 +2,7 @@
   "title": "Window Crate Routes",
   "category": "puzzle",
   "lucideIcon": "layers",
-  "description": "> Push crates one square at a time while open window paths change by cycle phase.",
+  "description": "Push crates one square at a time while open window paths change by cycle phase.",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",

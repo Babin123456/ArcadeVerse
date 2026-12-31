@@ -1,4 +1,5 @@
 {
+  "github": "Babin123456",
   "id": "prism-echo-breaker_Babin123456",
   "title": "Prism Echo Breaker",
   "description": "Aim a bouncing photon beam through rotating triangular prisms to shatter matching-color crystal nodes before the harmonic decay timer hits zero. Each reflection shifts the beam's wavelength one step (Cyan → Amber → Magenta), rewarding multi-bounce trick shots with combo multipliers.",

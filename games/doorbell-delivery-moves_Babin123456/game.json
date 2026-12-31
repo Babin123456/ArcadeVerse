@@ -2,7 +2,7 @@
   "title": "Doorbell Delivery Moves",
   "category": "puzzle",
   "lucideIcon": "layers",
-  "description": "> Deliver packets with a short move budget while last-delivered doors briefly block neighboring paths.",
+  "description": "Deliver packets with a short move budget while last-delivered doors briefly block neighboring paths.",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",

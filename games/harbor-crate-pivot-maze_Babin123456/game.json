@@ -2,7 +2,7 @@
   "title": "Harbor Crate Pivot Maze",
   "category": "puzzle",
   "lucideIcon": "layers",
-  "description": "> Rotate linked L-shaped crates around anchor pegs to open a clear path to the loading dock.",
+  "description": "Rotate linked L-shaped crates around anchor pegs to open a clear path to the loading dock.",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",

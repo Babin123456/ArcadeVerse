@@ -2,7 +2,7 @@
   "title": "Measure Tape Turnwalk",
   "category": "puzzle",
   "lucideIcon": "layers",
-  "description": "> Move a rolling tape across tiles with exact step limits that renew only at splice markers.",
+  "description": "Move a rolling tape across tiles with exact step limits that renew only at splice markers.",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",

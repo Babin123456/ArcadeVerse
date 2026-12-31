@@ -2,7 +2,7 @@
   "title": "Candle Cart Intervals",
   "category": "puzzle",
   "lucideIcon": "layers",
-  "description": "> Stop moving carts at lamps with limited dwell time and handle one cart per turn.",
+  "description": "Stop moving carts at lamps with limited dwell time and handle one cart per turn.",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",

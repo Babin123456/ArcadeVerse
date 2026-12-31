@@ -1,4 +1,5 @@
 {
+  "github": "Babin123456",
   "id": "fogbank-cargo-drone_Babin123456",
   "title": "Fogbank Cargo Drone",
   "description": "Guide a tethered quadrotor through narrow harbor cranes using sonar pulse outlines.",

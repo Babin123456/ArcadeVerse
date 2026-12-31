@@ -2,7 +2,7 @@
   "title": "Bell Shelf Obstacles",
   "category": "puzzle",
   "lucideIcon": "layers",
-  "description": "> Step around temporary bell placements that ring and disappear after a fixed turn count.",
+  "description": "Step around temporary bell placements that ring and disappear after a fixed turn count.",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",

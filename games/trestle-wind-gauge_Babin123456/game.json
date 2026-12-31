@@ -1,4 +1,5 @@
 {
+  "github": "Babin123456",
   "id": "trestle-wind-gauge_Babin123456",
   "title": "Trestle Wind Gauge",
   "description": "Monitor ridge anemometers and halt crossing freights whenever peak gusts exceed limits.",

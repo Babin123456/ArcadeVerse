@@ -2,7 +2,7 @@
   "title": "Cartography Sluice Schedule",
   "category": "puzzle",
   "lucideIcon": "layers",
-  "description": "> Open and close timed water sluice valves so every basin fills to its marked notch without overflowing.",
+  "description": "Open and close timed water sluice valves so every basin fills to its marked notch without overflowing.",
   "author": "Babin Bid",
   "github": "Babin123456",
   "role": "Arcade Developer",
