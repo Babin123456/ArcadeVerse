@@ -373,6 +373,32 @@
   color: var(--text-secondary, #cbd5e1);
   line-height: 1.65;
   font-size: 0.92rem;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.faq-item[open] .faq-answer {
+  animation: faqReveal 0.24s ease;
+}
+
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.28s ease, content-visibility 0.28s ease allow-discrete;
+}
+
+.faq-item[open]::details-content {
+  block-size: auto;
 }
 
 [data-theme="light"] .faq-answer,

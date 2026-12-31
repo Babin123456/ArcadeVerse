@@ -163,6 +163,18 @@
       });
     }
 
+    // Smooth single-open accordion behavior
+    items.forEach((item) => {
+      item.addEventListener("toggle", () => {
+        if (!item.open) return;
+        items.forEach((other) => {
+          if (other !== item && other.open) {
+            other.open = false;
+          }
+        });
+      });
+    });
+
     // Copyable anchor links on each question
     document.querySelectorAll(".faq-anchor-btn").forEach((btn) => {
       btn.addEventListener("click", async (e) => {
