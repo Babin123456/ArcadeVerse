@@ -157,7 +157,7 @@
 
       <section class="docs-section" id="introduction">
         <span class="docs-section-tag">3.1 / Introduction</span>
-        <h2>Introduction</h2>
+        <h2 class="av-section-heading"><i data-lucide="info" aria-hidden="true"></i><span>Introduction</span></h2>
         <p>
           ArcadeVerse is a browser-based community arcade station hosting isolated HTML5 Canvas and DOM games with no build step, no framework lock-in, and zero required user authentication. Every game runs inside a clean modal iframe player launched from the homepage catalog.
         </p>
@@ -170,7 +170,7 @@
 
       <section class="docs-section" id="getting-started">
         <span class="docs-section-tag">3.2 / Getting Started</span>
-        <h2>Getting Started Locally</h2>
+        <h2 class="av-section-heading"><i data-lucide="rocket" aria-hidden="true"></i><span>Getting Started Locally</span></h2>
         <p>You need <strong>Git</strong>, a modern browser (Chrome, Edge, Firefox, or Safari), and optionally <strong>Node.js 18+</strong> for running validation and registry scripts.</p>
         <div class="docs-code-block">
           <div class="docs-code-header"><span>bash / powershell</span><button type="button" class="docs-copy-btn">Copy</button></div>
@@ -198,7 +198,7 @@ git fetch upstream main</code></pre>
 
       <section class="docs-section" id="repository-structure">
         <span class="docs-section-tag">3.3 / Repository Structure</span>
-        <h2>Repository Structure</h2>
+        <h2 class="av-section-heading"><i data-lucide="folder-tree" aria-hidden="true"></i><span>Repository Structure</span></h2>
         <div class="docs-code-block">
           <div class="docs-code-header"><span>tree</span><button type="button" class="docs-copy-btn">Copy</button></div>
           <pre><code>ArcadeVerse/
@@ -233,7 +233,7 @@ git fetch upstream main</code></pre>
 
       <section class="docs-section" id="how-it-works">
         <span class="docs-section-tag">3.4 / How the Application Works</span>
-        <h2>How the Application Works</h2>
+        <h2 class="av-section-heading"><i data-lucide="workflow" aria-hidden="true"></i><span>How the Application Works</span></h2>
         <ol class="docs-list">
           <li><strong>Pre-paint theme init:</strong> A tiny inline script in <code>&lt;head&gt;</code> reads <code>localStorage</code> and applies <code>data-theme</code> immediately, defaulting to <code>"dark"</code>.</li>
           <li><strong>Registry &amp; catalog render:</strong> <code>index.html</code> loads <code>assets/js/games-registry.js</code> and renders cards via <code>assets/js/virtual-grid.js</code> and <code>assets/js/app.js</code>.</li>
@@ -246,7 +246,7 @@ git fetch upstream main</code></pre>
 
       <section class="docs-section" id="game-workflow">
         <span class="docs-section-tag">3.5 / Game Contribution Workflow</span>
-        <h2>Game Contribution Workflow</h2>
+        <h2 class="av-section-heading"><i data-lucide="gamepad-2" aria-hidden="true"></i><span>Game Contribution Workflow</span></h2>
         <p>Create every new game inside an isolated directory: <code>games/&lt;game-slug&gt;_&lt;github-handle&gt;/</code> with 4 files: <code>index.html</code>, <code>style.css</code>, <code>game.js</code>, and <code>game.json</code>.</p>
         <h3>Verified <code>game.json</code> Schema (<code>schemas/game.schema.json</code>)</h3>
         <div class="docs-code-block">
@@ -274,7 +274,7 @@ git fetch upstream main</code></pre>
 
       <section class="docs-section" id="feature-workflow">
         <span class="docs-section-tag">3.6 / Feature Contribution Workflow</span>
-        <h2>Feature Contribution Workflow</h2>
+        <h2 class="av-section-heading"><i data-lucide="puzzle" aria-hidden="true"></i><span>Feature Contribution Workflow</span></h2>
         <p>Platform features enhance ArcadeVerse itself (UI helpers, accessibility tools, themes) rather than adding a playable game. Place isolated features inside <code>features/&lt;feature-slug&gt;_&lt;github-handle&gt;/</code> with <code>feature.json</code>, <code>feature.js</code>, and optional <code>feature.css</code>.</p>
         <ul class="docs-list">
           <li>Scope all CSS selectors to your feature's class prefix to prevent global collisions.</li>
@@ -285,13 +285,13 @@ git fetch upstream main</code></pre>
 
       <section class="docs-section" id="core-contributions">
         <span class="docs-section-tag">3.7 / Core Application Contributions</span>
-        <h2>Core Application Contributions</h2>
+        <h2 class="av-section-heading"><i data-lucide="layers" aria-hidden="true"></i><span>Core Application Contributions</span></h2>
         <p>Bug fixes, theme fixes, accessibility upgrades, and navigation improvements belong directly in the relevant shared files (<code>index.html</code>, <code>docs.html</code>, <code>assets/css/</code>, <code>assets/js/</code>). Never try to resolve a platform-wide bug by adding an unrelated standalone game.</p>
       </section>
 
       <section class="docs-section" id="registry-automation">
         <span class="docs-section-tag">3.8 / Registry Generation &amp; Automation</span>
-        <h2>Registry Generation &amp; Automation</h2>
+        <h2 class="av-section-heading"><i data-lucide="database" aria-hidden="true"></i><span>Registry Generation &amp; Automation</span></h2>
         <p><code>assets/js/games-registry.js</code> is generated automatically by <code>scripts/build-registry.js</code> (using optional overrides from <code>scripts/contributor-overrides.json</code>) and kept up to date by <code>.github/workflows/build-registry.yml</code>.</p>
         <div class="docs-code-block">
           <div class="docs-code-header"><span>bash / powershell</span><button type="button" class="docs-copy-btn">Copy</button></div>
@@ -302,7 +302,7 @@ node scripts/build-registry.js --check</code></pre>
 
       <section class="docs-section" id="git-workflow">
         <span class="docs-section-tag">3.9 / Git &amp; GitHub Workflow</span>
-        <h2>Git &amp; GitHub Workflow</h2>
+        <h2 class="av-section-heading"><i data-lucide="git-branch" aria-hidden="true"></i><span>Git &amp; GitHub Workflow</span></h2>
         <div class="docs-code-block">
           <div class="docs-code-header"><span>bash / powershell</span><button type="button" class="docs-copy-btn">Copy</button></div>
           <pre><code>git fetch upstream main
@@ -316,7 +316,7 @@ git push origin feat/my-change</code></pre>
 
       <section class="docs-section" id="validation-testing">
         <span class="docs-section-tag">3.10 / Validation &amp; Testing</span>
-        <h2>Validation &amp; Testing</h2>
+        <h2 class="av-section-heading"><i data-lucide="flask-conical" aria-hidden="true"></i><span>Validation &amp; Testing</span></h2>
         <div class="docs-code-block">
           <div class="docs-code-header"><span>bash / powershell</span><button type="button" class="docs-copy-btn">Copy</button></div>
           <pre><code>node scripts/validate-games.js
@@ -333,7 +333,7 @@ npm test</code></pre>
 
       <section class="docs-section" id="pr-guidelines">
         <span class="docs-section-tag">3.11 / Pull Request Guidelines</span>
-        <h2>Pull Request Guidelines</h2>
+        <h2 class="av-section-heading"><i data-lucide="git-pull-request" aria-hidden="true"></i><span>Pull Request Guidelines</span></h2>
         <ul class="docs-list">
           <li>Use a clear title such as <code>[NSoC_2026] Add &lt;Game or Feature Name&gt;</code>.</li>
           <li>Include <code>Closes #&lt;issue-number&gt;</code> in the PR description so GitHub links and closes the issue on merge.</li>
@@ -343,7 +343,7 @@ npm test</code></pre>
 
       <section class="docs-section" id="nsoc-guidelines">
         <span class="docs-section-tag">3.12 / NSoC 2026 Guidelines</span>
-        <h2>NSoC 2026 Contribution Guidelines</h2>
+        <h2 class="av-section-heading"><i data-lucide="award" aria-hidden="true"></i><span>NSoC 2026 Contribution Guidelines</span></h2>
         <ul class="docs-list">
           <li>Wait to be assigned to an issue before opening a PR to prevent duplicate work.</li>
           <li>PRs carry <code>nsoc26</code> plus the matching difficulty label (<code>level1</code>, <code>level2</code>, or <code>level3</code>) from the linked issue.</li>
@@ -353,7 +353,7 @@ npm test</code></pre>
 
       <section class="docs-section" id="user-guide">
         <span class="docs-section-tag">3.13 / Application User Guide</span>
-        <h2>Application User Guide</h2>
+        <h2 class="av-section-heading"><i data-lucide="book-open-check" aria-hidden="true"></i><span>Application User Guide</span></h2>
         <p>ArcadeVerse requires <strong>no login or account</strong>. All preferences and individual game high scores are stored locally in your browser's <code>localStorage</code>.</p>
         <ul class="docs-list">
           <li><strong>Browse &amp; Filter:</strong> Search games by keyword, filter by category, duration, or control scheme, and mark favorites.</li>
@@ -365,7 +365,7 @@ npm test</code></pre>
 
       <section class="docs-section" id="themes-accessibility">
         <span class="docs-section-tag">3.14 / Theme &amp; Accessibility Guide</span>
-        <h2>Theme &amp; Accessibility Guide</h2>
+        <h2 class="av-section-heading"><i data-lucide="accessibility" aria-hidden="true"></i><span>Theme &amp; Accessibility Guide</span></h2>
         <p>ArcadeVerse defaults to <strong>Dark mode</strong> (<code>data-theme="dark"</code>) and persists selections in <code>localStorage</code> across all pages using <code>arcadeverse-theme</code>, <code>arcadeverse_theme</code>, and <code>arcadeverse_theme_mode</code>.</p>
         <ul class="docs-list">
           <li><strong>Available Themes:</strong> Dark, Light, Solarized Dark, Solarized Light, Vector Green, Synthwave Outrun, Game Boy DMG, and Amber Terminal.</li>
@@ -376,7 +376,7 @@ npm test</code></pre>
 
       <section class="docs-section" id="troubleshooting">
         <span class="docs-section-tag">3.15 / Troubleshooting</span>
-        <h2>Troubleshooting</h2>
+        <h2 class="av-section-heading"><i data-lucide="wrench" aria-hidden="true"></i><span>Troubleshooting</span></h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead><tr><th>Issue</th><th>Likely Cause</th><th>Fix</th></tr></thead>
@@ -393,7 +393,7 @@ npm test</code></pre>
 
       <section class="docs-section" id="faq">
         <span class="docs-section-tag">3.16 / Frequently Asked Questions</span>
-        <h2>Quick FAQ</h2>
+        <h2 class="av-section-heading"><i data-lucide="help-circle" aria-hidden="true"></i><span>Quick FAQ</span></h2>
         <ul class="docs-list">
           <li><strong>Do I need npm install to run the site?</strong> No—the site runs as pure static HTML/CSS/JS.</li>
           <li><strong>Should I edit <code>games-registry.js</code> manually?</strong> No—let <code>scripts/build-registry.js</code> or the GitHub Actions workflow update it.</li>
@@ -403,7 +403,7 @@ npm test</code></pre>
 
       <section class="docs-section" id="resources">
         <span class="docs-section-tag">3.17 / Resources &amp; Community</span>
-        <h2>Resources &amp; Community</h2>
+        <h2 class="av-section-heading"><i data-lucide="users" aria-hidden="true"></i><span>Resources &amp; Community</span></h2>
         <ul class="docs-list docs-resource-list">
           <li><a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer"><i data-lucide="github" aria-hidden="true"></i> GitHub Repository</a></li>
           <li><a href="https://github.com/DebasmitaBose0/ArcadeVerse/issues" target="_blank" rel="noopener noreferrer"><i data-lucide="circle-dot" aria-hidden="true"></i> Open Issues</a></li>
