@@ -83,9 +83,9 @@
   min-height: 46px;
   padding: 0.65rem 2.6rem 0.65rem 2.6rem;
   border-radius: 12px;
-  border: 1px solid var(--border-medium, rgba(148, 163, 184, 0.3));
-  background: var(--bg-primary, #0b0f19);
-  color: var(--text-primary, #f8fafc);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-main);
+  color: var(--text-primary);
   font-size: 0.95rem;
 }
 
@@ -141,8 +141,8 @@
   padding: 0.45rem 0.9rem;
   border-radius: 9px;
   border: 1px solid var(--border-medium, rgba(148, 163, 184, 0.28));
-  background: var(--bg-primary, #0b0f19);
-  color: var(--text-primary, #f8fafc);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
   font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;
@@ -151,13 +151,14 @@
 }
 
 .faq-btn:hover {
-  border-color: var(--accent-primary, #38bdf8);
+  border-color: var(--accent-primary);
+  background: var(--bg-card-hover);
 }
 
 .faq-btn-primary {
-  background: var(--accent-primary, #38bdf8);
-  color: #020617;
-  border-color: var(--accent-primary, #38bdf8);
+  background: var(--action-bg, var(--accent-primary));
+  color: var(--action-text, #ffffff);
+  border-color: var(--action-bg, var(--accent-primary));
 }
 
 .faq-btn:focus-visible,
@@ -287,10 +288,10 @@
 }
 
 .faq-item {
-  border: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.2));
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   margin-bottom: 0.65rem;
-  background: var(--bg-primary, #0b0f19);
+  background: var(--bg-main);
   scroll-margin-top: 5.5rem;
   overflow: hidden;
 }
@@ -415,8 +416,9 @@
   margin: 0.55rem 0 0.7rem;
   padding: 0.75rem 0.9rem;
   border-radius: 8px;
-  background: #070b14;
-  color: #e2e8f0;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
   overflow-x: auto;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   font-size: 0.82rem;
