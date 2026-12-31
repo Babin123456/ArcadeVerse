@@ -32,25 +32,31 @@
 <body>
   <a href="#docs-main-content" class="docs-skip-link">Skip to documentation content</a>
 
-  <nav class="navbar" id="navbar" aria-label="Main Navigation">
+  <!-- Header / Navigation -->
+  <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-logo" aria-label="ArcadeVerse Home">
+      <a href="index.html" class="logo" aria-label="ArcadeVerse Home">
+        <img src="assets/public/brand-logo.webp" alt="ArcadeVerse Logo" class="brand-logo-img" width="34" height="34">
         <span class="logo-text">Arcade<span class="gradient-accent">Verse</span></span>
+        <span class="nsoc-tag">NSOC '26</span>
       </a>
-      <div class="nav-links">
-        <a href="index.html" class="nav-item">Home</a>
-        <a href="index.html#games" class="nav-item">Games</a>
-        <a href="leaderboard.html" class="nav-item">Leaderboard</a>
-        <a href="docs.html" class="nav-item active" aria-current="page">Docs</a>
-        <a href="faqs.html" class="nav-item">FAQs</a>
-      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-item"><i data-lucide="gamepad-2"></i> Explore Games</a>
+        <a href="leaderboard.html" class="nav-item"><i data-lucide="trophy"></i> Hall of Fame</a>
+        <a href="docs.html" class="nav-item active" aria-current="page"><i data-lucide="file-code-2"></i> Documentation</a>
+        <a href="faqs.html" class="nav-item"><i data-lucide="help-circle"></i> FAQs</a>
+        <a href="https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/CONTRIBUTING.md" target="_blank"
+          rel="noopener noreferrer" class="nav-item"><i data-lucide="book-open"></i> Contributor Guide</a>
+      </nav>
+
       <div class="nav-actions">
         <button class="btn-icon theme-toggle-btn" id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
           <span class="theme-icon-wrap"><i data-lucide="sun"></i></span>
         </button>
       </div>
     </div>
-  </nav>
+  </header>
 
   <div class="docs-mobile-bar">
     <button type="button" class="docs-mobile-menu-btn" id="docs-mobile-menu-btn" aria-expanded="false" aria-controls="docs-sidebar">
