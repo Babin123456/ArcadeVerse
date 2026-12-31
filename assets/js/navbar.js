@@ -85,6 +85,7 @@
         localStorage.setItem(THEME_ALT_KEY, mode);
         localStorage.setItem("arcadeverse-theme", mode);
         localStorage.setItem(THEME_MANUAL_KEY, "true");
+        localStorage.setItem("av_theme_source", "navbar");
       } catch (_) {}
     }
 
@@ -116,16 +117,12 @@
   }
 
   // Re-sync theme when returning to a page via browser Back/Forward cache (bfcache)
-  window.addEventListener("pageshow", () => {
-    try {
-      const stored =
-        localStorage.getItem("arcadeverse-theme") ||
-        localStorage.getItem(THEME_KEY) ||
-        localStorage.getItem(THEME_ALT_KEY);
-      if (stored && stored.trim()) {
-        applyThemeMode(stored.trim(), false);
-      }
-    } catch (_) {}
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    const mode = getStoredTheme();
+    window.ThemeCustomizer?.switchTheme(mode, false);
+    applyThemeMode(mode, false);
+    window.ArcadeThemeStudio?.restorePreference();
   });
 
   function toggleThemeMode() {
@@ -152,7 +149,6 @@
         root.style.removeProperty(p);
       });
     }
-    try { localStorage.removeItem("arcadeverse_theme_studio_v1"); } catch (_) {}
     applyThemeMode(next, true);
   }
 
@@ -228,7 +224,7 @@
   window.ArcadeTheme = {
     getTheme: () => document.documentElement.getAttribute("data-theme") || getStoredTheme(),
     toggleTheme: toggleThemeMode,
-    setTheme: (m) => applyThemeMode(m, true)
+    setTheme: (m, persist = true) => applyThemeMode(m, persist)
   };
 
   document.addEventListener("DOMContentLoaded", () => {

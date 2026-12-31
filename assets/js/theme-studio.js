@@ -484,7 +484,7 @@
    *
    * @param {object} palette Theme palette
    */
-  function applyThemeToDocument(palette) {
+  function applyThemeToDocument(palette, persist = true) {
     if (typeof document === 'undefined') return;
     const rootEl = document.documentElement;
     if (!rootEl) return;
@@ -507,32 +507,32 @@
 
     const customizer = typeof window !== 'undefined' ? window.ThemeCustomizer : null;
     if (p.id === 'synthwave_outrun') {
-      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('synthwave-outrun', true);
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('synthwave-outrun', persist);
       else rootEl.setAttribute('data-theme', 'synthwave-outrun');
     } else if (p.id === 'gameboy_dmg') {
-      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('gameboy-dmg', true);
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('gameboy-dmg', persist);
       else rootEl.setAttribute('data-theme', 'gameboy-dmg');
     } else if (p.id === 'amber_terminal') {
-      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('amber-terminal', true);
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('amber-terminal', persist);
       else rootEl.setAttribute('data-theme', 'amber-terminal');
     } else if (p.id === 'vector_green') {
-      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('vector-green', true);
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('vector-green', persist);
       else rootEl.setAttribute('data-theme', 'vector-green');
     } else if (p.id === 'solarized_cyber_light') {
-      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('solarized-light', true);
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('solarized-light', persist);
       else rootEl.setAttribute('data-theme', 'light');
     } else if (p.id === 'solarized_cyber_dark') {
-      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('solarized-dark', true);
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('solarized-dark', persist);
       else rootEl.setAttribute('data-theme', 'dark');
     } else {
       const isLight = p.id === 'daylight_accessible' || getRelativeLuminance(p.bgMain) > 0.45;
       if (customizer && typeof customizer.switchTheme === 'function') {
-        customizer.switchTheme(isLight ? 'light' : 'dark', true);
+        customizer.switchTheme(isLight ? 'light' : 'dark', persist);
       } else {
         rootEl.setAttribute('data-theme', isLight ? 'light' : 'dark');
       }
       if (typeof window !== 'undefined' && window.ArcadeTheme && typeof window.ArcadeTheme.setTheme === 'function') {
-        window.ArcadeTheme.setTheme(isLight ? 'light' : 'dark');
+        window.ArcadeTheme.setTheme(isLight ? 'light' : 'dark', persist);
       }
     }
 
@@ -653,6 +653,11 @@
     if (typeof localStorage === 'undefined') return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(palette));
+      if (typeof document !== 'undefined') {
+        const mode = document.documentElement.getAttribute('data-theme');
+        if (mode) window.ArcadeTheme?.setTheme(mode);
+      }
+      localStorage.setItem('av_theme_source', 'studio');
     } catch (_) {}
   }
 
@@ -678,7 +683,7 @@
   /**
    * Theme Studio Interactive Modal Management
    */
-  function initUI() {
+  function restorePreference() {
     if (typeof document === 'undefined') return;
 
     const isChristmasPrimary = document.documentElement &&
@@ -690,12 +695,21 @@
       const check = validateThemeAccessibility(saved);
       if (check.isValid) {
         if (!isChristmasPrimary) {
-          applyThemeToDocument(saved);
+          const source = localStorage.getItem('av_theme_source');
+          const mode = localStorage.getItem('arcadeverse-theme');
+          const legacyConflict = !source && (mode === 'dark' || mode === 'light') &&
+            (mode === 'light') !== (saved.id === 'daylight_accessible' || getRelativeLuminance(saved.bgMain) > 0.45);
+          if (source !== 'navbar' && !legacyConflict) applyThemeToDocument(saved, false);
         }
         studioState.current = Object.assign({}, saved);
       }
     }
 
+  }
+
+  function initUI() {
+    if (typeof document === 'undefined') return;
+    restorePreference();
     bindLaunchButtons();
     createStudioModalDOM();
   }
@@ -1588,6 +1602,7 @@
     exportToJson,
     importFromJson,
     applyThemeToDocument,
+    restorePreference,
     applyThemeById,
     resetDocumentTheme,
     saveThemeToStorage,

@@ -608,25 +608,12 @@
     }
 
     try {
-      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || localStorage.getItem(STORAGE_KEY_ACTIVE_THEME) || localStorage.getItem('arcadeverse_theme');
-      const rootTheme = document.documentElement.getAttribute('data-theme');
-      const savedGhosting = localStorage.getItem(STORAGE_KEY_DMG_GHOSTING);
-
-      if (savedGhosting === 'true') {
+      const savedTheme = localStorage.getItem('arcadeverse-theme') ||
+        localStorage.getItem(STORAGE_KEY_THEME) || localStorage.getItem(STORAGE_KEY_ACTIVE_THEME) ||
+        localStorage.getItem('arcadeverse_theme') || document.documentElement.getAttribute('data-theme');
+      if (savedTheme) switchTheme(savedTheme, false);
+      if (savedTheme === 'gameboy-dmg' && localStorage.getItem(STORAGE_KEY_DMG_GHOSTING) === 'true') {
         toggleGameBoyGhosting(true);
-      }
-
-      if (rootTheme === 'gameboy-dmg' || savedTheme === 'gameboy-dmg') {
-        applyGameBoyDMGTheme(false);
-      } else if (savedTheme === 'vector-green' || rootTheme === 'vector-green') {
-        applyVectorGreenTheme(false);
-      } else if (rootTheme === 'synthwave-outrun' || savedTheme === 'synthwave-outrun') {
-        applySynthwaveOutrun(false);
-      } else if (rootTheme === 'amber-terminal' || savedTheme === 'amber-terminal') {
-        applyAmberTerminal(false);
-      } else if ((rootTheme && rootTheme.startsWith('solarized-')) || (savedTheme && savedTheme.startsWith('solarized-'))) {
-        const savedMode = localStorage.getItem(STORAGE_KEY_MODE) || (savedTheme === 'solarized-light' ? 'light' : 'dark');
-        applySolarizedMode(savedMode === 'light' ? 'light' : 'dark', false);
       }
     } catch (_) {}
   }
