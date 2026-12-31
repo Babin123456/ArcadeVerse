@@ -42,3 +42,8 @@
     transition: none;
   }
 }
+
+html.a11y-reduced-motion .av-page-progress,
+html.a11y-reduced-motion .av-page-progress-bar {
+  transition: none !important;
+}
