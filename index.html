@@ -157,7 +157,8 @@
       position: relative !important;
       isolation: isolate !important;
       overflow: hidden !important;
-      min-height: clamp(460px, 72vh, 720px) !important;
+      min-height: 100vh !important;
+      min-height: 100svh !important;
       width: 100vw !important;
       max-width: none !important;
       margin-left: calc(50% - 50vw) !important;
@@ -187,7 +188,8 @@
       object-fit: cover !important;
       object-position: center center !important;
       display: block !important;
-      transform: none !important;
+      filter: blur(6px) !important;
+      transform: scale(1.05) !important;
     }
     .hero-scrim {
       position: absolute !important;
