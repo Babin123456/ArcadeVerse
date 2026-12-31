@@ -440,9 +440,25 @@
   background: rgba(239, 68, 68, 0.1);
 }
 
-.docs-callout strong {
+.docs-callout > strong:first-child {
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.docs-callout p {
+  margin: 0;
+  color: var(--text-primary, #f8fafc);
+  line-height: 1.6;
+}
+
+.docs-callout code {
+  display: inline;
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.84em;
+  white-space: nowrap;
 }
 
 /* Code Blocks */
