@@ -52,7 +52,7 @@ Run these checks locally before opening a Pull Request:
 
 ```bash
 node scripts/validate-features.js
-node --test scripts/tests/test-features-registry.js
+npm test
 node --test features/<feature-slug>_<github-username>/test.js
 node scripts/build-registry.js --check
 ```

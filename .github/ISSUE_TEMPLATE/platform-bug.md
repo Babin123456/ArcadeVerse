@@ -13,7 +13,7 @@ Describe the bug or architectural issue, where it occurs, and how to reproduce i
 List the exact files involved in the current repository layout:
 - Existing standalone features live in `features/<feature-slug>_<github>/` (`feature.js`, `feature.css`, `feature.json`, `test.js`)
 - Core hub scripts/styles live in `assets/js/`, `assets/css/`, and root `.html` pages
-- Automated regression checks live in `scripts/tests/` (do NOT create redundant numbered `scripts/tests/test-issue-*.js` scripts or manually edit `assets/js/games-registry.js`)
+- Run the catalog syntax and leaderboard checks with `npm test`. Keep feature-specific tests with their feature. Do not edit `assets/js/games-registry.js` manually.
 
 ## Acceptance Criteria
 - [ ] Root cause fixed without duplicating files outside `features/` or creating loose files in root/`scripts/`.
