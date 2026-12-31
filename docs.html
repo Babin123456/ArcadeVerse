@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="docs-viewport-html">
+<html lang="en" class="docs-viewport-html" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Developer Documentation | ArcadeVerse (NSOC '26)</title>
-  <meta name="description" content="Official developer documentation, architecture specifications, game creation standards, and contribution guide for ArcadeVerse in NSOC Winter Edition 2026.">
-  <!-- Favicon and Brand Icons -->
+  <meta name="description" content="Official ArcadeVerse documentation covering platform architecture, 4-file game specification, theme system, accessibility, keyboard shortcuts, and registry automation.">
   <link rel="icon" type="image/x-icon" href="assets/public/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/public/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/public/favicon-192x192.png">
@@ -13,1708 +12,552 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/hub-navigation.css">
   <link rel="stylesheet" href="assets/css/theme-studio.css">
   <link rel="stylesheet" href="assets/css/theme-solarized-cyber.css">
   <link rel="stylesheet" href="assets/css/theme-vector-green.css">
   <link rel="stylesheet" href="assets/css/theme-synthwave-outrun.css">
   <link rel="stylesheet" href="assets/css/theme-gameboy-dmg.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/theme-amber-terminal.css">
-  <link rel="stylesheet" href="features/crt-page-transitions_pratikadamas/feature.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
   <link rel="stylesheet" href="assets/css/sound-engine.css">
   <link rel="stylesheet" href="features/keyboard-shortcuts_Babin123456/feature.css">
-  <link rel="stylesheet" href="assets/css/network-detector.css">
-  <link rel="stylesheet" href="features/trophy-card_Babin123456/feature.css">
-  <link rel="stylesheet" href="features/arcade-wallpaper-generator_divyanshAgarwal123/feature.css">
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
-  <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
-  <style id="av-docs-layout-a11y-fix">
-    html.av-top-bar-active body {
-      padding-top: 52px;
+  <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");r.setAttribute("data-theme",(t&&t.trim())?t.trim():"dark");}catch(_){}})();</script>
+  <style>
+    .docs-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 5.5rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
     }
-    .docs-sidebar,
-    .docs-toc {
-      padding-top: 12px;
-      scroll-margin-top: 72px;
+    .docs-sidebar {
+      position: sticky;
+      top: 5.25rem;
+      background: var(--bg-surface, #131722);
+      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+      border-radius: 14px;
+      padding: 1.15rem;
+      max-height: calc(100vh - 6.5rem);
+      overflow-y: auto;
+    }
+    .docs-sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+    }
+    .docs-sidebar-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary, #94a3b8);
+    }
+    .docs-nav-group {
+      margin-bottom: 1.1rem;
+    }
+    .docs-nav-group:last-child {
+      margin-bottom: 0;
+    }
+    .docs-nav-group-title {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-primary, #38bdf8);
+      margin-bottom: 0.45rem;
+    }
+    .docs-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.25rem;
+    }
+    .docs-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text-secondary, #94a3b8);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .docs-nav-link:hover,
+    .docs-nav-link.active {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--text-primary, #f8fafc);
+    }
+    .docs-nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .docs-content {
+      display: grid;
+      gap: 1.5rem;
+      min-width: 0;
+    }
+    .docs-hero {
+      background: var(--bg-surface, #131722);
+      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .page-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 0.85rem;
     }
     [data-theme="light"] .page-hero-badge,
     [data-theme="solarized-light"] .page-hero-badge {
-      color: #0f172a !important;
-      background: #e2e8f0 !important;
-      border-color: #94a3b8 !important;
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
     }
-    @media (max-width: 768px) {
-      .docs-layout,
-      .docs-container {
-        display: flex !important;
-        flex-direction: column !important;
+    .docs-hero h1 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin: 0 0 0.65rem;
+      color: var(--text-primary, #f8fafc);
+    }
+    .docs-hero p {
+      margin: 0;
+      color: var(--text-secondary, #94a3b8);
+      line-height: 1.6;
+      max-width: 68ch;
+    }
+    .docs-section {
+      background: var(--bg-surface, #131722);
+      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+      border-radius: 16px;
+      padding: 1.75rem;
+      scroll-margin-top: 5.5rem;
+    }
+    .docs-section-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-primary, #38bdf8);
+      margin-bottom: 0.35rem;
+    }
+    .docs-section-title {
+      font-size: 1.35rem;
+      margin: 0 0 0.75rem;
+      color: var(--text-primary, #f8fafc);
+    }
+    .docs-paragraph {
+      color: var(--text-secondary, #94a3b8);
+      line-height: 1.65;
+      margin: 0 0 0.85rem;
+    }
+    .docs-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+      color: var(--text-secondary, #94a3b8);
+      line-height: 1.7;
+    }
+    .docs-list li {
+      margin-bottom: 0.35rem;
+    }
+    .docs-list strong {
+      color: var(--text-primary, #f8fafc);
+    }
+    .code-pre {
+      background: #070b14;
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      margin: 0.85rem 0 0;
+    }
+    .docs-back-row {
+      margin-bottom: 0.9rem;
+    }
+    .docs-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.16));
+      background: var(--bg-surface-elevated, #1a1f2e);
+      color: var(--text-primary, #f8fafc);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-height: 40px;
+    }
+    .docs-back-btn:hover {
+      border-color: var(--accent-primary, #38bdf8);
+    }
+    .docs-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    .docs-mini-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+      border-radius: 10px;
+      padding: 0.95rem;
+    }
+    .docs-mini-card h3 {
+      font-size: 0.95rem;
+      margin: 0 0 0.35rem;
+      color: var(--text-primary, #f8fafc);
+    }
+    .docs-mini-card p {
+      font-size: 0.84rem;
+      margin: 0;
+      color: var(--text-secondary, #94a3b8);
+      line-height: 1.5;
+    }
+    .footer-bottom-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .footer-bottom-links a svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 900px) {
+      .docs-shell {
+        grid-template-columns: 1fr;
+        padding-top: 4.5rem;
       }
-      .docs-main,
-      .docs-content {
-        order: 1 !important;
-      }
-      .docs-sidebar,
-      .docs-toc {
-        order: 2 !important;
-        position: static !important;
-        margin-top: 1rem !important;
-      }
-      .back-btn,
-      a.back-btn,
-      .page-back-btn {
-        min-height: 44px !important;
-        display: inline-flex !important;
-        align-items: center !important;
+      .docs-sidebar {
+        position: static;
+        max-height: none;
       }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/hub-navigation.css">
 </head>
-<body class="docs-viewport-body">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="cyber-grid"></div>
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
-
-  <!-- Header / Navigation -->
-  <header class="navbar" id="navbar">
+<body>
+  <nav class="navbar" id="navbar" aria-label="Main Navigation">
     <div class="nav-container">
-      <a href="index.html" class="logo" aria-label="ArcadeVerse Home">
-        <img src="assets/public/brand-logo.webp" alt="ArcadeVerse Logo" class="brand-logo-img" width="34" height="34">
+      <a href="index.html" class="nav-logo" aria-label="ArcadeVerse Home">
         <span class="logo-text">Arcade<span class="gradient-accent">Verse</span></span>
-        <span class="nsoc-tag">NSOC '26</span>
       </a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html" class="nav-item"><i data-lucide="gamepad-2"></i> Explore Games</a>
-        <a href="leaderboard.html" class="nav-item"><i data-lucide="trophy"></i> Hall of Fame</a>
-        <a href="docs.html" class="nav-item active" aria-current="page"><i data-lucide="file-code-2"></i> Documentation</a>
-        <a href="faqs.html" class="nav-item"><i data-lucide="help-circle"></i> FAQs</a>
-        <a href="https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="nav-item"><i data-lucide="book-open"></i> Contributor Guide</a>
-      </nav>
-
+      <div class="nav-links">
+        <a href="index.html" class="nav-item">Home</a>
+        <a href="index.html#games" class="nav-item">Games</a>
+        <a href="leaderboard.html" class="nav-item">Leaderboard</a>
+        <a href="docs.html" class="nav-item active" aria-current="page">Docs</a>
+        <a href="faqs.html" class="nav-item">FAQs</a>
+      </div>
       <div class="nav-actions">
-                <button class="keyboard-shortcuts-btn" id="shortcuts-trigger-btn" type="button" aria-label="View keyboard shortcuts cheatsheet (?)" title="Keyboard Shortcuts (?)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-            <path d="M6 8h.001M10 8h.001M14 8h.001M18 8h.001M8 12h.001M12 12h.001M16 12h.001M7 16h10"></path>
-          </svg>
-        </button>
-        <button class="a11y-btn-trigger" id="a11y-trigger-btn" type="button" aria-label="Open Accessibility Hub" title="Accessibility Hub">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="m4.93 4.93 4.24 4.24"></path>
-            <path d="m14.83 9.17 4.24-4.24"></path>
-            <path d="m14.83 14.83 4.24 4.24"></path>
-            <path d="m9.17 14.83-4.24 4.24"></path>
-            <circle cx="12" cy="12" r="4"></circle>
-          </svg>
-        </button>
-        <button class="theme-toggle-btn" id="theme-toggle-btn" type="button" aria-label="Toggle dark/light theme" title="Toggle dark/light theme">
+        <button class="btn-icon theme-toggle-btn" id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
           <span class="theme-icon-wrap"><i data-lucide="sun"></i></span>
         </button>
-        <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" title="View repository on GitHub">
-          <span><i data-lucide="star"></i> GitHub</span>
-        </a>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
       </div>
     </div>
+  </nav>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
-      <nav class="mobile-nav-content" aria-label="Mobile navigation">
-        <a href="index.html" class="mobile-nav-item">
-          <span class="mobile-nav-icon"><i data-lucide="gamepad-2"></i></span>
-          <span>Explore Games</span>
-        </a>
-        <a href="leaderboard.html" class="mobile-nav-item">
-          <span class="mobile-nav-icon"><i data-lucide="trophy"></i></span>
-          <span>Hall of Fame</span>
-        </a>
-        <a href="docs.html" class="mobile-nav-item active" aria-current="page">
-          <span class="mobile-nav-icon"><i data-lucide="file-code-2"></i></span>
-          <span>Documentation</span>
-        </a>
-        <a href="faqs.html" class="mobile-nav-item">
-          <span class="mobile-nav-icon"><i data-lucide="help-circle"></i></span>
-          <span>FAQs</span>
-        </a>
-        <a href="https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="mobile-nav-item">
-          <span class="mobile-nav-icon"><i data-lucide="book-open"></i></span>
-          <span>Contributor Guide</span>
-        </a>
-        <div class="mobile-nav-divider"></div>
-        <button type="button" class="mobile-nav-item theme-toggle-btn" style="width: 100%; border: none; background: transparent; cursor: pointer; text-align: left; padding: 0.75rem 1rem;">
-          <span class="mobile-nav-icon theme-icon-wrap"><i data-lucide="sun"></i></span>
-          <span>Toggle Dark / Light Theme</span>
-        </button>
-        <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer" class="mobile-github-btn">
-          <span><i data-lucide="star"></i> Star on GitHub</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main App Layout: 2-Column Dual-Pane Viewport Container -->
-  <div class="docs-viewport-container" id="main-content" tabindex="-1">
-    <!-- PANE 1: Fixed, Independently Scrollable Left Navigation Sidebar -->
-    <aside class="docs-sidebar" aria-label="Documentation Navigation">
+  <main class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation Table of Contents">
       <div class="docs-sidebar-header">
         <span class="docs-sidebar-title">Table of Contents</span>
       </div>
-      <div class="docs-sidebar-search">
-        <i data-lucide="search"></i>
-        <input type="text" id="docs-search-input" placeholder="Filter topics..." aria-label="Filter documentation sections">
+
+      <div class="docs-nav-group">
+        <span class="docs-nav-group-title">1. Overview</span>
+        <ul class="docs-nav-list">
+          <li><a href="#platform-overview" class="docs-nav-link"><i data-lucide="compass"></i> Platform Overview</a></li>
+          <li><a href="#project-structure" class="docs-nav-link"><i data-lucide="folder-tree"></i> Project Structure</a></li>
+        </ul>
       </div>
 
-        <nav>
-          <div class="docs-nav-group">
-            <span class="docs-nav-group-title">1. Getting Started</span>
-            <ul class="docs-nav-list">
-              <li><a href="#overview" class="docs-nav-link active"><i data-lucide="compass"></i> Platform Overview</a></li>
-              <li><a href="#philosophy" class="docs-nav-link"><i data-lucide="zap"></i> Design Philosophy</a></li>
-            </ul>
+      <div class="docs-nav-group">
+        <span class="docs-nav-group-title">2. Building Games</span>
+        <ul class="docs-nav-list">
+          <li><a href="#game-spec" class="docs-nav-link"><i data-lucide="file-code-2"></i> 4-File Game Spec</a></li>
+          <li><a href="#game-json" class="docs-nav-link"><i data-lucide="braces"></i> game.json Schema</a></li>
+          <li><a href="#isolation" class="docs-nav-link"><i data-lucide="shield"></i> Iframe Isolation</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <span class="docs-nav-group-title">3. Tooling &amp; Automation</span>
+        <ul class="docs-nav-list">
+          <li><a href="#core-scripts" class="docs-nav-link"><i data-lucide="terminal"></i> Core Scripts</a></li>
+          <li><a href="#registry-workflow" class="docs-nav-link"><i data-lucide="git-merge"></i> Registry Automation</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <span class="docs-nav-group-title">4. Platform Subsystems</span>
+        <ul class="docs-nav-list">
+          <li><a href="#theme-system" class="docs-nav-link"><i data-lucide="palette"></i> Theme System</a></li>
+          <li><a href="#vector-green-theme" class="docs-nav-link"><i data-lucide="monitor"></i> Vector Green Theme</a></li>
+          <li><a href="#page-transitions" class="docs-nav-link"><i data-lucide="loader"></i> Smooth Page Loader</a></li>
+          <li><a href="#service-worker" class="docs-nav-link"><i data-lucide="wifi"></i> Caching &amp; sw.js</a></li>
+          <li><a href="#accessibility" class="docs-nav-link"><i data-lucide="accessibility"></i> Accessibility Hub</a></li>
+          <li><a href="#shortcuts-engine" class="docs-nav-link"><i data-lucide="keyboard"></i> Keyboard Shortcuts</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <span class="docs-nav-group-title">5. Standards</span>
+        <ul class="docs-nav-list">
+          <li><a href="#coding-standards" class="docs-nav-link"><i data-lucide="check-circle-2"></i> Coding Standards</a></li>
+          <li><a href="#asset-licensing" class="docs-nav-link"><i data-lucide="scale"></i> Asset Licensing</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="docs-content">
+      <div class="docs-back-row">
+        <a href="index.html" class="docs-back-btn"><i data-lucide="arrow-left"></i> Back to Arcade</a>
+      </div>
+
+      <header class="docs-hero">
+        <span class="page-hero-badge">Official Reference</span>
+        <h1>ArcadeVerse Documentation</h1>
+        <p>
+          Complete technical reference for the live ArcadeVerse platform—built with pure HTML5, CSS3, and Vanilla JavaScript with zero bundlers or framework overhead. Every link, path, and workflow below reflects the current repository layout.
+        </p>
+      </header>
+
+      <section class="docs-section" id="platform-overview">
+        <span class="docs-section-tag">01 / Overview</span>
+        <h2 class="docs-section-title">Platform Overview</h2>
+        <p class="docs-paragraph">
+          ArcadeVerse is a zero-build static web arcade hosted via Vercel. Games live in isolated directories under <code>games/</code> and launch inside a distraction-free modal player iframe. Platform pages share a single theme system, navigation bar, and smooth loader overlay.
+        </p>
+        <div class="docs-grid-2">
+          <div class="docs-mini-card">
+            <h3>Zero Bundlers</h3>
+            <p>Pure HTML5, CSS3, and Vanilla ES6+ JavaScript. Open and serve directly with any static server.</p>
           </div>
-
-          <div class="docs-nav-group">
-            <span class="docs-nav-group-title">2. Game Architecture</span>
-            <ul class="docs-nav-list">
-              <li><a href="#four-file-spec" class="docs-nav-link"><i data-lucide="file-code"></i> Mandatory 4-File Spec</a></li>
-              <li><a href="#game-json-schema" class="docs-nav-link"><i data-lucide="braces"></i> game.json Schema</a></li>
-              <li><a href="#isolation-rules" class="docs-nav-link"><i data-lucide="shield-check"></i> Isolation Standards</a></li>
-            </ul>
+          <div class="docs-mini-card">
+            <h3>Isolated Games</h3>
+            <p>Every game lives inside its own directory so additions never cause conflicts across the catalog.</p>
           </div>
-
-          <div class="docs-nav-group">
-            <span class="docs-nav-group-title">3. Developer Workflow</span>
-            <ul class="docs-nav-list">
-              <li><a href="#git-workflow" class="docs-nav-link"><i data-lucide="git-pull-request"></i> Git & PR Workflow</a></li>
-              <li><a href="#preflight-validator" class="docs-nav-link"><i data-lucide="check-circle-2"></i> Pre-Flight Validator CLI</a></li>
-              <li><a href="#build-registry" class="docs-nav-link"><i data-lucide="refresh-cw"></i> Registry Compilation</a></li>
-            </ul>
-          </div>
-
-          <div class="docs-nav-group">
-            <span class="docs-nav-group-title">4. Platform Subsystems</span>
-            <ul class="docs-nav-list">
-              <li><a href="#sound-engine" class="docs-nav-link"><i data-lucide="volume-2"></i> Sound Synthesizer</a></li>
-              <li><a href="#lifecycle-bridge" class="docs-nav-link"><i data-lucide="activity"></i> Lifecycle Bridge SDK</a></li>
-              <li><a href="#sdk-sandbox" class="docs-nav-link"><i data-lucide="terminal"></i> Interactive SDK Sandbox</a></li>
-              <li><a href="#a11y-hub" class="docs-nav-link"><i data-lucide="eye"></i> Accessibility Engine</a></li>
-              <li><a href="#a11y-audio-beacon" class="docs-nav-link"><i data-lucide="radio"></i> Spatial Audio Beacon</a></li>
-              <li><a href="#trophy-engine" class="docs-nav-link"><i data-lucide="award"></i> Trophy Certificate Canvas</a></li>
-              <li><a href="#shortcuts-engine" class="docs-nav-link"><i data-lucide="keyboard"></i> Keyboard Shortcuts</a></li>
-              <li><a href="#scoring-engine" class="docs-nav-link"><i data-lucide="cpu"></i> Scoring & Leaderboard</a></li>
-              <li><a href="#snapshot-studio" class="docs-nav-link"><i data-lucide="camera"></i> Retro Snapshot Studio</a></li>
-              <li><a href="#ascii-terminal-studio" class="docs-nav-link"><i data-lucide="terminal"></i> Retro ASCII / ANSI Converter</a></li>
-              <li><a href="#theme-studio" class="docs-nav-link"><i data-lucide="palette"></i> Solarized Cyber & Theme Studio</a></li>
-              <li><a href="#vector-green-theme" class="docs-nav-link"><i data-lucide="monitor"></i> Vector Green Wireframe Theme</a></li>
-              <li><a href="#slot-reel" class="docs-nav-link"><i data-lucide="dices"></i> Slot Reel Roulette Picker</a></li>
-              <li><a href="#az-jump-bar" class="docs-nav-link"><i data-lucide="arrow-down-a-z"></i> A-Z Catalog Jump Bar</a></li>
-              <li><a href="#theme-sync" class="docs-nav-link"><i data-lucide="sun-moon"></i> Theme Sync & UI Guidelines</a></li>
-              <li><a href="#bug-report-helper" class="docs-nav-link"><i data-lucide="bug"></i> Game Bug Report Diagnostic</a></li>
-              <li><a href="#card-flip-manual" class="docs-nav-link"><i data-lucide="layers"></i> 3D Flip Card &amp; Quick Manual</a></li>
-            </ul>
-          </div>
-
-          <div class="docs-nav-group">
-            <span class="docs-nav-group-title">5. Policies & Standards</span>
-            <ul class="docs-nav-list">
-              <li><a href="#code-standards" class="docs-nav-link"><i data-lucide="sliders"></i> Coding Standards</a></li>
-              <li><a href="#assets-rules" class="docs-nav-link"><i data-lucide="image"></i> Asset Licensing</a></li>
-              <li><a href="#category-badging" class="docs-nav-link"><i data-lucide="tags"></i> Dynamic Badging & Search</a></li>
-            </ul>
-          </div>
-        </nav>
-      </aside>
-
-      <!-- PANE 2: Independently Scrollable Right Content Pane -->
-      <main class="docs-content-pane" id="docs-content-pane" tabindex="-1">
-        <!-- Hero Section Header inside scrollable pane -->
-        <header class="docs-hero-panel">
-          <div class="page-hero-badge">
-            <span class="pulse-dot"></span> Architectural Reference Manual
-          </div>
-          <h1 class="page-hero-title">Developer <span class="gradient-text">Documentation</span></h1>
-          <p class="page-hero-subtitle">
-            Comprehensive guide to the ArcadeVerse platform architecture, isolated directory standards, validation tooling, in-app scoring, and client-side subsystems.
-          </p>
-          <div class="page-meta-row">
-            <span class="page-meta-item"><i data-lucide="layers"></i> Architecture 1.2.0</span>
-            <span>&bull;</span>
-            <span class="page-meta-item"><i data-lucide="git-branch"></i> Zero-Conflict Standards</span>
-            <span>&bull;</span>
-            <span class="page-meta-item"><i data-lucide="cpu"></i> Pure Vanilla Web Stack</span>
-          </div>
-        </header>
-
-        <!-- Main Documentation Content Articles -->
-        <article class="docs-content">
-
-        <!-- 1. Platform Overview -->
-        <section class="docs-section" id="overview">
-          <span class="docs-section-tag">01 / Getting Started</span>
-          <h2 class="docs-section-title">Platform Overview </h2>
-          <p class="docs-lead">
-            <strong>ArcadeVerse</strong> is an open-source community arcade station engineered for <em>Nexus Spring of Code (NSOC) – Winter Edition 2026</em>. It unifies dozens of independently built mini-games into a single modern, distraction-free player experience.
-          </p>
-          <p class="docs-paragraph">
-            The platform is constructed on modern web standards (HTML5, CSS3, Vanilla ES6+ JavaScript) with zero runtime bundler friction. Developers build their games in complete directory isolation, submit pull requests without git conflicts, and receive instant algorithmic credit on the live Hall of Fame leaderboard.
-          </p>
-
-          <div class="arch-grid-cards">
-            <div class="arch-card">
-              <div class="arch-card-icon"><i data-lucide="box"></i></div>
-              <h3 class="arch-card-title">Directory Isolation</h3>
-              <p class="arch-card-desc">Every game lives inside <code>games/&lt;game-name&gt;_&lt;your-handle&gt;/</code>, eliminating code collisions.</p>
-            </div>
-            <div class="arch-card">
-              <div class="arch-card-icon"><i data-lucide="zap"></i></div>
-              <h3 class="arch-card-title">Zero Frameworks</h3>
-              <p class="arch-card-desc">Pure HTML5, CSS3, and JavaScript. Lightning-fast 60 FPS Canvas execution without dependency bloat.</p>
-            </div>
-            <div class="arch-card">
-              <div class="arch-card-icon"><i data-lucide="trophy"></i></div>
-              <h3 class="arch-card-title">Live Gamification</h3>
-              <p class="arch-card-desc">Algorithmic in-app scoring, dual-track prestige badges, and high-resolution trophy certificates.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- 2. Design Philosophy -->
-        <section class="docs-section" id="philosophy">
-          <span class="docs-section-tag">01 / Getting Started</span>
-          <h2 class="docs-section-title">Design Philosophy </h2>
-          <p class="docs-paragraph">
-            ArcadeVerse follows four foundational tenets designed to make open source participation pleasant, educational, and sustainable:
-          </p>
-          <ul>
-            <li><strong>Zero Merge Conflict Architecture:</strong> In large-scale open-source hackathons, dozens of developers simultaneously edit shared registries, causing constant git merge conflicts. ArcadeVerse solves this by deriving the entire catalog dynamically from isolated <code>game.json</code> files.</li>
-            <li><strong>Sandboxed Runtime Execution:</strong> When a user launches a game, it is mounted inside an isolated <code>&lt;iframe&gt;</code> sandbox. This prevents global variables, CSS styling, keyboard event listeners, and audio states from contaminating other games or the host shell.</li>
-            <li><strong>Deterministic Algorithmic Evaluation:</strong> Contributor rankings, badges, and scores are computed transparently from verified repository files and live GitHub commits.</li>
-            <li><strong>Accessibility by Default:</strong> Built-in WCAG 2.1 AA toggles (reduced motion, high contrast, text scaling, focus rings) ensure the arcade is inclusive to all players.</li>
-          </ul>
-
-          <div class="docs-callout tip">
-            <div class="docs-callout-icon"><i data-lucide="lightbulb"></i></div>
-            <div>
-              <strong>Pro-Tip for Contributors:</strong> Because the platform runs natively in any browser without a build step, you can develop and test your game simply by opening <code>index.html</code> directly or launching a local server with <code>npx serve</code> or VS Code Live Server.
-            </div>
-          </div>
-        </section>
-
-        <!-- 3. Mandatory 4-File Spec -->
-        <section class="docs-section" id="four-file-spec">
-          <span class="docs-section-tag">02 / Game Architecture</span>
-          <h2 class="docs-section-title">Mandatory 4-File Game Specification </h2>
-          <p class="docs-lead">
-            Every game submitted to ArcadeVerse must reside in its own dedicated directory following the exact convention: <code>games/&lt;game-name&gt;_&lt;your-github-username&gt;/</code>.
-          </p>
-          <p class="docs-paragraph">
-            Within this directory, exactly 4 files are mandatory for pre-flight verification:
-          </p>
-
-          <div class="docs-table-container">
-            <table class="docs-spec-table">
-              <thead>
-                <tr>
-                  <th style="width: 20%;">Required File</th>
-                  <th style="width: 28%;">Role &amp; Entrypoint</th>
-                  <th style="width: 52%;">Mandatory Architectural Specification</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>index.html</code></td>
-                  <td>Standalone Game Entrypoint</td>
-                  <td>Self-contained canvas viewport. Only links local <code>style.css</code> and <code>game.js</code>. Responsive viewport meta tag mandatory.</td>
-                </tr>
-                <tr>
-                  <td><code>style.css</code></td>
-                  <td>Scoped Game Stylesheet</td>
-                  <td>Zero external font/CSS CDNs. Scoped to the game canvas container, HUD overlays, and touch controls.</td>
-                </tr>
-                <tr>
-                  <td><code>game.js</code></td>
-                  <td>Game Logic &amp; Engine Loop</td>
-                  <td>Pure ES6+ JavaScript. Implements game loop and hooks into <code>ArcadeVerse</code> lifecycle bridge (pause, teardown).</td>
-                </tr>
-                <tr>
-                  <td><code>game.json</code></td>
-                  <td>Metadata Descriptor</td>
-                  <td>Includes <code>title</code>, <code>category</code>, <code>description</code>, <code>author</code>, and <code>github</code> for automated catalog ingestion.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="docs-callout note">
-            <div class="docs-callout-icon"><i data-lucide="info"></i></div>
-            <div>
-              <strong>Directory Naming Rule:</strong> Use lowercase alphanumeric characters and hyphens for the game name, followed by an underscore <code>_</code> and your exact GitHub username (e.g. <code>quantum-minesweeper_babin</code>).
-            </div>
-          </div>
-        </section>
-
-        <!-- 4. game.json Schema -->
-        <section class="docs-section" id="game-json-schema">
-          <span class="docs-section-tag">02 / Game Architecture</span>
-          <h2 class="docs-section-title">game.json Descriptor Schema </h2>
-          <p class="docs-paragraph">
-            The <code>game.json</code> file informs the platform catalog about your title, author credentials, category classification, and Lucide brand icon. Below is an authentic reference configuration:
-          </p>
-
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-block-lang">JSON</span>
-              <button class="btn-copy-code" type="button"><i data-lucide="copy"></i> Copy</button>
-            </div>
-            <pre class="code-pre"><code>{
-  "title": "Neon Beat Runner",
-  "category": "Rhythm",
-  "lucideIcon": "music",
-  "description": "Sprint across neon synthwave tracks, hopping over frequency obstacles in sync with pulsing electronic beats.",
-  "author": "Babin Bid",
-  "github": "Babin123456",
-  "role": "Arcade Developer",
-  "tags": [
-    "Rhythm",
-    "Audio",
-    "Runner",
-    "Synthwave",
-    "NSOC26"
-  ],
-  "stars": 48,
-  "featured": true,
-  "difficulty": "Intermediate"
-}</code></pre>
-          </div>
-
-          <h3 style="font-size: 1.25rem; color: var(--text-primary); margin: 1.5rem 0 0.75rem;">Supported Categories</h3>
-          <p class="docs-paragraph">
-            ArcadeVerse organizes titles into 7 primary categories: <code>Puzzle</code>, <code>Arcade</code>, <code>Retro</code>, <code>Action</code>, <code>Strategy</code>, <code>Rhythm</code>, and <code>Physics</code>. Set your category to one of these values to ensure your game appears under category filter pills.
-          </p>
-        </section>
-
-        <!-- 5. Isolation Standards -->
-        <section class="docs-section" id="isolation-rules">
-          <span class="docs-section-tag">02 / Game Architecture</span>
-          <h2 class="docs-section-title">Isolation & Sandbox Standards </h2>
-          <p class="docs-paragraph">
-            To ensure zero cross-game interference, all community games must adhere to the following isolation rules:
-          </p>
-          <ul>
-            <li><strong>Relative Linking Only:</strong> In your <code>index.html</code>, link assets using relative paths: <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> and <code>&lt;script src="game.js"&gt;&lt;/script&gt;</code>. Never use absolute paths (e.g. <code>/assets/</code> or <code>/games/</code>).</li>
-            <li><strong>Self-Contained Storage Keys:</strong> If your game stores high scores or game states in LocalStorage, prefix keys with your game ID (e.g. <code>localStorage.setItem('neon_runner_highscore', score)</code>) to avoid overwriting other games' records.</li>
-            <li><strong>Keyboard Listener Cleanup:</strong> Bind game controls within your canvas or document, and ensure the player can use standard arrow keys, WASD, or Spacebar.</li>
-            <li><strong>Responsive Canvas Scaling:</strong> Set your canvas or UI to scale cleanly within its iframe container (<code>width: 100%; height: 100%; max-width: 800px;</code>).</li>
-          </ul>
-        </section>
-
-        <!-- 6. Git & PR Workflow -->
-        <section class="docs-section" id="git-workflow">
-          <span class="docs-section-tag">03 / Developer Workflow</span>
-          <h2 class="docs-section-title">Git & Pull Request Workflow </h2>
-          <p class="docs-lead">
-            ArcadeVerse uses a standard GitHub Flow with automated verification.
-          </p>
-
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-block-lang">Bash / Terminal</span>
-              <button class="btn-copy-code" type="button"><i data-lucide="copy"></i> Copy</button>
-            </div>
-            <pre class="code-pre"><code># 1. Fork repository on GitHub, then clone locally:
-git clone https://github.com/&lt;your-username&gt;/ArcadeVerse.git
-cd ArcadeVerse
-
-# 2. Add upstream remote to keep your fork synced:
-git remote add upstream https://github.com/DebasmitaBose0/ArcadeVerse.git
-
-# 3. Create a descriptive feature branch:
-git checkout -b feat/game-cyber-pong-yourname
-
-# 4. Develop your game under games/cyber-pong_yourname/
-# (Create index.html, style.css, game.js, game.json)
-
-# 5. Run the validator test suite:
-npm test
-
-# 6. Rebuild the platform games registry:
-npm run build
-
-# 7. Commit your changes:
-git add games/ assets/js/games-registry.js
-git commit -m "feat(game): add Cyber Pong arcade mini-game"
-
-# 8. Push to your fork:
-git push -u origin feat/game-cyber-pong-yourname
-
-# 9. Open Pull Request to upstream main on GitHub!</code></pre>
-          </div>
-        </section>
-
-        <!-- 7. Pre-Flight Validator CLI -->
-        <section class="docs-section" id="preflight-validator">
-          <span class="docs-section-tag">03 / Developer Workflow</span>
-          <h2 class="docs-section-title">Pre-Flight Game Validator CLI </h2>
-          <p class="docs-paragraph">
-            The platform includes an automated pre-flight testing script: <code>scripts/validate-games.js</code>. Run it anytime via <code>npm test</code>.
-          </p>
-
-          <h3 class="docs-subsection-title">Asset Integrity & Broken Link Checking</h3>
-          <p class="docs-paragraph">
-            The validator statically inspects every game entrypoint (<code>index.html</code>, <code>style.css</code>, and <code>game.js</code>) to confirm all referenced local assets exist on disk before merge:
-          </p>
-          <ul>
-            <li><strong>HTML Links & Scripts:</strong> Verifies <code>&lt;link href&gt;</code>, <code>&lt;script src&gt;</code>, <code>&lt;img src&gt;</code>, and <code>&lt;source src&gt;</code> paths.</li>
-            <li><strong>CSS URL Attributes:</strong> Parses <code>url(...)</code> declarations in stylesheets, skipping data URIs and remote CDNs.</li>
-            <li><strong>JS Media Instantiations:</strong> Scans for <code>new Audio("path")</code> and <code>Image.src = "path"</code> relative references.</li>
-          </ul>
-
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-block-lang">Terminal (Asset Audit)</span>
-              <button class="btn-copy-code" type="button"><i data-lucide="copy"></i> Copy</button>
-            </div>
-            <pre class="code-pre"><code># Run full validator with hub asset diagnostics:
-node scripts/validate-games.js --audit-hub
-
-# Strict asset resolution audit:
-node scripts/validate-games.js --strict-assets --summary-json audit-report.json</code></pre>
-          </div>
-
-          <h3 class="docs-subsection-title">Diagnostic Telemetry & Optimization Rules</h3>
-          <p class="docs-paragraph">
-            The validator emits automated real-time optimization guidelines whenever audit checks complete. It alerts contributors regarding:
-          </p>
-          <ul>
-            <li><strong>Asset Over-Budgeting:</strong> Flagging uncompressed sprites or sound effects exceeding 5MB to preserve snappy loading on mobile networks.</li>
-            <li><strong>AudioContext Lifecycle Health:</strong> Recommending games instantiate sound nodes through <code>ArcadeVerse.trackAudioContext()</code> so sound halts on modal dismissal.</li>
-            <li><strong>Doctype & Encoding Compliance:</strong> Checking for standard <code>&lt;!DOCTYPE html&gt;</code> declarations and explicit UTF-8 meta tags.</li>
-            <li><strong>Isolation & Frame Breakout Prevention:</strong> Scanning inline attributes for references to <code>parent</code> or <code>top</code> window targets.</li>
-            <li><strong>Static Script Security Heuristics:</strong> Flagging un-sanitized dynamic code executions (such as <code>document.write</code> or direct insertion of query parameters into <code>innerHTML</code>).</li>
-          </ul>
-
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-block-lang">Terminal Output</span>
-              <button class="btn-copy-code" type="button"><i data-lucide="copy"></i> Copy</button>
-            </div>
-            <pre class="code-pre"><code>&gt; arcadeverse@1.2.0 test
-&gt; node scripts/validate-games.js
-
-========================================================
-   ArcadeVerse Pre-Flight Contributor Game Validator
-========================================================
-
-Found 118 community games to audit...
-
-  [PASS] astro-infinite-jumper_pragna7
-  [PASS] bubble-burst-arena_mistu7debnath
-  [PASS] circuit-connect_arshi
-  [PASS] cosmic-orbit-slingshot_babin
-  ...
-========================================================
-Audited 118 games: 0 Errors, 0 Warnings
-========================================================
-All community games pass pre-flight verification!</code></pre>
-          </div>
-
-          <p class="docs-paragraph">
-            If validation fails, the validator will report the exact missing file, malformed JSON key, or path violation so you can rectify it before opening your pull request.
-          </p>
-
-          <h3 class="docs-subsection-title">Continuous Integration & GitHub Actions Enforcement</h3>
-          <p class="docs-paragraph">
-            The asset validation pipeline executes automatically on every pull request targeting the <code>main</code> branch via GitHub Actions workflow (<code>.github/workflows/build-registry.yml</code>).
-          </p>
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-block-lang">YAML (GitHub Actions CI Workflow)</span>
-              <button class="btn-copy-code" type="button"><i data-lucide="copy"></i> Copy</button>
-            </div>
-            <pre class="code-pre"><code>name: Pre-Flight Integrity Validator
-on: [push, pull_request]
-
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Audit Asset References & File Isolation
-        run: node scripts/validate-games.js --audit-hub --strict-assets</code></pre>
-          </div>
-
-          <p class="docs-paragraph">
-            The verification suite performs the following strict compliance checkpoints:
-          </p>
-          <ul>
-            <li><strong>Protected Root Isolation:</strong> Ensures no community PR inadvertently edits protected runtime files (e.g. <code>assets/js/games-registry.js</code>, <code>index.html</code>, or <code>leaderboard.html</code>).</li>
-            <li><strong>Zero Broken Relative Links:</strong> Asserts that every local image, stylesheet, script, and audio resource exists on the file system.</li>
-            <li><strong>SVG Standard & Whitelisted Icons:</strong> Rejects unicode emojis across game scripts and stylesheets to maintain a consistent cyber-arcade aesthetic, and restricts icon names to verified whitelisted Lucide SVGs (#491).</li>
-            <li><strong>XSS & Attribute Breakout Sanitization:</strong> Ensures all dynamic game titles, author handles, and descriptions in <code>game.json</code> are stripped of raw angle brackets and unescaped quote delimiters before catalog rendering (#491).</li>
-            <li><strong>Schema Conformance:</strong> Asserts that mandatory metadata fields (<code>title</code>, <code>category</code>, <code>description</code>, <code>author</code>, <code>github</code>) exist in <code>game.json</code>.</li>
-          </ul>
-        </section>
-
-        <!-- 8. Registry Compilation -->
-        <section class="docs-section" id="build-registry">
-          <span class="docs-section-tag">03 / Developer Workflow</span>
-          <h2 class="docs-section-title">Registry Build System </h2>
-          <p class="docs-paragraph">
-            Whenever a new game is created or updated, execute: <code>npm run build</code> (or <code>node scripts/build-registry.js</code>).
-          </p>
-          <p class="docs-paragraph">
-            This script traverses all <code>games/*/game.json</code> descriptors, audits git shortlog for live contributor commit counts, calculates score rankings, and compiles <code>assets/js/games-registry.js</code> automatically.
-          </p>
-        </section>
-
-        <!-- 9. Platform Subsystems -->
-        <section class="docs-section" id="sound-engine">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Procedural Web Audio Sound Engine & Master Audio Bus </h2>
-          <p class="docs-paragraph">
-            Implemented in <code>assets/js/sound-engine.js</code>, this subsystem provides procedural acoustic synthesis using the browser's native <strong>Web Audio API</strong> without external sound files, alongside a synchronized parent-child Master Audio Bus.
-          </p>
-          <ul>
-            <li><strong>Mechanical Pop:</strong> Dual-frequency oscillator (1750 Hz down to 75 Hz) mimicking real mechanical blue keyboard switches.</li>
-            <li><strong>Acoustic Thump:</strong> Sub-bass sine wave (160 Hz down to 40 Hz) simulating keycap bottom-out reverberation.</li>
-            <li><strong>Tactile Hover Tick:</strong> Rapid 35ms micro-pitch sine wave providing subtle UI feedback.</li>
-            <li><strong>Parent-Child Hub Mute Sync:</strong> Toggling the header audio button (<code>#global-sound-toggle-btn</code>) broadcasts <code>ARCADEVERSE_AUDIO_CONFIG</code> events across the iframe boundary, muting or restoring game audio simultaneously.</li>
-            <li><strong>Master Gain Node Routing:</strong> Embedded games route audio graphs through a master <code>GainNode</code> via <code>ArcadeVerse.createMasterGain(ctx)</code>.</li>
-            <li><strong>Persistent User Volume Preferences:</strong> User sound choices are automatically preserved under <code>arcadeverse_master_volume</code> and <code>arcadeverse_muted</code> in LocalStorage.</li>
-          </ul>
-        </section>
-
-        <!-- 9a. Iframe Sandbox Policy -->
-        <section class="docs-section" id="sandbox-policy">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Iframe Security Sandbox & Navigation Lock (#492)</h2>
-          <p class="docs-paragraph">
-            To prevent untrusted or misbehaving community games from redirecting the parent ArcadeVerse station, <code>#game-iframe</code> operates under a strict HTML5 sandbox policy:
-          </p>
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-block-lang">HTML (Sandbox Specification)</span>
-            </div>
-            <pre class="code-pre"><code>&lt;iframe id="game-iframe" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"&gt;&lt;/iframe&gt;</code></pre>
-          </div>
-          <ul>
-            <li><strong>Top-Level Navigation Block:</strong> Omitting <code>allow-top-navigation</code> halts rogue <code>window.top.location = ...</code> calls at the browser sandbox level.</li>
-            <li><strong>Active Session Shield:</strong> An active <code>beforeunload</code> guard prevents losing ongoing gameplay or scores due to accidental page navigation.</li>
-          </ul>
-        </section>
-
-        <!-- 9b. Game Lifecycle Bridge & Client SDK -->
-        <section class="docs-section" id="lifecycle-bridge">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <div class="docs-callout note">
-            <div class="docs-callout-icon"><i data-lucide="layers"></i></div>
-            <div>
-              <h4 style="color: var(--accent-primary); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Multi-Criteria Catalog Faceting Engine</h4>
-              <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
-                The ArcadeVerse platform supports instant client-side multi-criteria filtering across category, text search, estimated session duration, and control schemes:
-              </p>
-              <ul style="font-size: 0.88rem; line-height: 1.7; padding-left: 20px;">
-                <li><strong>Session Duration Facets:</strong> Filter between <em>Quick Sessions (&lt;3 mins)</em>, <em>Medium Sessions (3-10 mins)</em>, and <em>Deep / Narrative Sessions (&gt;10 mins)</em>.</li>
-                <li><strong>Control Scheme Facets:</strong> Filter by input mechanism: <em>Keyboard / WASD</em>, <em>Mouse / Pointer</em>, or <em>Touch Friendly</em>.</li>
-                <li><strong>Active Filter Badges:</strong> Real-time indicator displaying active tag combinations with one-click filter reset.</li>
-              </ul>
-            </div>
-          </div>
-          <h2 class="docs-section-title">Standardized Game Lifecycle Bridge & Client SDK </h2>
-          <div class="docs-callout note">
-            <div class="docs-callout-icon"><i data-lucide="cpu"></i></div>
-            <div>
-              <h4 style="color: var(--accent-primary); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Automatic WebGL Context Disposal & Context-Loss Protection</h4>
-              <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
-                To prevent GPU memory exhaustion when switching between complex 3D or 2D canvas games in modals, ArcadeVerse enforces strict WebGL resource management through <code>assets/js/webgl-disposal.js</code> and the SDK:
-              </p>
-              <ul style="font-size: 0.88rem; line-height: 1.7; padding-left: 20px;">
-                <li><strong>Proactive Hardware Teardown:</strong> <code>closeGameModal()</code> systematically inspects all iframe canvases and invokes <code>WEBGL_lose_context.loseContext()</code> before blanking <code>src</code>.</li>
-                <li><strong>Context Restoration Protection:</strong> Games can register their contexts with <code>ArcadeVerse.registerWebGLContext(gl, { onRestore })</code> to gracefully trap <code>webglcontextlost</code> without crashes.</li>
-                <li><strong>Automated Buffer/Texture Tracking:</strong> Register GPU allocations via <code>ArcadeVerse.trackTexture()</code> and <code>ArcadeVerse.trackProgram()</code> for instant garbage collection upon modal dismissal.</li>
-                <li><strong>Telemetry & Memory Footprint Monitoring:</strong> Track real-time context allocation stats via <code>ArcadeVerseWebGL.getStats()</code>.</li>
-              </ul>
-
-              <h5 style="color: var(--text-primary); margin-top: 16px; margin-bottom: 6px; font-size: 0.95rem;">Architectural Flowchart: WebGL Teardown Protocol</h5>
-              <div class="code-block-wrapper" style="margin-top: 10px; margin-bottom: 14px;">
-                <pre class="code-pre"><code>[User Closes Modal]
-        │
-        ▼
-[app.js: closeGameModal()] ───► [SDK: ARCADEVERSE_TEARDOWN]
-        │                                 │
-        ▼                                 ▼
-[webgl-disposal.js: Scan Canvases]  [cleanAllWebGLAllocations()]
-        │                                 │
-        ▼                                 ▼
-[WEBGL_lose_context.loseContext()]  [Delete Shaders / Buffers]
-        │                                 │
-        ▼                                 ▼
-[GPU VRAM Released Instantly] ◄──── [Zero Memory Leak Growth]</code></pre>
-              </div>
-
-              <!-- Atomic Backup & Corrupted JSON Recovery Architecture -->
-              <div class="docs-callout note" style="margin-top: 24px;">
-                <div class="docs-callout-icon"><i data-lucide="archive"></i></div>
-                <div>
-                  <h4 style="color: var(--docs-link-color); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Atomic Save Backup Recovery & Corrupted JSON Protection (#495)</h4>
-                  <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
-                    Users can export and restore their high scores, favorites, and settings via JSON backup archives in the Storage Manager. To protect against partial writes, network aborts, or corrupted JSON syntax:
-                  </p>
-                  <ul style="font-size: 0.88rem; line-height: 1.7; padding-left: 20px;">
-                    <li><strong>Heuristic Syntax Repair:</strong> If <code>JSON.parse()</code> fails due to trailing commas or unmatched quote characters, a heuristic recovery pass attempts automated normalization before rejecting.</li>
-                    <li><strong>Strict Schema Validation:</strong> Backups are audited against <code>BACKUP_SCHEMA</code>, disallowing prototype pollution (<code>__proto__</code>), non-primitive values, or excessive payload sizes (&gt;1MB per entry).</li>
-                    <li><strong>Atomic Rollback Snapshots:</strong> Before any key is written to <code>localStorage</code>, an in-memory snapshot of the existing storage is created. If any exception or quota issue occurs mid-restore, the entire storage is rolled back atomically to its initial clean state.</li>
-                    <li><strong>Inline Non-blocking Error Banners:</strong> Replaces disruptive browser alert boxes with modern in-modal error and warning banners.</li>
-                  </ul>
-                  <div class="code-block-wrapper" style="margin-top: 10px; margin-bottom: 10px;">
-                    <pre class="code-pre"><code class="language-javascript">// Schema & Atomic Transaction Flow
-validateBackupPayload(data)
-  ├── 1. Verify Structure & Capacity (Max 2,000 keys)
-  ├── 2. Strip Prototype Pollution & Validate Primitives
-  └── 3. Create Rollback Snapshot ──► Commit or Rollback on Error</code></pre>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Master Volume & Mute Synchronization Bridge Architecture (#506) -->
-              <div class="docs-callout note" style="margin-top: 24px;">
-                <div class="docs-callout-icon"><i data-lucide="sliders"></i></div>
-                <div>
-                  <h4 style="color: var(--accent-primary); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Global Master Volume & Mute Synchronization Bridge (#506)</h4>
-                  <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
-                    When players toggle the sound mute control (<code>M</code>) in the modal header or global navbar, embedded games previously had no unified bus to ramp down internal synthesizers, resulting in audible audio bleed. ArcadeVerse standardizes a synchronized audio bridge:
-                  </p>
-                  <ul style="font-size: 0.88rem; line-height: 1.7; padding-left: 20px;">
-                    <li><strong>AV_MUTE_CHANGE & ARCADEVERSE_AUDIO_CONFIG:</strong> The parent hub dispatches instant gain modifications whenever volume or mute toggles occur.</li>
-                    <li><strong>Smooth Linear Gain Ramping:</strong> Prevents loud speaker pops and audio clicks using <code>gainNode.gain.linearRampToValueAtTime()</code> over a 50ms envelope window.</li>
-                    <li><strong>Automatic Parent Handshake:</strong> On initial game iframe load, games query <code>ARCADEVERSE_REQUEST_AUDIO_CONFIG</code> to inherit the player's saved volume profile instantly.</li>
-                  </ul>
-                  <h5 style="color: var(--text-primary); margin-top: 14px; margin-bottom: 6px; font-size: 0.95rem;">Game Integration Example</h5>
-                  <div class="code-block-wrapper" style="margin-top: 10px; margin-bottom: 10px;">
-                    <pre class="code-pre"><code class="language-javascript">// In game scripts: Route sound nodes through ArcadeVerse master gain
-const audioCtx = ArcadeVerse.createAudioContext();
-const { masterGain } = ArcadeVerse.createMasterGainBridge(audioCtx);
-
-// Connect all synth oscillators & sound effects to masterGain instead of ctx.destination
-soundNode.connect(masterGain);</code></pre>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Zero-Dependency Retro Chiptune Synth Architecture (#510) -->
-              <div class="docs-callout note" style="margin-top: 24px;">
-                <div class="docs-callout-icon"><i data-lucide="music"></i></div>
-                <div>
-                  <h4 style="color: var(--accent-primary); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Zero-Dependency Retro Chiptune Synthesizer Engine (#510)</h4>
-                  <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
-                    Game contributors frequently require authentic arcade sound effects (jump, laser, hit, explosion, coin, powerup) but importing heavyweight external MP3/WAV audio assets increases load latency, triggers CORS errors, and causes 404 drops in offline environments. ArcadeVerse provides a procedural 8-bit sound library:
-                  </p>
-                  <ul style="font-size: 0.88rem; line-height: 1.7; padding-left: 20px;">
-                    <li><strong>Pure Web Audio Procedural Synthesis:</strong> Synthesizes authentic retro waveforms (square, sawtooth, triangle, white noise) directly on the client with zero external network downloads.</li>
-                    <li><strong>Built-In Presets:</strong> Ready-to-use procedural triggers including <code>playJump()</code>, <code>playLaser()</code>, <code>playHit()</code>, <code>playCoin()</code>, <code>playExplosion()</code>, <code>playPowerup()</code>, and <code>playGameOver()</code>.</li>
-                    <li><strong>Dynamic Master Gain Integration:</strong> Automatically respects player volume settings and global mute toggles.</li>
-                  </ul>
-                  <h5 style="color: var(--text-primary); margin-top: 14px; margin-bottom: 6px; font-size: 0.95rem;">Usage in Game Projects</h5>
-                  <div class="code-block-wrapper" style="margin-top: 10px; margin-bottom: 10px;">
-                    <pre class="code-pre"><code class="language-html">&lt;!-- Include in game index.html --&gt;
-&lt;script src="../../features/arcade-audio_Babin123456/feature.js"&gt;&lt;/script&gt;
-&lt;script&gt;
-  // Trigger retro chiptune SFX on game events
-  player.onJump = () => ArcadeAudio.playJump();
-  player.onCollectCoin = () => ArcadeAudio.playCoin();
-  enemy.onDestroy = () => ArcadeAudio.playExplosion();
-&lt;/script&gt;</code></pre>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Zero-Dependency ArcadeFX Particle & Screen Shake Engine (#899) -->
-              <div class="docs-callout note" style="margin-top: 24px;">
-                <div class="docs-callout-icon"><i data-lucide="sparkles"></i></div>
-                <div>
-                  <h4 style="color: var(--accent-primary); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Zero-Dependency ArcadeFX Particle & Camera Trauma Engine (#899)</h4>
-                  <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
-                    Game contributors can trigger high-performance object-pooled particle explosions, floating combat text, and screen shake trauma at 60 FPS without external libraries:
-                  </p>
-                  <ul style="font-size: 0.88rem; line-height: 1.7; padding-left: 20px;">
-                    <li><strong>Pre-Allocated Object Pools:</strong> Zero runtime memory allocations or GC stalls during explosive action sequences.</li>
-                    <li><strong>Accessibility-First Reduced Motion:</strong> Automatically integrates with <code>prefers-reduced-motion</code> and <code>A11yEngine</code> to suppress camera trauma and scale back particle velocity.</li>
-                    <li><strong>Dynamic Trauma Falloff:</strong> Uses polynomial camera decay for cinematic, punchy screen shake feedback.</li>
-                  </ul>
-                  <h5 style="color: var(--text-primary); margin-top: 14px; margin-bottom: 6px; font-size: 0.95rem;">Usage in Game Projects</h5>
-                  <div class="code-block-wrapper" style="margin-top: 10px; margin-bottom: 10px;">
-                    <pre class="code-pre"><code class="language-javascript">// Spawn particle burst and camera trauma
-ArcadeFX.explode(x, y, { count: 32, shake: 0.5 });
-// Render pooled particles to game canvas
-ArcadeFX.update();
-ArcadeFX.render(ctx);</code></pre>
-                  </div>
-                </div>
-              </div>
-
-              <h5 style="color: var(--text-primary); margin-top: 16px; margin-bottom: 6px; font-size: 0.95rem;">Implementation Guide for Game Contributors</h5>
-              <p style="font-size: 0.88rem; line-height: 1.6; margin-bottom: 10px;">
-                When developing WebGL games for ArcadeVerse, always bind the context recovery handler. When a mobile or laptop GPU sleeps or switches display adapters, the browser triggers a synthetic context loss. With the ArcadeVerse lifecycle bridge, your game avoids black screens:
-              </p>
-              <div class="code-block-wrapper">
-                <pre class="code-pre"><code>// 1. Initialize Canvas & WebGL Context
-const canvas = document.getElementById("gameCanvas");
-const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-
-// 2. Register Context with ArcadeVerse SDK
-if (window.ArcadeVerse && ArcadeVerse.registerWebGLContext) {
-  ArcadeVerse.registerWebGLContext(gl, {
-    onRestore: function (glInstance) {
-      console.log("Restoring textures and rebuilding shader pipeline...");
-      rebuildShaders(glInstance);
-      rebuildGeometryBuffers(glInstance);
-    }
-  });
-}
-
-// 3. Register GPU allocations for automatic disposal
-if (window.ArcadeVerse && ArcadeVerse.trackTexture) {
-  ArcadeVerse.trackTexture(gl, playerSpriteTexture);
-  ArcadeVerse.trackBuffer(gl, terrainVertexBuffer);
-}</code></pre>
-              </div>
-            </div>
-          </div>
-          <div class="docs-callout note">
-            <div class="docs-callout-icon"><i data-lucide="shield"></i></div>
-            <div>
-              <h4 style="color: var(--accent-primary); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Strict Iframe Sandboxing & Top Navigation Prevention (#492)</h4>
-              <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
-                To permanently protect the ArcadeVerse shell and player session from rogue redirection scripts, the game iframe applies a strict HTML5 <code>sandbox</code> configuration:
-              </p>
-              <ul style="font-size: 0.88rem; line-height: 1.7; padding-left: 20px;">
-                <li><strong>Omission of Top Navigation Privileges:</strong> The iframe is configured with <code>sandbox="allow-scripts allow-same-origin allow-forms allow-popups"</code> strictly omitting <code>allow-top-navigation</code> and <code>allow-top-navigation-by-user-activation</code>.</li>
-                <li><strong>Browser Sandbox Boundary:</strong> If any embedded game script attempts <code>window.top.location.href = ...</code> or <code>window.parent.location.replace(...)</code>, the browser immediately halts the action with a sandbox security DOMException.</li>
-                <li><strong>Active Session Unload Guard:</strong> An active <code>window.addEventListener("beforeunload", ...)</code> listener protects players from losing ongoing arcade scores if navigation is triggered while a game modal is active.</li>
-              </ul>
-            </div>
-          </div>
-          <p class="docs-paragraph">
-            ArcadeVerse introduces a zero-dependency bi-directional postMessage communication protocol and client-side bridge implemented in <code>assets/js/arcadeverse-sdk.js</code>. This guarantees zero audio bleeding, prevents residual memory leaks, and cleanly manages iframe resources during modal transitions.
-          </p>
-          <div class="arch-grid-cards">
-            <div class="arch-card">
-              <div class="arch-card-icon"><i data-lucide="play-circle"></i></div>
-              <h3 class="arch-card-title">ARCADEVERSE_PAUSE</h3>
-              <p class="arch-card-desc">Dispatched by the shell whenever the modal loses focus or is requested to pause. Games immediately suspend timers, physics ticks, and background sound.</p>
-            </div>
-            <div class="arch-card">
-              <div class="arch-card-icon"><i data-lucide="rotate-cw"></i></div>
-              <h3 class="arch-card-title">ARCADEVERSE_RESUME</h3>
-              <p class="arch-card-desc">Notifies the game iframe that modal presentation has resumed so audio contexts can wake and gameplay can continue smoothly.</p>
-            </div>
-            <div class="arch-card">
-              <div class="arch-card-icon"><i data-lucide="power"></i></div>
-              <h3 class="arch-card-title">ARCADEVERSE_TEARDOWN</h3>
-              <p class="arch-card-desc">Dispatched 100ms before modal unmounting. Cancels all active requestAnimationFrame loops, terminates Web Audio nodes, and clears intervals.</p>
-            </div>
-          </div>
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-block-lang">JAVASCRIPT</span>
-              <button class="btn-copy-code" type="button" aria-label="Copy SDK Integration Code">
-                <i data-lucide="copy"></i> <span>Copy</span>
-              </button>
-            </div>
-            <pre class="code-pre"><code>// In your game.js or by importing assets/js/arcadeverse-sdk.js:
-if (window.ArcadeVerse) {
-  // 1. Two-way cryptographic session handshake authentication (#489)
-  ArcadeVerse.onHandshake((sessionToken) => {
-    console.log("[MyGame] Secure session established with ArcadeVerse hub:", sessionToken);
-  });
-
-  // 2. Automatically track Web Audio contexts for zero audio pop on close
-  ArcadeVerse.trackAudioContext(myGameAudioContext);
-
-  // 3. Track animation loop IDs
-  const animId = requestAnimationFrame(gameLoop);
-  ArcadeVerse.trackAnimationFrame(animId);
-
-  // 4. Secure score dispatches authenticated with active session token
-  ArcadeVerse.postScore(currentScore);
-
-  // 5. Register custom teardown handler
-  ArcadeVerse.onTeardown(() => {
-    cancelAnimationFrame(animId);
-    if (myGameAudioContext && myGameAudioContext.state !== 'closed') {
-      myGameAudioContext.close();
-    }
-  });
-
-  // 6. Listen for pause & resume events
-  ArcadeVerse.onPause(() => { gameState = 'PAUSED'; });
-  ArcadeVerse.onResume(() => { gameState = 'PLAYING'; });
-
-  // 7. Dynamic Difficulty Adjustment (DDA) (#1112)
-  const ddaMultiplier = ArcadeVerse.dda.getAdaptiveMultiplier();
-  enemySpeed = baseSpeed * ddaMultiplier;
-  ArcadeVerse.dda.onMultiplierChange((multiplier) => {
-    enemySpeed = baseSpeed * multiplier;
-  });
-}</code></pre>
-          </div>
-
-          <h3 class="docs-subsection-title">Dynamic Difficulty Adjustment (DDA) Protocol (#1112)</h3>
-          <p class="docs-paragraph">
-            ArcadeVerse features a built-in Dynamic Difficulty Adjustment (DDA) adaptive game supervisor. It monitors player telemetry (deaths per minute, survival duration, and hit/evasion rate) to compute a smooth adaptive multiplier between <code>0.75x</code> and <code>1.25x</code>:
-          </p>
-          <ul>
-            <li><strong>Adaptive Scaling:</strong> Use <code>ArcadeVerse.dda.getAdaptiveMultiplier()</code> to scale enemy speeds, projectile velocity, obstacle density, or power-up spawn rates.</li>
-            <li><strong>Beginner Relief:</strong> If a player suffers 3 deaths within 30 seconds, DDA immediately ramps difficulty down to <code>0.75x</code> to prevent player churn.</li>
-            <li><strong>Telemetry Hooks:</strong> Call <code>ArcadeVerse.dda.recordDeath()</code> and <code>ArcadeVerse.dda.recordHit(isHit)</code> to feed real-time performance telemetry.</li>
-            <li><strong>Player Mode Locking:</strong> Players can toggle between <em>Adaptive</em> and <em>Pure Hardcore</em> (fixed <code>1.0x</code>) via the Dynamic Balancing button in modal controls.</li>
-          </ul>
-
-          <h3 class="docs-subsection-title">Cryptographic Session Handshake Protocol (#489)</h3>
-          <p class="docs-paragraph">
-            To prevent cross-site message spoofing, fake high-score submissions, and unauthorized modal termination, ArcadeVerse enforces a strict structured clone handshake on iframe communication:
-          </p>
-          <ul>
-            <li><strong>Strict Origin Validation:</strong> All postMessage handlers reject transmissions whose <code>event.origin</code> does not strictly equal <code>window.location.origin</code> (with local <code>file://</code> and <code>null</code> origin development tolerance).</li>
-            <li><strong>Source Window Verification:</strong> Events are validated against <code>event.source === gameIframe.contentWindow</code>, guaranteeing that messages originate exclusively from the actively mounted game iframe.</li>
-            <li><strong>Cryptographic Session Token:</strong> When the iframe loads, the parent hub dispatches an <code>AV_INIT_SESSION</code> challenge with a cryptographically secure token (<code>crypto.randomUUID()</code>). The child SDK confirms with an <code>AV_SESSION_ACK</code> and signs all subsequent runtime events (such as <code>ARCADEVERSE_GAME_SCORE</code> and keyboard shortcuts) with this token.</li>
-          </ul>
-
-          <h3 class="docs-subsection-title">Interactive SDK Sandbox Playground (#703)</h3>
-          <p class="docs-paragraph">
-            Test and verify ArcadeVerse SDK lifecycle events, score broadcasts, and audio controls in real time using the interactive sandbox playground below:
-          </p>
-          <div class="sdk-sandbox-container">
-            <div class="sdk-sandbox-editor">
-              <label for="sandbox-code" class="sdk-sandbox-label">Test Snippet (ES6+ Vanilla JavaScript)</label>
-              <textarea id="sandbox-code" class="sdk-sandbox-textarea" rows="6">// Dispatch high score through SDK bridge
-arcadeverse.postScore(1500);
-
-// Request pause state
-arcadeverse.requestPause();
-</textarea>
-              <div class="sdk-sandbox-actions">
-                <button type="button" id="sandbox-run-btn" class="sdk-sandbox-btn primary">Execute in Sandbox</button>
-                <button type="button" id="sandbox-clear-btn" class="sdk-sandbox-btn">Clear Output</button>
-              </div>
-            </div>
-            <div class="sdk-sandbox-output-wrap">
-              <label class="sdk-sandbox-label">SDK Event Console & Telemetry</label>
-              <div id="sandbox-console" class="sdk-sandbox-console" role="log" aria-live="polite">
-                <span class="sandbox-log-info">[System] ArcadeVerse SDK Playground ready.</span>
-              </div>
-            </div>
-          </div>
-          <script>
-            (() => {
-              const runBtn = document.getElementById('sandbox-run-btn');
-              const clearBtn = document.getElementById('sandbox-clear-btn');
-              const consoleEl = document.getElementById('sandbox-console');
-              const codeEl = document.getElementById('sandbox-code');
-
-              function logToSandbox(type, msg) {
-                if (!consoleEl) return;
-                const row = document.createElement('div');
-                row.className = 'sandbox-log-item ' + type;
-                row.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
-                consoleEl.appendChild(row);
-                consoleEl.scrollTop = consoleEl.scrollHeight;
-              }
-
-              if (clearBtn && consoleEl) {
-                clearBtn.addEventListener('click', () => {
-                  consoleEl.innerHTML = '<span class="sandbox-log-info">[System] Console cleared.</span>';
-                });
-              }
-
-              if (runBtn && codeEl) {
-                runBtn.addEventListener('click', () => {
-                  const code = codeEl.value;
-                  logToSandbox('exec', 'Executing code block...');
-                  try {
-                    const mockSdk = {
-                      postScore: (score) => logToSandbox('event', `ARCADEVERSE_GAME_SCORE emitted: ${score} pts`),
-                      requestPause: () => logToSandbox('event', 'ARCADEVERSE_PAUSE dispatched to iframe'),
-                      requestResume: () => logToSandbox('event', 'ARCADEVERSE_RESUME dispatched to iframe'),
-                      audio: {
-                        playBGM: (track) => logToSandbox('event', `BGM track started: ${track}`),
-                        stopBGM: () => logToSandbox('event', 'BGM stopped')
-                      }
-                    };
-                    const fn = new Function('arcadeverse', code);
-                    fn(mockSdk);
-                    logToSandbox('success', 'Execution finished without errors.');
-                  } catch (err) {
-                    logToSandbox('error', `Error: ${err.message}`);
-                  }
-                });
-              }
-            })();
-          </script>
-        </section>
-
-        
-
-        <!-- 9c. Interactive ArcadeVerse SDK Sandbox Playground (#726) -->
-        <section class="docs-section" id="sdk-sandbox">
-          <span class="docs-section-tag">04 / Platform Subsystems & Developer Tooling</span>
-          <h2 class="docs-section-title">Interactive ArcadeVerse SDK Sandbox Playground</h2>
-          <p class="docs-paragraph">
-            Test SDK lifecycle events, real-time message bridging, procedural Web Audio chiptune synthesis, and namespaced storage directly in your browser. Select a preset snippet below or edit the code freely to see real-time canvas feedback and live intercepted event telemetry with zero remote servers.
-          </p>
-
-          <div class="sdk-sandbox-wrapper">
-            <!-- Preset Selector Tabs -->
-            <div class="sdk-sandbox-presets" role="toolbar" aria-label="SDK Code Presets">
-              <span class="sdk-preset-label">
-                <i data-lucide="sliders"></i> Snippet Presets:
-              </span>
-              <button type="button" class="sdk-preset-btn active" data-preset="score">
-                <i data-lucide="award"></i> arcadeverse.score()
-              </button>
-              <button type="button" class="sdk-preset-btn" data-preset="audio">
-                <i data-lucide="volume-2"></i> arcadeverse.audio()
-              </button>
-              <button type="button" class="sdk-preset-btn" data-preset="storage">
-                <i data-lucide="database"></i> arcadeverse.save()
-              </button>
-              <button type="button" class="sdk-preset-btn" data-preset="gameover">
-                <i data-lucide="flag"></i> ArcadeVerse.postGameOver()
-              </button>
-              <button type="button" class="sdk-preset-btn" data-preset="canvas">
-                <i data-lucide="play"></i> Interactive Canvas Loop
-              </button>
-            </div>
-
-            <!-- Editor & Live Preview Grid -->
-            <div class="sdk-sandbox-grid">
-              <!-- Left Pane: Code Editor -->
-              <div class="sdk-editor-pane">
-                <div class="sdk-pane-header">
-                  <div class="sdk-pane-title">
-                    <i data-lucide="code"></i>
-                    <span>JavaScript (Client SDK Bridge)</span>
-                  </div>
-                  <div class="sdk-pane-actions">
-                    <button type="button" class="sdk-btn sdk-btn-reset" id="sdk-btn-reset" title="Reset snippet to default">
-                      <i data-lucide="rotate-ccw"></i> Reset
-                    </button>
-                    <button type="button" class="sdk-btn sdk-btn-run" id="sdk-btn-run" title="Execute snippet (Ctrl + Enter)">
-                      <i data-lucide="play"></i> Run Code
-                    </button>
-                  </div>
-                </div>
-
-                <div class="sdk-editor-body">
-                  <div class="sdk-line-numbers" id="sdk-line-numbers" aria-hidden="true">1</div>
-                  <textarea id="sdk-code-input" class="sdk-code-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Editable JavaScript Code Playground"></textarea>
-                </div>
-
-                <div class="sdk-editor-footer">
-                  <div class="sdk-quick-snippets">
-                    <span style="font-weight:600; margin-right:4px;">Insert:</span>
-                    <button type="button" class="sdk-chip-insert" data-snippet="arcadeverse.score(100);">+ score(100)</button>
-                    <button type="button" class="sdk-chip-insert" data-snippet="arcadeverse.audio('laser');">+ audio('laser')</button>
-                    <button type="button" class="sdk-chip-insert" data-snippet="arcadeverse.save('highScore', 5000);">+ save()</button>
-                    <button type="button" class="sdk-chip-insert" data-snippet="ArcadeAudio.playCoin();">+ playCoin()</button>
-                  </div>
-                  <span class="sdk-shortcut-hint">Ctrl + Enter to run</span>
-                </div>
-              </div>
-
-              <!-- Right Pane: Live Canvas Preview & Intercepted Console -->
-              <div class="sdk-preview-pane">
-                <!-- Preview Canvas -->
-                <div class="sdk-canvas-wrapper">
-                  <div class="sdk-canvas-header">
-                    <div class="sdk-hud-stats">
-                      <div class="sdk-hud-stat-item">SCORE: <span id="sdk-hud-score">000000</span></div>
-                      <div class="sdk-hud-stat-item">HIGH: <span id="sdk-hud-high">005000</span></div>
-                    </div>
-                    <div id="sdk-hud-status" style="color:var(--sdk-ready-color); font-weight:700;">LIVE PREVIEW</div>
-                  </div>
-                  <canvas id="sdk-preview-canvas" class="sdk-preview-canvas" width="480" height="180" role="img" aria-label="Interactive Game Preview Canvas"></canvas>
-                  <div class="sdk-canvas-hint">
-                    <i data-lucide="mouse-pointer-click"></i> Click inside preview canvas to trigger interactive score & sound events!
-                  </div>
-                </div>
-
-                <!-- Intercepted SDK Events Console -->
-                <div class="sdk-console-wrapper">
-                  <div class="sdk-console-header">
-                    <div class="sdk-console-title">
-                      <i data-lucide="terminal"></i>
-                      <span>Intercepted SDK Event Stream</span>
-                      <span class="sdk-console-count" id="sdk-console-count">0 Events</span>
-                    </div>
-                    <div class="sdk-console-actions">
-                      <button type="button" class="sdk-btn-clear" id="sdk-btn-clear" title="Clear console stream">
-                        <i data-lucide="trash-2"></i> Clear
-                      </button>
-                    </div>
-                  </div>
-                  <div class="sdk-console-body" id="sdk-console-body" role="log" aria-live="polite">
-                    <!-- Event log items dynamically injected here -->
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 10. Accessibility Hub -->
-        <section class="docs-section" id="a11y-hub">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Universal Accessibility (a11y) Hub </h2>
-          <p class="docs-paragraph">
-            Implemented in <code>assets/js/a11y-engine.js</code>, the accessibility engine applies WCAG 2.1 AA compliant class toggles directly to <code>&lt;html&gt;</code>:
-          </p>
-          <ul>
-            <li><code>.a11y-reduced-motion</code>: Overrides all animation durations and transitions to <code>0.001ms</code>.</li>
-            <li><code>.a11y-high-contrast</code>: Boosts border contrasts to <code>#ffffff</code> and deepens dark backgrounds.</li>
-            <li><code>.a11y-large-text</code>: Scales base typography up by 15% across all headings, cards, and buttons.</li>
-            <li><code>.a11y-focus-highlight</code>: Applies a 3px neon high-visibility outline to all keyboard-focused interactive elements.</li>
-          </ul>
-        </section>
-
-        <!-- 10b. Spatial Audio Beacon -->
-        <section class="docs-section" id="a11y-audio-beacon">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Universal Spatial Audio Beacon &amp; Stereo Sonification</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>features/a11y-audio-beacon_PratikGiri/feature.js</code>, this subsystem provides real-time 3D binaural spatial sound guidance for blind and visually impaired players across 2D arcade games. Built on the native Web Audio API with zero external audio samples or dependencies:
-          </p>
-          <ul>
-            <li><strong>Stereo Panning Mapping:</strong> Translates horizontal coordinate positions into binaural stereo panning from <code>-1.0</code> (Hard Left) through <code>0.0</code> (Center) to <code>+1.0</code> (Hard Right) via <code>StereoPannerNode</code>.</li>
-            <li><strong>Vertical Frequency Sonification:</strong> Maps vertical coordinate positions to acoustic frequency pitch from <code>200 Hz</code> (bottom of screen) to <code>1200 Hz</code> (top of screen).</li>
-            <li><strong>Proximity Hazard Radar:</strong> Emits rhythmic radar pulses that dynamically accelerate in tempo (from <code>1000 ms</code> down to <code>100 ms</code>) as the player approaches screen boundaries or tracked hazards.</li>
-            <li><strong>Entity Sonification Signatures:</strong> Synthesizes unique spatial audio earcons for game elements: coins, hazards, beacons, boundary walls, portals, and powerups.</li>
-            <li><strong>Accessible Keyboard Shortcut:</strong> Rapidly toggle on or off using <kbd>Alt</kbd>+<kbd>B</kbd> (or via the Accessibility Hub drawer) with verbal screen-reader confirmation and state earcons.</li>
-          </ul>
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span>ArcadeVerse SDK Spatial Sonification API</span>
-              <button class="btn-copy-code" type="button" aria-label="Copy code snippet">
-                <i data-lucide="copy"></i> Copy
-              </button>
-            </div>
-            <pre><code class="language-javascript">// In-game entity audio sonification
-ArcadeVerse.a11y.sonifyEntity(player.x, player.y, 'coin');
-
-// Continuous player position reporting for beacon and radar
-ArcadeVerse.a11y.updatePlayerPosition(player.x, player.y, 800, 600);
-
-// Query audio beacon status
-if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
-  console.log("Spatial Audio Beacon active");
-}</code></pre>
-          </div>
-        </section>
-
-        <!-- 11. Trophy Certificate Engine -->
-        <section class="docs-section" id="trophy-engine">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Holographic Trophy Certificate Canvas </h2>
-          <p class="docs-paragraph">
-            Implemented in <code>features/trophy-card_Babin123456/feature.js</code>, this engine dynamically draws a high-resolution <code>1200x750</code> certificate on an offscreen <code>&lt;canvas&gt;</code>.
-          </p>
-          <p class="docs-paragraph">
-            It renders cyber matrix grids, luxury gradient borders, user GitHub profile avatar with CORS resolution, verified NSOC 2026 seal, Project Lead signature, and provides instant PNG download and clipboard copying.
-          </p>
-        </section>
-
-        <!-- 12. Keyboard Shortcuts -->
-        <section class="docs-section" id="shortcuts-engine">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Keyboard Shortcuts Engine </h2>
-          <p class="docs-paragraph">
-            Implemented in <code>features/keyboard-shortcuts_Babin123456/feature.js</code>, it injects a keyboard icon in the navbar and captures global hotkeys:
-          </p>
-          <ul>
-            <li><kbd>?</kbd> or <kbd>Shift</kbd>+<kbd>/</kbd>: Toggle Shortcuts Cheatsheet Modal</li>
-            <li><kbd>/</kbd>: Jump focus to game search bar</li>
-            <li><kbd>H</kbd> / <kbd>L</kbd> / <kbd>D</kbd> / <kbd>Q</kbd>: Rapid navigation to Home, Leaderboard, Docs, or FAQs</li>
-            <li><kbd>T</kbd>: Instant dark/light theme switch</li>
-            <li><kbd>M</kbd>: Instant audio mute/unmute toggle</li>
-            <li><kbd>Esc</kbd>: Close modal player, cheatsheet, or accessibility hub</li>
-          </ul>
-        </section>
-
-        <!-- DIY Hardware Controller Bridge -->
-        
-
-        <!-- 13. Recently Played -->
-        
-
-        <!-- 14b. Storage Resilience & Quota Engine -->
-        <section class="docs-section" id="storage-resilience">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Resilient LocalStorage Quota & Automatic Pruning Engine (#490)</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>assets/js/app.js</code> via <code>ArcadeStorageResilience</code>, this subsystem shields the platform from fatal <code>QuotaExceededError</code> (DOMException code 22) browser storage crashes when 5MB storage quotas are exhausted.
-          </p>
-          <ul>
-            <li><strong>Hierarchical Multi-Tier Eviction:</strong> When quota limits are reached, the engine automatically executes an LRU pruning sweep, first purging ephemeral network API caches, followed by stale recently-played session logs and telemetry.</li>
-            <li><strong>Strict Priority Protection:</strong> Essential user data—including favorited game IDs (<code>av_favorites</code>), custom star ratings, master audio configurations, and theme preferences—are permanently protected from eviction.</li>
-            <li><strong>Graceful Non-Intrusive HUD Alert:</strong> Displays an animated alert toast notifying the player: <em>"Storage quota full: old session logs were automatically cleaned up to preserve your favorites."</em></li>
-          </ul>
-        </section>
-
-        <!-- 15. Scoring & Leaderboard -->
-        <section class="docs-section" id="scoring-engine">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Live GitHub Sync & Scoring Engine </h2>
-          <p class="docs-paragraph">
-            Implemented in <code>assets/js/leaderboard.js</code>, this engine queries the GitHub REST API (<code>/repos/DebasmitaBose0/ArcadeVerse/contributors</code>) with a 30-minute LocalStorage TTL cache to protect against rate limits. It computes:
-          </p>
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-block-lang">Scoring Formula</span>
-            </div>
-            <pre class="code-pre"><code>Arcade Points = (Verified Games × 100)
-              + (Advanced Mechanics Bonus × 35)
-              + (Platform Feature PRs × 60)
-              + (Bug Fix / Quality PRs × 25)
-              + (Merged Git Commits × 5)
-              + (Bonus Multipliers)</code></pre>
-          </div>
-        </section>
-
-        <!-- 15b. Storage Manager Subsystem -->
-        
-
-        <!-- 15c. Retro Snapshot Studio -->
-        <section class="docs-section" id="snapshot-studio">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Retro Snapshot Studio & Canvas Engine</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>features/snapshot-studio_Babin123456/feature.js</code>, this subsystem enables players to capture instant gameplay screenshots directly from active game iframes and export them as retro Polaroid-style arcade cards.
-          </p>
-          <ul>
-            <li><strong>Cross-Frame Canvas Capture:</strong> Safely samples <code>&lt;canvas&gt;</code> rendering contexts from same-origin game instances.</li>
-            <li><strong>Stylized CRT Border Overlays:</strong> Injects dynamic game metadata, player handle, timestamp, and retro scanline vignette effects.</li>
-            <li><strong>Zero External Storage:</strong> 100% rendered client-side with instant data-URL download without uploading images to any third-party server.</li>
-          </ul>
-        </section>
-
-        <!-- 15c-2. Retro ASCII / ANSI Terminal Converter -->
-        <section class="docs-section" id="ascii-terminal-studio">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Retro ASCII & ANSI Canvas Art Terminal Converter</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>features/ascii-art-converter_PratikGiri/feature.js</code> and styled in <code>features/ascii-art-converter_PratikGiri/feature.css</code>, this subsystem translates dynamic game canvas frames into authentic 1980s retro ASCII and ANSI text cards for sharing across Discord, Reddit, BBS forums, and terminal MOTDs.
-          </p>
-          <ul>
-            <li><strong>Luminance Quantization:</strong> Downscales active game canvas frames into an 80x40 (or 60x30, 40x20) grid using standard ITU-R BT.709 perceived photometric luminance.</li>
-            <li><strong>Character Density Ramps:</strong> Maps pixel brightness to retro ramps (<code>@%#*+=-:. </code> or block characters <code>█▓▒░ </code>) with optional contrast and inversion controls.</li>
-            <li><strong>ANSI 16-Color Sequences:</strong> Quantizes RGB pixels into retro 16-color ANSI terminal escape sequences with stateful code caching to minimize payload bloat.</li>
-            <li><strong>Discord Code Block Sharing:</strong> Generates ready-to-paste <code>```ansi</code> and monospace code blocks with a live 2,000-character safety indicator badge.</li>
-            <li><strong>1-Click Multi-Format Export:</strong> Supports instant clipboard copying for Discord, Raw ASCII, Terminal ANSI, and text file (<code>.txt</code>) download.</li>
-          </ul>
-        </section>
-
-        <!-- 15c-3. Solarized Cyber Dual Thematic Mode Studio (#1374) -->
-        <section class="docs-section" id="theme-studio">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Solarized Cyber Dual Thematic Mode Studio & WCAG 2.1 Contrast Checker</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>assets/css/theme-solarized-cyber.css</code>, <code>assets/js/theme-customizer.js</code>, and <code>assets/js/theme-studio.js</code>, this subsystem precision-calibrates Ethan Schoonover's precision Solarized color system for high-contrast cyber arcade gaming under both direct ambient daylight and dark rooms.
-          </p>
-          <ul>
-            <li><strong>Scientifically Calibrated Solarized Dark Palette:</strong> Base03 <code>#002b36</code>, Base02 <code>#073642</code>, Cyan <code>#2aa198</code>, Yellow <code>#b58900</code>, with Base3 <code>#fdf6e3</code> delivering a mathematically guaranteed 13.92:1 contrast ratio (exceeding WCAG 2.1 Level AAA requirements).</li>
-            <li><strong>Scientifically Calibrated Solarized Light Palette:</strong> Base3 <code>#fdf6e3</code>, Base2 <code>#eee8d5</code>, Cyan <code>#2aa198</code>, Orange <code>#cb4b16</code>, with Base03 <code>#002b36</code> delivering anti-glare readability and a certified 13.92:1 contrast ratio.</li>
-            <li><strong>Dedicated Dual Mode Sub-Toggle:</strong> An integrated Solarized Dark / Solarized Light toggle within the theme studio and customizer for instant one-click switching.</li>
-            <li><strong>Mathematically Guaranteed Contrast:</strong> Strict WCAG 2.1 AAA contrast compliance across all text labels, badges, and button states in both lighting conditions.</li>
-            <li><strong>Zero Layout Shifts (CLS):</strong> Smooth color transitions across all component borders and backgrounds without geometric layout shift.</li>
-          </ul>
-        </section>
-
-        <!-- 15c-4. Authentic 1982 Vector Graphics Monochromatic Green Wireframe Theme (#1362) -->
-        <section class="docs-section" id="vector-green-theme">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Authentic 1982 Vector Graphics Monochromatic Green Wireframe Theme & Glow Matrix</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>assets/css/theme-vector-green.css</code> and integrated via <code>assets/js/theme-customizer.js</code> and <code>assets/js/theme-studio.js</code>, this theme accurately reproduces the golden age of arcade vector beam monitors (Battlezone, Asteroids, Tempest, Star Wars).
-          </p>
-          <ul>
-            <li><strong>Dedicated Vector Palette:</strong> Phosphor Green <code>#00ff66</code>, High-Beam Line <code>#55ff99</code>, and Deep Electron Black <code>#020d05</code>.</li>
-            <li><strong>Crisp 1px Neon Wireframe Rendering:</strong> Replaces solid cards, navigation bars, and modals with high-contrast 1px neon wireframe borders and translucent interior alpha fills (<code>rgba(0, 255, 102, 0.03)</code>).</li>
-            <li><strong>Phosphor Persistence Beam Glow:</strong> Multi-layered CSS text and box glows (<code>drop-shadow(0 0 6px #00ff66)</code>) simulating vector beam bloom and slow phosphor cathode decay.</li>
-            <li><strong>WCAG AA/AAA Contrast Compliance:</strong> High-Beam Line on Deep Electron Black achieves a contrast ratio of > 15:1, easily exceeding WCAG Level AA and AAA standards.</li>
-            <li><strong>Zero Layout Shifts:</strong> Instant theme activation with zero performance degradation or geometric shift.</li>
-          </ul>
-        </section>
-
-        <!-- 15c-5. Cyberpunk Neon Sunset Synthwave Outrun Theme Studio (#1365) -->
-        <section class="docs-section" id="synthwave-outrun-theme">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Cyberpunk Neon Sunset Synthwave Outrun Theme Studio</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>assets/css/theme-synthwave-outrun.css</code>, <code>assets/js/theme-customizer.js</code>, and <code>assets/js/theme-studio.js</code>, this subsystem brings an authentic 1980s Synthwave / Outrun retrofuturistic visual aesthetic to ArcadeVerse.
-          </p>
-          <ul>
-            <li><strong>Outrun Synthwave Color Matrix:</strong> Hot Magenta <code>#ff007f</code>, Electric Cyan <code>#00f0ff</code>, Sunset Tangerine <code>#ff7b00</code>, Deep Violet <code>#1a0033</code>, and Midnight Indigo <code>#0d001a</code>.</li>
-            <li><strong>Animated Wireframe Horizon Grid:</strong> Pure CSS perspective grid with an infinite forward-scrolling horizon line positioned beneath catalog header, respecting <code>prefers-reduced-motion</code> and accessibility classes.</li>
-            <li><strong>Retro Duotone Card Glows:</strong> Community game cards feature dynamic cyan-to-magenta duotone border glows and retro angled italic typography accents.</li>
-            <li><strong>Instant Switching & Persistence:</strong> Seamlessly integrated into <code>ThemeCustomizer</code> and <code>ThemeStudio</code> with instant switching and localStorage persistence.</li>
-            <li><strong>WCAG 2.1 AA/AAA Compliance:</strong> High contrast text rendering (&gt;14:1 contrast ratio) ensuring full accessibility across all buttons, badges, tables, and dialogs.</li>
-          </ul>
-        </section>
-          </ul>
-        </section>
-
-        <!-- 15d. Slot Reel Roulette Picker -->
-        <section class="docs-section" id="slot-reel">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Slot Reel Roulette Random Game Picker</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>features/slot-reel_Babin123456/feature.js</code>, this playful discoverability subsystem turns game selection into a classic triple-reel arcade slot machine.
-          </p>
-          <p class="docs-paragraph">
-            Reels spin through registered games with procedural Web Audio whirring sound effects, stopping sequentially with deceleration curves. Winning a roll highlights the selected game and provides a 1-click launch shortcut.
-          </p>
-        </section>
-
-        <!-- 15e. Custom Playlists System -->
-        
-
-        <!-- 15f. A-Z Catalog Jump Bar Navigation -->
-        <section class="docs-section" id="az-jump-bar">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">A-Z Catalog Jump Bar Navigation</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>assets/js/app.js</code>, the A-Z Jump Bar provides rapid alphabetical indexing across all <span data-av-registry-count="games">612+</span> registered titles.
-          </p>
-          <ul>
-            <li><strong>Dynamic Availability Scanning:</strong> Buttons for letters with zero matching games are automatically dimmed, disabled, and given <code>aria-disabled</code> accessibility tags.</li>
-            <li><strong>Keyboard Toolbar Navigation:</strong> Supports left and right arrow key traversing with wrapped focus cycling.</li>
-            <li><strong>Combined Filtering:</strong> Fully integrates with category pills, faceted duration filters, control scheme chips, and the search omnibar.</li>
-          </ul>
-        </section>
-
-        <!-- 15g. Theme Sync Engine & Contributor UI Guidelines -->
-        <section class="docs-section" id="theme-sync">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">System prefers-color-scheme Live Sync Engine & UI Guidelines</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>assets/js/theme-sync-engine.js</code>, this service listens for operating system color scheme changes via <code>window.matchMedia('(prefers-color-scheme: dark)')</code>.
-          </p>
-          <p class="docs-paragraph">
-            It dynamically synchronizes CSS root tokens without requiring page reloads while respecting explicit user manual overrides saved in LocalStorage.
-          </p>
-
-          <h3 id="ui-theme-preview" style="margin-top: 1.8rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
-            <i data-lucide="palette"></i> Contributor UI Guidelines: Live Theme Comparison Preview
-          </h3>
-          <p class="docs-paragraph">
-            All ArcadeVerse community contributions must support both Light and Dark modes with verified <strong>WCAG 2.1 AAA</strong> contrast ratios (minimum 7:1 for normal body text, 4.5:1 for large display elements). Drag the interactive split slider below to inspect component boundaries, button states, and contrast ratios in real time:
-          </p>
-
-          <!-- Interactive Split Theme Preview Widget (#706) -->
-          <div class="theme-comparison-card" id="theme-comparison-card">
-            <!-- Header Toolbar -->
-            <div class="theme-comparison-toolbar">
-              <div class="theme-comparison-toolbar-left">
-                <span class="theme-badge dark"><i data-lucide="moon"></i> Dark Theme (Left)</span>
-                <span class="theme-badge light"><i data-lucide="sun"></i> Light Theme (Right)</span>
-              </div>
-              <div class="theme-comparison-presets">
-                <button type="button" class="preset-btn" data-split="0">100% Dark</button>
-                <button type="button" class="preset-btn active" data-split="50">50 / 50 Split</button>
-                <button type="button" class="preset-btn" data-split="100">100% Light</button>
-              </div>
-            </div>
-
-            <!-- Split Preview Canvas Viewport -->
-            <div class="theme-split-viewport" id="theme-split-viewport">
-              <!-- Dark Theme Layer (Base / Underneath) -->
-              <div class="theme-layer theme-dark-layer">
-                <div class="theme-preview-content">
-                  <div class="preview-header">
-                    <span class="preview-badge wcag-aaa"><i data-lucide="check-circle-2"></i> WCAG AAA 15.9:1</span>
-                    <h4>Cyber Matrix Arena</h4>
-                    <p class="preview-subtext">Quantum particle collision simulator with retro neon aesthetics.</p>
-                  </div>
-                  <div class="preview-components">
-                    <div class="preview-btn-group">
-                      <button type="button" class="preview-btn primary"><i data-lucide="play"></i> Launch Game</button>
-                      <button type="button" class="preview-btn secondary"><i data-lucide="info"></i> Details</button>
-                      <span class="preview-pill"><i data-lucide="trophy"></i> 2,450 pts</span>
-                    </div>
-                    <div class="preview-card-sample">
-                      <div class="preview-card-top">
-                        <span class="preview-tag">Arcade / Physics</span>
-                        <span class="preview-rating"><i data-lucide="star"></i> 4.9</span>
-                      </div>
-                      <div class="preview-metric-row">
-                        <span>Background: <code>#0f172a</code></span>
-                        <span>Foreground: <code>#f8fafc</code></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Light Theme Layer (Overlay / Clipped) -->
-              <div class="theme-layer theme-light-layer" id="theme-light-layer" style="width: 50%;">
-                <div class="theme-preview-content">
-                  <div class="preview-header">
-                    <span class="preview-badge wcag-aaa light"><i data-lucide="check-circle-2"></i> WCAG AAA 16.2:1</span>
-                    <h4>Cyber Matrix Arena</h4>
-                    <p class="preview-subtext">Quantum particle collision simulator with retro neon aesthetics.</p>
-                  </div>
-                  <div class="preview-components">
-                    <div class="preview-btn-group">
-                      <button type="button" class="preview-btn primary light"><i data-lucide="play"></i> Launch Game</button>
-                      <button type="button" class="preview-btn secondary light"><i data-lucide="info"></i> Details</button>
-                      <span class="preview-pill light"><i data-lucide="trophy"></i> 2,450 pts</span>
-                    </div>
-                    <div class="preview-card-sample light">
-                      <div class="preview-card-top">
-                        <span class="preview-tag light">Arcade / Physics</span>
-                        <span class="preview-rating light"><i data-lucide="star"></i> 4.9</span>
-                      </div>
-                      <div class="preview-metric-row light">
-                        <span>Background: <code>#f8fafc</code></span>
-                        <span>Foreground: <code>#0f172a</code></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Interactive Split Handle Divider -->
-              <div class="theme-split-divider" id="theme-split-divider" style="left: 50%;">
-                <div class="theme-split-handle">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- Invisible Drag Slider Overlay for Mouse, Touch, & Keyboard Navigation -->
-              <input type="range" min="0" max="100" value="50" class="theme-split-range-input" id="theme-split-range" aria-label="Slide to compare Light and Dark theme preview">
-            </div>
-
-            <!-- Footer Caption -->
-            <div class="theme-comparison-footer">
-              <span class="contrast-hint"><i data-lucide="shield-check"></i> Contrast Ratio: <strong>15.9:1 (Dark)</strong> / <strong>16.2:1 (Light)</strong> &mdash; 100% WCAG 2.1 AAA Compliant</span>
-              <span class="drag-hint"><i data-lucide="move-horizontal"></i> Drag slider or use arrow keys to inspect</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- 15h. Report Bug Helper Diagnostic -->
-        <section class="docs-section" id="bug-report-helper">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Game Bug Report Diagnostic Helper</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>features/report-bug-helper_Babin123456/feature.js</code>, every game card and modal launcher includes an integrated bug reporting trigger.
-          </p>
-          <p class="docs-paragraph">
-            Clicking it opens a pre-filled GitHub Issue template containing the target game ID, author github username, browser user agent, viewport resolution, and active error logs, streamlining triage for community maintainers.
-          </p>
-        </section>
-
-        <section class="docs-section" id="wallpaper-studio" data-wallpaper-studio>
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Wallpaper Studio</h2>
-          <p class="docs-paragraph">Turn 24 distinct games from the community catalog into a retro wallpaper. Choose your screen size, tint and CRT texture, then download a lossless PNG. Everything is composed in your browser.</p>
-          <form class="av-wallpaper-form">
-            <label>Wallpaper size<select name="size"><option value="desktop">Desktop Full HD · 1920 × 1080</option><option value="uhd">4K UHD · 3840 × 2160</option><option value="phone">Mobile Phone · 1080 × 1920</option></select></label>
-            <label>Color tint<select name="tint"><option value="synthwave">Synthwave Cyan / Pink</option><option value="matrix">Matrix Green</option><option value="amber">Classic Amber</option></select></label>
-            <label for="wallpaper-scanlines">CRT scanline intensity <output for="wallpaper-scanlines">35%</output><input id="wallpaper-scanlines" name="scanlines" type="range" min="0" max="100" value="35"></label>
-            <label class="av-wallpaper-check"><input name="logo" type="checkbox" checked> Glowing center logo</label>
-            <div class="av-wallpaper-actions"><button type="submit" class="btn btn-primary">Generate new mix</button><button type="button" class="btn btn-secondary" data-wallpaper-cancel disabled>Cancel</button><button type="button" class="btn btn-secondary" data-wallpaper-download disabled>Download PNG</button></div>
-          </form>
-          <progress class="av-wallpaper-progress" max="24" value="0" aria-label="Game cards composed"></progress>
-          <p class="av-wallpaper-status" data-wallpaper-status role="status" aria-live="polite">Choose Generate new mix to preview your wallpaper. No image is generated until you ask.</p>
-          <div class="av-wallpaper-preview" data-wallpaper-preview><p>Your wallpaper preview appears here.</p></div>
-          <p class="av-wallpaper-caption" data-wallpaper-caption></p>
-          <details><summary>Games in the completed mix</summary><ol class="av-wallpaper-games" data-wallpaper-games></ol></details>
-        </section>
-
-        <!-- 15i. 3D Flip Card & Quick Manual Schematic (Issue #1102) -->
-        <section class="docs-section" id="card-flip-manual">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Dynamic 3D Flip Card &amp; Vector Controls Manual</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>assets/js/card-flip-manual.js</code> and styled in <code>assets/css/card-flip-manual.css</code>, every catalog game card includes an interactive 3D perspective flip button (&ldquo;Controls &amp; Manual&rdquo;).
-          </p>
-          <p class="docs-paragraph">
-            Activating the flip rotates the card 180 degrees along its Y-axis at a solid 60 FPS, presenting a retro cyberpunk blueprint layout on the reverse side:
-          </p>
-          <ul>
-            <li><strong>Vector Keyboard Diagram:</strong> Highlights WASD, Directional Arrows, Spacebar, and Mouse controls dynamically based on the game's metadata and category.</li>
-            <li><strong>2-Sentence Objective Manual:</strong> Formulates a crisp, contextual briefing outlining the game's primary mission and strategic victory rules extracted from <code>game.json</code>.</li>
-            <li><strong>Direct Launcher:</strong> A dedicated &ldquo;Launch Game&rdquo; button initiates gameplay without requiring the player to flip back first.</li>
-            <li><strong>Accessibility &amp; Touch:</strong> Keyboard accessible via Space/Enter, automatic flip-back when focus leaves the card or on Escape, and full compliance with <code>prefers-reduced-motion</code>.</li>
-          </ul>
-        </section>
-
-        <!-- 16. Coding Standards -->
-        <section class="docs-section" id="code-standards">
-          <span class="docs-section-tag">05 / Policies & Standards</span>
-          <h2 class="docs-section-title">Coding Standards & Quality Rules </h2>
-          <p class="docs-paragraph">
-            To ensure code longevity, maintainability, and clean PR evaluations:
-          </p>
-          <ul>
-            <li><strong>Strict Mode:</strong> All JavaScript should run in strict mode (<code>'use strict';</code>) or modern ES modules.</li>
-            <li><strong>Zero Console Pollution:</strong> Remove all temporary <code>console.log()</code> statements before submitting PRs.</li>
-            <li><strong>Clean Event Delegation:</strong> Remove any window-level event listeners when your game resets or unmounts.</li>
-            <li><strong>No Inline Inline Styles in HTML:</strong> Keep CSS in <code>style.css</code>.</li>
-          </ul>
-        </section>
-
-        <!-- 17. Asset Rules -->
-        <section class="docs-section" id="assets-rules">
-          <span class="docs-section-tag">05 / Policies & Standards</span>
-          <h2 class="docs-section-title">Asset Licensing & Copyright </h2>
-          <p class="docs-paragraph">
-            ArcadeVerse is licensed under the <strong>MIT License</strong>. All assets integrated into community games must be compatible with MIT redistribution. Plagiarized copyrighted sprites, proprietary game ROMs, commercial soundtracks, or telemetry trackers will lead to immediate rejection of your pull request.
-          </p>
-
-          <h3 class="docs-subsection-title">Automated Asset Verification Architecture</h3>
-          <p class="docs-paragraph">
-            ArcadeVerse maintains an automated asset verification and security architecture built into the pre-flight test runner (<code>scripts/validate-games.js</code>). The audit runner guarantees that community contributions never ship with missing resources or broken relative pathways.
-          </p>
-          <div class="docs-table-container">
-            <table class="docs-spec-table">
-              <thead>
-                <tr>
-                  <th style="width: 25%;">Asset Category</th>
-                  <th style="width: 45%;">Extraction Mechanism</th>
-                  <th style="width: 30%;">Failure Consequence</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>Stylesheets &amp; Fonts</code></td>
-                  <td><code>&lt;link href&gt;</code> regex resolution</td>
-                  <td><span style="color: #ef4444; font-weight: 600;">Build Rejection</span></td>
-                </tr>
-                <tr>
-                  <td><code>Runtime Scripts</code></td>
-                  <td><code>&lt;script src&gt;</code> relative path validator</td>
-                  <td><span style="color: #ef4444; font-weight: 600;">Build Rejection</span></td>
-                </tr>
-                <tr>
-                  <td><code>Sprites &amp; Textures</code></td>
-                  <td><code>&lt;img src&gt;</code> &amp; <code>new Image().src</code> parsing</td>
-                  <td><strong class="docs-build-warning">Warning / Failure</strong></td>
-                </tr>
-                <tr>
-                  <td><code>Audio Effects (SFX)</code></td>
-                  <td><code>new Audio("...")</code> &amp; <code>&lt;source src&gt;</code> audit</td>
-                  <td><strong class="docs-build-warning">Soft Warning</strong></td>
-                </tr>
-                <tr>
-                  <td><code>CSS Background Media</code></td>
-                  <td><code>url(...)</code> parser with SVG filter bypass</td>
-                  <td><span style="color: #ef4444; font-weight: 600;">Build Rejection</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p class="docs-paragraph">
-            To run the asset verification suite locally across both community games and parent platform hub pages:
-          </p>
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-block-lang">Bash</span>
-              <button class="btn-copy-code" type="button"><i data-lucide="copy"></i> Copy</button>
-            </div>
-            <pre class="code-pre"><code># Run full asset integrity and security scan:
-node scripts/validate-games.js --audit-hub --strict-assets</code></pre>
-          </div>
-        </section>
-
-        <!-- 18. Dynamic Badging & Search Indexing -->
-        <section class="docs-section" id="category-badging">
-          <span class="docs-section-tag">06 / Platform UX Architecture</span>
-          <h2 class="docs-section-title">Dynamic Category Badging & Fuzzy Suggestions</h2>
-          <p class="docs-paragraph">
-            The ArcadeVerse catalog dynamically scans <code>GAMES_REGISTRY</code> upon initialization and continuously synchronizes category game counts across all active filter tabs.
-          </p>
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-lang-label">JavaScript (Catalog Engine)</span>
-              <button type="button" class="btn-copy-code" data-copy-target="category-pill-sample" title="Copy Code Snippet">
-                <i data-lucide="copy"></i> Copy
-              </button>
-            </div>
-            <pre><code id="category-pill-sample">// Dynamic category pill count synchronization
-function updateCategoryPillCounts() {
-  const counts = { all: GAMES_REGISTRY.length, favorites: getFavorites().size, halloween: 0 };
-  GAMES_REGISTRY.forEach((g) => {
-    const cat = (g.category || "").toLowerCase();
-    counts[cat] = (counts[cat] || 0) + 1;
-    if (g.tags?.includes("halloween") || cat.includes("horror")) {
-      counts.halloween++;
-    }
-  });
-
-  categoryPills.forEach((pill) => {
-    const categoryKey = pill.getAttribute("data-category").toLowerCase();
-    const badge = pill.querySelector(".pill-count-badge");
-    if (badge) badge.textContent = counts[categoryKey] ?? 0;
-  });
-}</code></pre>
-          </div>
-          <p class="docs-paragraph">
-            When user search queries yield zero results, a fuzzy Levenshtein distance matcher inspects registered tags, authors, and game titles, providing 1-click interactive correction chips to guide discovery without frustration.
-          </p>
-
-          <h3 class="docs-subsection-title">Fuzzy Suggestion Heuristics</h3>
-          <p class="docs-paragraph">
-            The fuzzy recommendation pipeline evaluates query distance against platform vocabulary through a multi-tier matching strategy:
-          </p>
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <span class="code-lang-label">JavaScript (Levenshtein Distance Engine)</span>
-              <button type="button" class="btn-copy-code" data-copy-target="fuzzy-scoring-sample" title="Copy Code Snippet">
-                <i data-lucide="copy"></i> Copy
-              </button>
-            </div>
-            <pre><code id="fuzzy-scoring-sample">function getSmartSuggestions(query, category) {
-  if (!query) return ["All", "Arcade", "Puzzle", "Retro", "Action"];
-  const q = query.toLowerCase().trim();
-  const pool = new Set();
-  GAMES_REGISTRY.forEach(g => {
-    if (g.category) pool.add(g.category);
-    g.tags?.forEach(t => pool.add(t));
-  });
-  const scored = [];
-  pool.forEach(term => {
-    const t = term.toLowerCase();
-    let score = 0;
-    if (t.startsWith(q)) score = 100 - (t.length - q.length);
-    else if (t.includes(q)) score = 80 - (t.length - q.length);
-    else {
-      const dist = levenshteinDistance(q, t);
-      if (dist <= 2) score = 60 - dist * 15;
-    }
-    if (score > 0) scored.push({ term, score });
-  });
-  return scored.sort((a, b) => b.score - a.score).slice(0, 4).map(s => s.term);
-}</code></pre>
-          </div>
-          <div class="docs-callout callout-info">
-            <div class="callout-icon"><i data-lucide="info"></i></div>
-            <div class="callout-body">
-              <strong>Interactive Chip Injection:</strong> Clicking any recommendation chip instantly updates the active filter category or updates the search bar, executing a silky-smooth catalog re-render with zero full-page reloads.
-            </div>
-          </div>
-        </section>
-
-        
-
-        
-
-      </article>
-
-      <footer class="footer">
-        <div class="footer-inner-wrap" style="max-width: 1280px; margin: 0 auto;">
-          <div class="footer-admin-strip">
-            <div class="footer-admin-left">
-              <span class="footer-admin-badge"><i data-lucide="shield-check" style="width: 13px; height: 13px;"></i> Project Administration</span>
-              <div class="footer-admin-details">
-                <strong class="footer-admin-name">Debasmita Bose</strong>
-                <span class="footer-admin-event">• NSOC Winter Edition 2026</span>
-              </div>
-            </div>
-            <div class="footer-admin-right">
-              <span class="footer-admin-status"><span class="status-dot"></span> Accepting Manual PRs</span>
-              <a href="contributing.html" class="btn btn-github-highlight btn-sm" style="padding: 0.35rem 0.85rem; font-size: 0.8rem;">
-                <i data-lucide="git-pull-request" style="width: 13px; height: 13px;"></i> Contribute
-              </a>
-            </div>
+          <div class="docs-mini-card">
+            <h3>Dark-First Themes</h3>
+            <p>Defaults to Dark mode with persistent <code>localStorage</code> theme switching across all pages.</p>
           </div>
         </div>
-        <div class="footer-container">
-          <div class="footer-col">
-            <div class="logo">
-              <img src="assets/public/brand-logo.webp" alt="ArcadeVerse Logo" class="brand-logo-img" width="34" height="34">
-              <span class="logo-text">Arcade<span class="gradient-accent">Verse</span></span>
-            </div>
-            <p class="footer-desc">An open-source flagship gaming initiative for NSOC Winter Edition 2026. Designed for seamless, conflict-free manual open source contributions.</p>
-            <div class="footer-cta-wrapper" style="margin-top: 1.4rem;">
-              <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer" class="btn btn-github-highlight" title="Star and view ArcadeVerse on GitHub">
-                <span class="github-star-icon"><i data-lucide="star"></i></span>
-                <span class="github-btn-text">GitHub</span>
-              </a>
-            </div>
-          </div>
+      </section>
 
-          <div class="footer-col">
-            <h4>Explore Platform</h4>
-            <ul class="footer-list">
-              <li><a href="index.html"><i data-lucide="gamepad-2"></i> Explore All Games</a></li>
-              <li><a href="leaderboard.html"><i data-lucide="trophy"></i> Hall of Fame</a></li>
-              <li><a href="docs.html"><i data-lucide="file-code-2"></i> Documentation</a></li>
-              <li><a href="faqs.html"><i data-lucide="help-circle"></i> FAQs</a></li>
-              <li><a href="contributing.html"><i data-lucide="book-open"></i> Contributor Guidelines</a></li>
-            </ul>
-          </div>
+      <section class="docs-section" id="project-structure">
+        <span class="docs-section-tag">01 / Overview</span>
+        <h2 class="docs-section-title">Project Structure</h2>
+        <pre class="code-pre"><code>ArcadeVerse/
+├── index.html                 # Homepage &amp; catalog launcher
+├── leaderboard.html           # Hall of Fame &amp; contributor stats
+├── docs.html                  # Developer documentation (this page)
+├── faqs.html                  # Frequently asked questions
+├── contributing.html          # Contributor guidelines page
+├── code-of-conduct.html       # Community conduct policies
+├── privacy.html / terms.html  # Legal pages
+├── embed.html / 404.html      # Embed frame &amp; fallback page
+├── sw.js                      # Network-first Service Worker
+├── manifest.webmanifest       # PWA manifest
+├── vercel.json / package.json # Deployment &amp; tooling config
+├── assets/
+│   ├── css/                   # Core &amp; theme stylesheets
+│   ├── js/                    # Navbar, registry, modal, theme, a11y
+│   └── img/                   # Active hero banner artwork
+├── games/                     # Isolated game directories
+├── features/                  # Modular feature enhancements
+├── schemas/                   # JSON Schema validation files
+├── scripts/                   # Core build &amp; validation CLI tools
+└── .github/
+    ├── ISSUE_TEMPLATE/        # Issue templates
+    └── workflows/
+        └── build-registry.yml # Automated games-registry.js builder</code></pre>
+      </section>
 
-          <div class="footer-col">
-            <h4>Legal &amp; Policies</h4>
-            <ul class="footer-list">
-              <li><a href="terms.html"><i data-lucide="file-text"></i> Terms of Service</a></li>
-              <li><a href="privacy.html"><i data-lucide="shield"></i> Privacy Policy</a></li>
-              <li><a href="code-of-conduct.html"><i data-lucide="heart-handshake"></i> Code of Conduct</a></li>
-              <li><a href="https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer"><i data-lucide="lock"></i> Security Policy</a></li>
-              <li><a href="https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><i data-lucide="file-check"></i> MIT License</a></li>
-            </ul>
-          </div>
+      <section class="docs-section" id="game-spec">
+        <span class="docs-section-tag">02 / Building Games</span>
+        <h2 class="docs-section-title">Mandatory 4-File Game Specification</h2>
+        <p class="docs-paragraph">
+          Every new game belongs inside <code>games/&lt;game-slug&gt;_&lt;github-handle&gt;/</code> and contains exactly four core files:
+        </p>
+        <ul class="docs-list">
+          <li><strong><code>index.html</code></strong> — Semantic game shell, HUD bar (score, best, level/lives), Start/Pause/Game Over overlays, and accessible controls.</li>
+          <li><strong><code>style.css</code></strong> — Responsive desktop &amp; mobile layout, crisp typography, theme-safe contrast, and <code>prefers-reduced-motion</code> fallbacks.</li>
+          <li><strong><code>game.js</code></strong> — Game loop (<code>requestAnimationFrame</code>), keyboard + pointer/touch input, escalating difficulty, <code>localStorage</code> best score, and clean restart.</li>
+          <li><strong><code>game.json</code></strong> — Metadata descriptor matching <code>schemas/game.schema.json</code>.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="game-json">
+        <span class="docs-section-tag">02 / Building Games</span>
+        <h2 class="docs-section-title">game.json Schema</h2>
+        <pre class="code-pre"><code>{
+  "id": "prism-echo-breaker_yourhandle",
+  "title": "Prism Echo Breaker",
+  "description": "Aim photon beams through rotating prisms to shatter crystal nodes.",
+  "author": "yourhandle",
+  "category": "Puzzle",
+  "entry": "index.html",
+  "controls": "Arrow keys / mouse to aim, Space or click to fire, P to pause, R to restart",
+  "tags": ["puzzle", "arcade", "canvas"]
+}</code></pre>
+      </section>
+
+      <section class="docs-section" id="isolation">
+        <span class="docs-section-tag">02 / Building Games</span>
+        <h2 class="docs-section-title">Iframe Isolation &amp; Sandbox Standards</h2>
+        <p class="docs-paragraph">
+          Games render inside the hub's modal player <code>&lt;iframe&gt;</code>. Keep all styles, scripts, and state strictly inside your game folder, avoid mutating parent DOM globals, and prefix any <code>localStorage</code> keys with your game ID (for example, <code>arcadeverse_&lt;slug&gt;_best</code>).
+        </p>
+      </section>
+
+      <section class="docs-section" id="core-scripts">
+        <span class="docs-section-tag">03 / Tooling &amp; Automation</span>
+        <h2 class="docs-section-title">Core Scripts</h2>
+        <p class="docs-paragraph">Only the essential Node.js maintenance tools are kept in <code>scripts/</code>:</p>
+        <ul class="docs-list">
+          <li><strong><code>scripts/build-registry.js</code></strong> — Compiles <code>assets/js/games-registry.js</code> from all game manifests.</li>
+          <li><strong><code>scripts/contributor-overrides.json</code></strong> — Optional display-name and profile overrides for the registry builder.</li>
+          <li><strong><code>scripts/validate-games.js</code></strong> — Validates game folders and <code>game.json</code> files against <code>schemas/game.schema.json</code>.</li>
+          <li><strong><code>scripts/validate-features.js</code></strong> — Validates modular directories under <code>features/</code>.</li>
+          <li><strong><code>scripts/create-game.js</code></strong> — Scaffolds a clean 4-file game directory.</li>
+          <li><strong><code>scripts/verify-registry-integrity.js</code></strong> &amp; <strong><code>scripts/verify-catalog-syntax.js</code></strong> — Quick integrity and syntax checks.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="registry-workflow">
+        <span class="docs-section-tag">03 / Tooling &amp; Automation</span>
+        <h2 class="docs-section-title">Registry Automation</h2>
+        <p class="docs-paragraph">
+          Do not hand-edit <code>assets/js/games-registry.js</code> when adding a game. The GitHub Actions workflow <code>.github/workflows/build-registry.yml</code> runs <code>scripts/build-registry.js</code> to regenerate the registry cleanly and avoid merge conflicts.
+        </p>
+      </section>
+
+      <section class="docs-section" id="theme-system">
+        <span class="docs-section-tag">04 / Platform Subsystems</span>
+        <h2 class="docs-section-title">Theme System &amp; Persistence</h2>
+        <p class="docs-paragraph">
+          ArcadeVerse defaults to <strong>Dark mode</strong> (<code>data-theme="dark"</code>) on initial load before any preference is saved. Switching themes via the Settings modal or Theme Studio writes the active theme ID to <code>localStorage</code> under <code>arcadeverse-theme</code>, <code>arcadeverse_theme</code>, and <code>arcadeverse_theme_mode</code>, and a lightweight pre-paint script in the <code>&lt;head&gt;</code> of every page restores it immediately without flashing.
+        </p>
+      </section>
+
+      <section class="docs-section" id="vector-green-theme">
+        <span class="docs-section-tag">04 / Platform Subsystems</span>
+        <h2 class="docs-section-title">Vector Green Wireframe Theme</h2>
+        <p class="docs-paragraph">
+          Implemented in <code>assets/css/theme-vector-green.css</code>, this retro CRT theme recreates classic 1982 monochromatic vector arcade monitors using phosphor green (<code>#00ff66</code>), high-beam highlights (<code>#55ff99</code>), and deep electron black (<code>#020d05</code>) with crisp 1px wireframe borders.
+        </p>
+      </section>
+
+      <section class="docs-section" id="page-transitions">
+        <span class="docs-section-tag">04 / Platform Subsystems</span>
+        <h2 class="docs-section-title">Smooth Page Loader</h2>
+        <p class="docs-paragraph">
+          Handled by <code>bindPageTransitionLoader()</code> in <code>assets/js/navbar.js</code> using capture-phase click delegation. Navigating between any platform pages (Home, Leaderboard, Docs, FAQs, Contributing, Code of Conduct, Privacy, Terms) displays a crisp, non-blur circular spinner overlay (<code>#page-transition-loader</code>) before transitioning. The loader auto-creates itself if a subpage omits the markup.
+        </p>
+      </section>
+
+      <section class="docs-section" id="service-worker">
+        <span class="docs-section-tag">04 / Platform Subsystems</span>
+        <h2 class="docs-section-title">Caching &amp; Service Worker (sw.js)</h2>
+        <p class="docs-paragraph">
+          <code>sw.js</code> uses a <strong>Network-First</strong> strategy with <code>{ cache: 'no-store' }</code> for HTML, CSS, JS, JSON, and webmanifest requests so updates appear immediately while online, falling back to the cached shell only when offline.
+        </p>
+      </section>
+
+      <section class="docs-section" id="accessibility">
+        <span class="docs-section-tag">04 / Platform Subsystems</span>
+        <h2 class="docs-section-title">Accessibility Hub</h2>
+        <p class="docs-paragraph">
+          Managed by <code>assets/js/a11y-engine.js</code> and <code>assets/css/a11y-engine.css</code>, providing reduced-motion support, keyboard focus visibility, and accessible controls from the Settings modal. Backdrop blur is disabled while the drawer is closed to keep rendering sharp.
+        </p>
+      </section>
+
+      <section class="docs-section" id="shortcuts-engine">
+        <span class="docs-section-tag">04 / Platform Subsystems</span>
+        <h2 class="docs-section-title">Keyboard Shortcuts</h2>
+        <p class="docs-paragraph">Implemented in <code>features/keyboard-shortcuts_Babin123456/feature.js</code>:</p>
+        <ul class="docs-list">
+          <li><strong><kbd>?</kbd> / <kbd>Shift</kbd>+<kbd>/</kbd></strong> — Toggle shortcuts cheatsheet modal</li>
+          <li><strong><kbd>/</kbd></strong> — Focus the game search bar</li>
+          <li><strong><kbd>H</kbd> / <kbd>L</kbd> / <kbd>D</kbd> / <kbd>Q</kbd></strong> — Navigate to Home, Leaderboard, Docs, or FAQs</li>
+          <li><strong><kbd>T</kbd></strong> — Toggle Dark/Light theme (or Theater Mode while a game is open)</li>
+          <li><strong><kbd>M</kbd></strong> — Mute/unmute audio</li>
+          <li><strong><kbd>Esc</kbd></strong> — Close active modal, cheatsheet, or Accessibility Hub</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="coding-standards">
+        <span class="docs-section-tag">05 / Standards</span>
+        <h2 class="docs-section-title">Coding Standards</h2>
+        <ul class="docs-list">
+          <li>Zero external bundlers or framework build steps—ship pure HTML, CSS, and Vanilla JS.</li>
+          <li>Support both desktop and mobile viewports with clean keyboard and touch controls.</li>
+          <li>Respect <code>prefers-reduced-motion</code> and keep background audio <strong>off by default</strong>.</li>
+          <li>Keep modal/drawer overlays free of inactive <code>backdrop-filter</code> blur.</li>
+          <li>Avoid modifying unrelated games or shared platform files when adding a new game.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="asset-licensing">
+        <span class="docs-section-tag">05 / Standards</span>
+        <h2 class="docs-section-title">Asset Licensing</h2>
+        <p class="docs-paragraph">
+          Use original vector/canvas graphics, procedural Web Audio synthesis, or properly licensed open-source assets (such as Lucide icons) in every game and platform module. Do not commit copyrighted sprites, fonts, or audio tracks without explicit permission.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 ArcadeVerse — Open-Source Community Arcade (NSOC '26)</p>
+        <div class="footer-bottom-links">
+          <a href="terms.html"><i data-lucide="file-text" aria-hidden="true"></i> Terms</a>
+          <span>•</span>
+          <a href="privacy.html"><i data-lucide="shield" aria-hidden="true"></i> Privacy</a>
+          <span>•</span>
+          <a href="docs.html"><i data-lucide="book-open" aria-hidden="true"></i> Docs</a>
+          <span>•</span>
+          <a href="faqs.html"><i data-lucide="help-circle" aria-hidden="true"></i> FAQs</a>
+          <span>•</span>
+          <a href="contributing.html"><i data-lucide="git-pull-request" aria-hidden="true"></i> Contributing</a>
+          <span>•</span>
+          <a href="code-of-conduct.html"><i data-lucide="scale" aria-hidden="true"></i> Code of Conduct</a>
+          <span>•</span>
+          <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer"><i data-lucide="github" aria-hidden="true"></i> GitHub Repository</a>
         </div>
+      </div>
+    </div>
+  </footer>
 
-        <div class="footer-bottom">
-          <div class="footer-bottom-content">
-            <p>© 2026 ArcadeVerse • Open Source under MIT License • NSOC Winter Edition 2026</p>
-            <div class="footer-bottom-links">
-              <a href="terms.html">Terms</a>
-              <span>•</span>
-              <a href="privacy.html">Privacy</a>
-              <span>•</span>
-              <a href="docs.html">Docs</a>
-              <span>•</span>
-              <a href="faqs.html">FAQs</a>
-              <span>•</span>
-              <a href="contributing.html">Contributing</a>
-              <span>•</span>
-              <a href="code-of-conduct.html">Code of Conduct</a>
-              <span>•</span>
-              <a href="index.html?open=synth-studio" id="footer-synth-studio-btn">Synth Studio</a>
-              <span>•</span>
-              <button type="button" class="footer-link-btn" id="footer-storage-manager-btn">Storage</button>
-              <span>•</span>
-              <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-            </div>
-          </div>
-        </div>
-      </footer>
-      </div> <!-- End .docs-content-pane -->
-    </div> <!-- End .docs-viewport-container -->
-
-  <!-- Page Transition Circular Loader -->
   <div id="page-transition-loader" class="page-loader-overlay" aria-hidden="true">
     <div class="loader-spinner-wrap">
       <div class="loader-spinner-circle"></div>
@@ -1722,734 +565,29 @@ function updateCategoryPillCounts() {
     </div>
   </div>
 
-  <!-- Back to Top Floating Button -->
-  <button class="back-to-top-btn" id="back-to-top-btn" type="button" aria-label="Back to top" title="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="m18 15-6-6-6 6"/>
-    </svg>
-  </button>
-
-  <!-- Scripts -->
   <script src="assets/js/navbar.js"></script>
-  <script src="features/crt-page-transitions_pratikadamas/feature.js"></script>
-  <script src="assets/js/games-registry.js"></script>
-  <script src="features/arcade-wallpaper-generator_divyanshAgarwal123/feature.js"></script>
-  <script src="features/a11y-audio-beacon_PratikGiri/feature.js"></script>
+  <script src="assets/js/theme-customizer.js"></script>
+  <script src="assets/js/theme-studio.js"></script>
   <script src="assets/js/a11y-engine.js"></script>
-  <script src="assets/js/sound-engine.js"></script>
   <script src="features/keyboard-shortcuts_Babin123456/feature.js"></script>
-  <script src="assets/js/network-detector.js"></script>
-  <script src="features/arcade-audio_Babin123456/feature.js"></script>
-  <script src="assets/js/arcadeverse-sdk.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Copy code snippet buttons
-      document.querySelectorAll('.btn-copy-code').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const wrapper = btn.closest('.code-block-wrapper');
-          if (!wrapper) return;
-          const pre = wrapper.querySelector('pre code');
-          if (!pre) return;
-          try {
-            await navigator.clipboard.writeText(pre.textContent);
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = '<i data-lucide="check"></i> Copied!';
-            if (window.lucide) lucide.createIcons();
-            setTimeout(() => {
-              btn.innerHTML = originalHTML;
-              if (window.lucide) lucide.createIcons();
-            }, 2000);
-          } catch (_) {}
-        });
-      });
-
-      // ScrollSpy & Auto-Scroll Navigation for Docs Sidebar TOC
-      const sections = document.querySelectorAll('.docs-section');
-      const navLinks = document.querySelectorAll('.docs-nav-link');
-      const sidebar = document.querySelector('.docs-sidebar');
-      const scrollContainer = document.getElementById('docs-content-pane') || window;
-      let currentActiveId = null;
-
-      function updateActiveToc() {
-        const isWindow = scrollContainer === window;
-        const scrollY = isWindow ? (window.pageYOffset || document.documentElement.scrollTop) : scrollContainer.scrollTop;
-        const navHeight = 60;
-        let matchedId = null;
-
-        // Iterate backwards so the lowest active section in viewport takes precedence
-        for (let i = sections.length - 1; i >= 0; i--) {
-          const sec = sections[i];
-          const top = isWindow ? (sec.offsetTop - 100) : (sec.offsetTop - navHeight);
-          if (scrollY >= top) {
-            matchedId = sec.getAttribute('id');
-            break;
-          }
-        }
-
-        if (!matchedId && sections.length > 0) {
-          matchedId = sections[0].getAttribute('id');
-        }
-
-        if (matchedId && matchedId !== currentActiveId) {
-          currentActiveId = matchedId;
-          let activeLink = null;
-
-          navLinks.forEach(link => {
-            const href = link.getAttribute('href');
-            if (href === '#' + matchedId) {
-              link.classList.add('active');
-              link.setAttribute('aria-current', 'true');
-              activeLink = link;
-            } else {
-              link.classList.remove('active');
-              link.removeAttribute('aria-current');
-            }
-          });
-
-          if (activeLink && sidebar) {
-            const linkRect = activeLink.getBoundingClientRect();
-            const sidebarRect = sidebar.getBoundingClientRect();
-            if (linkRect.top < sidebarRect.top || linkRect.bottom > sidebarRect.bottom) {
-              activeLink.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-            }
-          }
-        }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
       }
-
-      if (scrollContainer !== window) {
-        scrollContainer.addEventListener('scroll', updateActiveToc, { passive: true });
-      }
-      window.addEventListener('scroll', updateActiveToc, { passive: true });
-      updateActiveToc();
-
-      // Smooth scroll inside scrollContainer when clicking sidebar links
-      navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-          const targetId = link.getAttribute('href')?.replace('#', '');
-          const targetEl = document.getElementById(targetId);
-          if (targetEl && scrollContainer !== window && window.innerWidth > 1024) {
-            e.preventDefault();
-            const topOffset = targetEl.offsetTop - 20;
-            scrollContainer.scrollTo({ top: topOffset, behavior: 'smooth' });
-            history.pushState(null, null, '#' + targetId);
-          }
-        });
-      });
-
-      if (window.lucide) {
-        lucide.createIcons();
-      }
-    });
-  </script>
-
-  <script>
-    // Interactive Heading Anchors & High-Contrast Code Copy Feedback
-    document.addEventListener("DOMContentLoaded", () => {
-      // 1. Add Heading Anchor Links to H2 and H3
-      document.querySelectorAll(".docs-section-title, .docs-section h3").forEach((heading) => {
-        const section = heading.closest(".docs-section");
-        const id = section ? section.id : heading.id;
-        if (id) {
-          const anchor = document.createElement("a");
-          anchor.href = "#" + id;
-          anchor.className = "docs-heading-anchor";
-          anchor.setAttribute("aria-label", "Direct link to " + heading.textContent.trim());
-          anchor.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
-          heading.appendChild(anchor);
-        }
-      });
-
-      // 2. High-Contrast Code Block Copy Buttons (only on standalone pre blocks that are not inside .code-block-wrapper)
-      document.querySelectorAll(".docs-code-preview, pre").forEach((block) => {
-        // Skip pre elements already inside code-block-wrapper (which already have .btn-copy-code in header)
-        if (block.closest(".code-block-wrapper")) return;
-        if (block.querySelector(".docs-copy-btn")) return;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "docs-copy-btn";
-        btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy';
-
-        btn.addEventListener("click", () => {
-          const codeEl = block.querySelector("code") || block;
-          const textToCopy = codeEl.innerText.replace(/Copy$/, "").trim();
-          navigator.clipboard.writeText(textToCopy).then(() => {
-            btn.classList.add("copied");
-            btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!';
-            setTimeout(() => {
-              btn.classList.remove("copied");
-              btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy';
-            }, 2000);
-          });
-        });
-
-        block.style.position = "relative";
-        block.appendChild(btn);
-      });
-    });
-  </script>
-
-  <script>
-    // Live Docs Quick Filter
-    document.addEventListener("DOMContentLoaded", () => {
-      const searchInput = document.getElementById("docs-search-input");
-      if (!searchInput) return;
-      searchInput.addEventListener("input", (e) => {
-        const query = e.target.value.toLowerCase().trim();
-        document.querySelectorAll(".docs-nav-group").forEach(group => {
-          let hasVisible = false;
-          group.querySelectorAll(".docs-nav-link").forEach(link => {
-            const text = link.textContent.toLowerCase();
-            const match = !query || text.includes(query);
-            link.parentElement.style.display = match ? "" : "none";
-            if (match) hasVisible = true;
-          });
-          group.style.display = hasVisible ? "" : "none";
-        });
-      });
-    });
-  </script>
-
-  <!-- Interactive ArcadeVerse SDK Sandbox Playground Controller (#726) -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const codeInput = document.getElementById("sdk-code-input");
-      const lineNumbers = document.getElementById("sdk-line-numbers");
-      const runBtn = document.getElementById("sdk-btn-run");
-      const resetBtn = document.getElementById("sdk-btn-reset");
-      const clearBtn = document.getElementById("sdk-btn-clear");
-      const consoleBody = document.getElementById("sdk-console-body");
-      const consoleCount = document.getElementById("sdk-console-count");
-      const canvas = document.getElementById("sdk-preview-canvas");
-      const hudScore = document.getElementById("sdk-hud-score");
-      const hudHigh = document.getElementById("sdk-hud-high");
-      const hudStatus = document.getElementById("sdk-hud-status");
-      const presetBtns = document.querySelectorAll(".sdk-preset-btn");
-      const snippetChips = document.querySelectorAll(".sdk-chip-insert");
-
-      if (!codeInput || !canvas || !consoleBody) return;
-
-      const ctx = canvas.getContext("2d");
-      let eventCounter = 0;
-      let currentScore = 0;
-      let targetScore = 0;
-      let highScore = parseInt(localStorage.getItem("av_sandbox_high") || "5000", 10);
-      let currentPreset = "score";
-
-      const PRESETS = {
-        score: `// 1. Post real-time score updates to ArcadeVerse shell
-const points = 250;
-arcadeverse.score(points);
-
-// Trigger chiptune coin fanfare
-arcadeverse.audio("coin");
-
-console.log("Score updated by +" + points + " pts!");`,
-
-        audio: `// 2. Synthesize authentic retro chiptune audio with Web Audio API
-arcadeverse.audio("laser");
-
-// Sequence procedural waveforms over time:
-setTimeout(() => arcadeverse.audio("coin"), 250);
-setTimeout(() => arcadeverse.audio("powerup"), 500);
-setTimeout(() => arcadeverse.audio("jump"), 750);`,
-
-        storage: `// 3. Isolated per-game storage proxy (prevents multi-game collisions)
-const profile = {
-  player: "NeonCoder",
-  stage: 4,
-  achievements: ["SpeedRunner", "FirstBlood"]
-};
-
-arcadeverse.save("player_data", profile);
-const loaded = arcadeverse.load("player_data");
-console.log("Restored state from storage:", loaded);`,
-
-        gameover: `// 4. Dispatch final match telemetry and victory state
-ArcadeVerse.postGameOver({
-  score: 4850,
-  won: true,
-  stage: 7,
-  difficulty: "Hardcore"
-});
-
-arcadeverse.audio("powerup");
-console.log("Game Over telemetry dispatched!");`,
-
-        canvas: `// 5. Direct 2D canvas drawing and animated particle burst
-ctx.fillStyle = "#00f0ff";
-ctx.font = "bold 16px monospace";
-ctx.fillText("CUSTOM RUNTIME TICK", 30, 45);
-
-arcadeverse.score(500);
-arcadeverse.audio("jump");`
+      const links = Array.from(document.querySelectorAll('.docs-nav-link'));
+      const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      const setActive = (id) => {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
       };
-
-      // Particles & Animation State
-      const particles = [];
-      const ripples = [];
-      const orb = {
-        x: canvas.width / 2,
-        y: canvas.height / 2,
-        vx: 2.2,
-        vy: 1.8,
-        radius: 8,
-        trail: []
-      };
-
-      // Pad string for 6-digit arcade HUD
-      function padZero(num, size = 6) {
-        let s = String(Math.max(0, Math.floor(num)));
-        while (s.length < size) s = "0" + s;
-        return s;
-      }
-
-      function updateHud() {
-        if (hudScore) hudScore.textContent = padZero(currentScore);
-        if (hudHigh) hudHigh.textContent = padZero(highScore);
-      }
-      updateHud();
-
-      // Console Logger
-      function logEvent(tag, message) {
-        eventCounter++;
-        if (consoleCount) {
-          consoleCount.textContent = eventCounter + (eventCounter === 1 ? " Event" : " Events");
-        }
-
-        const now = new Date();
-        const timeStr = now.toTimeString().split(" ")[0] + "." + String(now.getMilliseconds()).padStart(3, "0");
-
-        const row = document.createElement("div");
-        row.className = "sdk-log-entry";
-
-        const timeSpan = document.createElement("span");
-        timeSpan.className = "sdk-log-time";
-        timeSpan.textContent = timeStr;
-
-        const tagSpan = document.createElement("span");
-        const cleanTag = String(tag || "INFO").toLowerCase();
-        tagSpan.className = "sdk-log-tag tag-" + cleanTag;
-        tagSpan.textContent = "[" + tag.toUpperCase() + "]";
-
-        const msgSpan = document.createElement("span");
-        msgSpan.className = "sdk-log-msg";
-        msgSpan.textContent = message;
-
-        row.appendChild(timeSpan);
-        row.appendChild(tagSpan);
-        row.appendChild(msgSpan);
-
-        consoleBody.appendChild(row);
-        consoleBody.scrollTop = consoleBody.scrollHeight;
-      }
-
-      function addScoreParticle(text, x, y, color = "#10b981") {
-        particles.push({
-          text: text,
-          x: x || canvas.width / 2,
-          y: y || canvas.height / 2,
-          vy: -1.2,
-          alpha: 1.0,
-          color: color
-        });
-      }
-
-      function addAudioRipple(x, y, color = "#00f0ff") {
-        ripples.push({
-          x: x || canvas.width / 2,
-          y: y || canvas.height / 2,
-          radius: 6,
-          maxRadius: 45,
-          alpha: 1.0,
-          color: color
-        });
-      }
-
-      // Sandboxed arcadeverse proxy object
-      const sandboxArcadeVerse = {
-        score: function (pts) {
-          const num = Number(pts) || 0;
-          targetScore += num;
-          if (targetScore > highScore) {
-            highScore = targetScore;
-            try { localStorage.setItem("av_sandbox_high", String(highScore)); } catch (_) {}
-          }
-          addScoreParticle("+" + num, canvas.width / 2, canvas.height / 2 - 15, "#34d399");
-          logEvent("SCORE", "Dispatched ARCADEVERSE_GAME_SCORE: +" + num + " pts (Total: " + targetScore + ")");
-          if (window.ArcadeVerse && typeof window.ArcadeVerse.postScore === "function") {
-            try { window.ArcadeVerse.postScore(targetScore); } catch (_) {}
-          }
-          return targetScore;
-        },
-        audio: function (soundName) {
-          const name = String(soundName || "coin").toLowerCase();
-          addAudioRipple(canvas.width / 2, canvas.height / 2, "#a855f7");
-          if (window.ArcadeAudio) {
-            try {
-              const methodName = "play" + name.charAt(0).toUpperCase() + name.slice(1);
-              if (typeof window.ArcadeAudio[methodName] === "function") {
-                window.ArcadeAudio[methodName]();
-              } else if (typeof window.ArcadeAudio.playLaser === "function") {
-                window.ArcadeAudio.playLaser();
-              }
-            } catch (_) {}
-          }
-          logEvent("AUDIO", 'Synthesized 8-bit procedural waveform: "' + name + '"');
-        },
-        save: function (key, value) {
-          try {
-            if (window.ArcadeStorage) {
-              window.ArcadeStorage.setJSON(key, value);
-            } else {
-              localStorage.setItem("av_sandbox_" + key, JSON.stringify(value));
-            }
-            addScoreParticle("DATA SAVED", canvas.width - 90, 30, "#3b82f6");
-            logEvent("STORAGE", 'Isolated storage write: "' + key + '" = ' + JSON.stringify(value));
-            return true;
-          } catch (err) {
-            logEvent("ERROR", "Storage write error: " + err.message);
-            return false;
-          }
-        },
-        load: function (key) {
-          try {
-            let val = null;
-            if (window.ArcadeStorage) {
-              val = window.ArcadeStorage.getJSON(key, null);
-            } else {
-              const raw = localStorage.getItem("av_sandbox_" + key);
-              val = raw ? JSON.parse(raw) : null;
-            }
-            logEvent("STORAGE", 'Isolated storage read: "' + key + '" => ' + JSON.stringify(val));
-            return val;
-          } catch (err) {
-            logEvent("ERROR", "Storage read error: " + err.message);
-            return null;
-          }
-        },
-        postGameOver: function (details) {
-          addScoreParticle("GAME OVER", canvas.width / 2, canvas.height / 2 - 20, "#f43f5e");
-          logEvent("GAMEOVER", "Dispatched ARCADEVERSE_GAME_OVER: " + JSON.stringify(details || {}));
-          if (window.ArcadeVerse && typeof window.ArcadeVerse.postGameOver === "function") {
-            try { window.ArcadeVerse.postGameOver(details); } catch (_) {}
-          }
-        }
-      };
-
-      // Custom sandbox console
-      const sandboxConsole = {
-        log: function (...args) {
-          logEvent("LOG", args.map(a => typeof a === "object" ? JSON.stringify(a) : String(a)).join(" "));
-        },
-        info: function (...args) {
-          logEvent("INFO", args.map(a => typeof a === "object" ? JSON.stringify(a) : String(a)).join(" "));
-        },
-        warn: function (...args) {
-          logEvent("EVENT", args.map(a => typeof a === "object" ? JSON.stringify(a) : String(a)).join(" "));
-        },
-        error: function (...args) {
-          logEvent("ERROR", args.map(a => typeof a === "object" ? JSON.stringify(a) : String(a)).join(" "));
-        }
-      };
-
-      // Line numbers sync
-      function updateLineNumbers() {
-        const lines = codeInput.value.split("\n").length;
-        let nums = "";
-        for (let i = 1; i <= lines; i++) {
-          nums += i + "\n";
-        }
-        lineNumbers.textContent = nums;
-      }
-
-      codeInput.addEventListener("input", updateLineNumbers);
-      codeInput.addEventListener("scroll", () => {
-        lineNumbers.scrollTop = codeInput.scrollTop;
-      });
-
-      // Tab key support & Ctrl+Enter to run
-      codeInput.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-          e.preventDefault();
-          executeCode();
-        } else if (e.key === "Tab") {
-          e.preventDefault();
-          const start = codeInput.selectionStart;
-          const end = codeInput.selectionEnd;
-          codeInput.value = codeInput.value.substring(0, start) + "  " + codeInput.value.substring(end);
-          codeInput.selectionStart = codeInput.selectionEnd = start + 2;
-          updateLineNumbers();
-        }
-      });
-
-      // Code Execution Handler
-      function executeCode() {
-        const code = codeInput.value;
-        if (hudStatus) {
-          hudStatus.textContent = "EXECUTING...";
-          hudStatus.style.color = "var(--sdk-running-color)";
-        }
-
-        try {
-          // If AudioContext exists and suspended, resume on user interaction
-          if (window.ArcadeAudio && typeof window.ArcadeAudio.init === "function") {
-            window.ArcadeAudio.init();
-          }
-
-          const runFn = new Function(
-            "arcadeverse",
-            "ArcadeVerse",
-            "ArcadeAudio",
-            "ArcadeStorage",
-            "canvas",
-            "ctx",
-            "console",
-            code
-          );
-
-          runFn(
-            sandboxArcadeVerse,
-            window.ArcadeVerse || sandboxArcadeVerse,
-            window.ArcadeAudio || {},
-            window.ArcadeStorage || {},
-            canvas,
-            ctx,
-            sandboxConsole
-          );
-
-          if (hudStatus) {
-            hudStatus.textContent = "LIVE PREVIEW";
-            hudStatus.style.color = "var(--sdk-ready-color)";
-          }
-        } catch (err) {
-          logEvent("ERROR", err.toString());
-          if (hudStatus) {
-            hudStatus.textContent = "RUNTIME ERROR";
-            hudStatus.style.color = "var(--sdk-error-color)";
-          }
-        }
-      }
-
-      runBtn.addEventListener("click", executeCode);
-
-      // Reset Button Handler
-      resetBtn.addEventListener("click", () => {
-        codeInput.value = PRESETS[currentPreset] || PRESETS.score;
-        updateLineNumbers();
-        logEvent("INFO", 'Reset snippet to default "' + currentPreset + '" preset.');
-      });
-
-      // Clear Console Handler
-      clearBtn.addEventListener("click", () => {
-        consoleBody.innerHTML = "";
-        eventCounter = 0;
-        if (consoleCount) consoleCount.textContent = "0 Events";
-      });
-
-      // Preset Switcher
-      presetBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          presetBtns.forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          const presetKey = btn.dataset.preset;
-          currentPreset = presetKey;
-          if (PRESETS[presetKey]) {
-            codeInput.value = PRESETS[presetKey];
-            updateLineNumbers();
-            logEvent("INFO", 'Loaded preset: "' + presetKey + '"');
-          }
-        });
-      });
-
-      // Insert Chips
-      snippetChips.forEach(chip => {
-        chip.addEventListener("click", () => {
-          const snippet = chip.dataset.snippet;
-          if (!snippet) return;
-          const start = codeInput.selectionStart;
-          const end = codeInput.selectionEnd;
-          const before = codeInput.value.substring(0, start);
-          const after = codeInput.value.substring(end);
-          codeInput.value = before + (before.endsWith("\n") || before === "" ? "" : "\n") + snippet + "\n" + after;
-          updateLineNumbers();
-          codeInput.focus();
-        });
-      });
-
-      // Interactive Canvas Click
-      canvas.addEventListener("click", (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const scaleX = canvas.width / rect.width;
-        const scaleY = canvas.height / rect.height;
-        const clickX = (e.clientX - rect.left) * scaleX;
-        const clickY = (e.clientY - rect.top) * scaleY;
-
-        addScoreParticle("+100", clickX, clickY, "#34d399");
-        addAudioRipple(clickX, clickY, "#00f0ff");
-        sandboxArcadeVerse.score(100);
-        sandboxArcadeVerse.audio("coin");
-      });
-
-      // Set initial code
-      codeInput.value = PRESETS.score;
-      updateLineNumbers();
-      logEvent("INFO", "Interactive SDK Sandbox initialized. Ready for real-time tests.");
-
-      // Canvas Animation Loop
-      function renderCanvas() {
-        ctx.fillStyle = "#080c16";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Grid Background
-        ctx.strokeStyle = "rgba(0, 240, 255, 0.05)";
-        ctx.lineWidth = 1;
-        const gridSize = 20;
-        for (let x = 0; x < canvas.width; x += gridSize) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, canvas.height);
-          ctx.stroke();
-        }
-        for (let y = 0; y < canvas.height; y += gridSize) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(canvas.width, y);
-          ctx.stroke();
-        }
-
-        // Smooth score increment
-        if (currentScore < targetScore) {
-          const diff = targetScore - currentScore;
-          currentScore += Math.max(1, Math.ceil(diff * 0.1));
-          updateHud();
-        }
-
-        // Update & Render Bouncing Orb
-        orb.x += orb.vx;
-        orb.y += orb.vy;
-        if (orb.x - orb.radius <= 0 || orb.x + orb.radius >= canvas.width) {
-          orb.vx *= -1;
-          addAudioRipple(orb.x, orb.y, "rgba(59, 130, 246, 0.6)");
-        }
-        if (orb.y - orb.radius <= 0 || orb.y + orb.radius >= canvas.height) {
-          orb.vy *= -1;
-          addAudioRipple(orb.x, orb.y, "rgba(59, 130, 246, 0.6)");
-        }
-
-        // Orb Trail
-        orb.trail.push({ x: orb.x, y: orb.y });
-        if (orb.trail.length > 8) orb.trail.shift();
-        for (let t = 0; t < orb.trail.length; t++) {
-          const pt = orb.trail[t];
-          const trailAlpha = (t + 1) / orb.trail.length * 0.3;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, orb.radius * (0.5 + 0.5 * (t / orb.trail.length)), 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(0, 240, 255, " + trailAlpha + ")";
-          ctx.fill();
-        }
-
-        // Orb Body
-        ctx.beginPath();
-        ctx.arc(orb.x, orb.y, orb.radius, 0, Math.PI * 2);
-        ctx.fillStyle = "#00f0ff";
-        ctx.shadowColor = "#00f0ff";
-        ctx.shadowBlur = 10;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-
-        // Render Ripples
-        for (let r = ripples.length - 1; r >= 0; r--) {
-          const rip = ripples[r];
-          rip.radius += 1.8;
-          rip.alpha -= 0.035;
-          if (rip.alpha <= 0) {
-            ripples.splice(r, 1);
-            continue;
-          }
-          ctx.beginPath();
-          ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
-          ctx.strokeStyle = rip.color.replace(")", ", " + rip.alpha + ")").replace("rgb(", "rgba(");
-          ctx.lineWidth = 2;
-          ctx.stroke();
-        }
-
-        // Render Floating Score Particles
-        for (let p = particles.length - 1; p >= 0; p--) {
-          const part = particles[p];
-          part.y += part.vy;
-          part.alpha -= 0.02;
-          if (part.alpha <= 0) {
-            particles.splice(p, 1);
-            continue;
-          }
-          ctx.save();
-          ctx.font = "bold 13px 'JetBrains Mono', monospace";
-          ctx.fillStyle = part.color;
-          ctx.globalAlpha = Math.max(0, part.alpha);
-          ctx.fillText(part.text, part.x, part.y);
-          ctx.restore();
-        }
-
-        requestAnimationFrame(renderCanvas);
-      }
-
-      requestAnimationFrame(renderCanvas);
-
-      if (window.lucide) {
-        lucide.createIcons();
+      if ('IntersectionObserver' in window && sections.length) {
+        const io = new IntersectionObserver((entries) => {
+          const visible = entries.find(e => e.isIntersecting);
+          if (visible) setActive(visible.target.id);
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sections.forEach(s => io.observe(s));
       }
     });
   </script>
-
-<script>
-    // Interactive Light/Dark Live Theme Comparison Preview (#706)
-    document.addEventListener("DOMContentLoaded", () => {
-      const range = document.getElementById("theme-split-range");
-      const lightLayer = document.getElementById("theme-light-layer");
-      const divider = document.getElementById("theme-split-divider");
-      const presetBtns = document.querySelectorAll(".theme-comparison-presets .preset-btn");
-
-      if (!range || !lightLayer || !divider) return;
-
-      function updateSplit(val) {
-        const clamped = Math.max(0, Math.min(100, parseFloat(val)));
-        range.value = clamped;
-        lightLayer.style.width = clamped + "%";
-        divider.style.left = clamped + "%";
-
-        presetBtns.forEach(btn => {
-          const splitVal = parseFloat(btn.getAttribute("data-split"));
-          btn.classList.toggle("active", Math.abs(splitVal - clamped) < 2);
-        });
-      }
-
-      range.addEventListener("input", (e) => {
-        updateSplit(e.target.value);
-      });
-
-      presetBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          const targetVal = parseFloat(btn.getAttribute("data-split"));
-          updateSplit(targetVal);
-        });
-      });
-    });
-  </script>
-
-  <script src="assets/js/theme-studio.js"></script>
-  <script src="assets/js/theme-customizer.js"></script>
 </body>
 </html>
-
-
-<!-- Issue #4356: mobile drawer nav landmark and button types verified -->
-
-<!-- Issue #4404: Deduplicate Theme & Font Link Comments in docs.html -->
-
-<!-- Issue #4406: Add Canonical/OpenGraph/Twitter Meta Audit in docs.html & faqs.html -->
-
-<!-- Issue #4410: Document Non-Blocking Google Fonts Conversion Across Root Pages -->
-
-<!-- Issue #4414: Audit Lighthouse Target HTML Pages -->
-
-<!-- Issue #4425: HTML Integrity Check Documentation Markers -->
