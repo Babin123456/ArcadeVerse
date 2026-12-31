@@ -25,17 +25,20 @@
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
   <link rel="stylesheet" href="assets/css/sound-engine.css">
   <link rel="stylesheet" href="assets/css/docs.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
   <link rel="stylesheet" href="features/keyboard-shortcuts_Babin123456/feature.css">
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/vendor/lucide/lucide.min.js" defer></script>
   <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");r.setAttribute("data-theme",(t&&t.trim())?t.trim():"dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="assets/css/page-transition.css">
+  <script src="assets/js/page-transition.js" defer></script>
 </head>
-<body>
+<body class="docs-page">
   <a href="#docs-main-content" class="docs-skip-link">Skip to documentation content</a>
 
   <!-- Header / Navigation -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="index.html" class="logo" aria-label="ArcadeVerse Home">
+      <a href="index.html" class="logo" aria-label="ArcadeVerse NSOC '26 Home">
         <img src="assets/public/brand-logo.webp" alt="ArcadeVerse Logo" class="brand-logo-img" width="34" height="34">
         <span class="logo-text">Arcade<span class="gradient-accent">Verse</span></span>
         <span class="nsoc-tag">NSOC '26</span>
@@ -54,7 +57,19 @@
         <button class="btn-icon theme-toggle-btn" id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
           <span class="theme-icon-wrap"><i data-lucide="sun"></i></span>
         </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
       </div>
+    </div>
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true" inert>
+      <nav class="mobile-nav-content" aria-label="Mobile navigation">
+        <a href="index.html" class="mobile-nav-item">Explore Games</a>
+        <a href="leaderboard.html" class="mobile-nav-item">Hall of Fame</a>
+        <a href="docs.html" class="mobile-nav-item">Documentation</a>
+        <a href="faqs.html" class="mobile-nav-item">FAQs</a>
+        <a href="contributing.html" class="mobile-nav-item">Contributing</a>
+      </nav>
     </div>
   </header>
 
@@ -224,7 +239,7 @@ git fetch upstream main</code></pre>
           <li><strong>Registry &amp; catalog render:</strong> <code>index.html</code> loads <code>assets/js/games-registry.js</code> and renders cards via <code>assets/js/virtual-grid.js</code> and <code>assets/js/app.js</code>.</li>
           <li><strong>Search &amp; filtering:</strong> Category pills, search input, sorting, and favorites filter the catalog client-side with zero backend calls.</li>
           <li><strong>Game modal launch:</strong> Clicking <em>Play Now</em> opens <code>#game-modal</code>, loads the game's <code>index.html</code> inside an isolated <code>&lt;iframe&gt;</code>, and restores page scroll cleanly on close.</li>
-          <li><strong>Smooth navigation loader:</strong> <code>assets/js/navbar.js</code> intercepts platform page links in capture phase and displays the crisp non-blur <code>#page-transition-loader</code> spinner before navigating.</li>
+          <li><strong>Navigation feedback</strong> A slim progress bar signals navigation between pages while the browser follows the link.</li>
           <li><strong>Service Worker:</strong> <code>sw.js</code> serves HTML/CSS/JS/JSON via Network-First with <code>{ cache: 'no-store' }</code> so the latest version always appears online.</li>
         </ol>
       </section>
@@ -307,11 +322,12 @@ git push origin feat/my-change</code></pre>
           <pre><code>node scripts/validate-games.js
 node scripts/validate-features.js
 node scripts/verify-registry-integrity.js
-node scripts/verify-catalog-syntax.js</code></pre>
+node scripts/verify-catalog-syntax.js
+npm test</code></pre>
         </div>
         <div class="docs-callout warning">
           <strong>Note on legacy <code>scripts/tests/</code></strong>
-          Unused one-off test scripts and generated JSON reports were removed from the repository to keep maintenance lean. Use the 4 core CLI validators above to verify new games and features.
+          Unused one-off test scripts and generated JSON reports were removed from the repository to keep maintenance lean. Run the relevant validators above. <code>npm test</code> checks catalog syntax and leaderboard highlighting.
         </div>
       </section>
 
@@ -367,7 +383,7 @@ node scripts/verify-catalog-syntax.js</code></pre>
             <tbody>
               <tr><td>Stale UI after update</td><td>Cached browser assets</td><td>Hard reload (<code>Ctrl+Shift+R</code>); <code>sw.js</code> uses Network-First online.</td></tr>
               <tr><td>Game won't load</td><td>Opened via <code>file://</code></td><td>Serve via <code>python -m http.server 5500</code> or Live Server.</td></tr>
-              <tr><td>Full-screen dark blur</td><td>Stale Theater Mode flag</td><td>Updated <code>theater-mode</code> never auto-activates on load; hard reload.</td></tr>
+              <tr><td>Page remains dimmed</td><td>Open dialog or stale page assets</td><td>Close the dialog with Escape. Save any progress before refreshing. If the issue repeats, report the page and last action.</td></tr>
               <tr><td>Theme resets on page switch</td><td>Old cached <code>navbar.js</code></td><td>Hard reload to pick up unified <code>localStorage</code> theme keys.</td></tr>
               <tr><td>PR merge conflicts</td><td>Outdated feature branch</td><td>Rebase onto <code>upstream/main</code> and re-push your branch.</td></tr>
             </tbody>
@@ -494,8 +510,6 @@ node scripts/verify-catalog-syntax.js</code></pre>
           <span>•</span>
           <a href="code-of-conduct.html"><i data-lucide="scale" aria-hidden="true"></i> Code of Conduct</a>
           <span>•</span>
-          <a href="index.html?open=synth-studio" id="footer-synth-studio-btn"><i data-lucide="music" aria-hidden="true"></i> Synth Studio</a>
-          <span>•</span>
           <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer"><i data-lucide="github" aria-hidden="true"></i> GitHub
             Repository</a>
         </div>
@@ -503,12 +517,7 @@ node scripts/verify-catalog-syntax.js</code></pre>
     </div>
   </footer>
 
-  <div id="page-transition-loader" class="page-loader-overlay" aria-hidden="true">
-    <div class="loader-spinner-wrap">
-      <div class="loader-spinner-circle"></div>
-      <span class="loader-text">Loading...</span>
-    </div>
-  </div>
+
   <div id="docs-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="assets/js/navbar.js"></script>

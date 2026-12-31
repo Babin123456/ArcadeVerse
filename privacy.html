@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="features/keyboard-shortcuts_Babin123456/feature.css">
   <link rel="stylesheet" href="assets/css/network-detector.css">
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/vendor/lucide/lucide.min.js" defer></script>
   <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
   <style id="av-privacy-a11y">
     #btn-clear-all-storage {
@@ -43,6 +43,8 @@
     }
   </style>
   <link rel="stylesheet" href="assets/css/hub-navigation.css">
+  <link rel="stylesheet" href="assets/css/page-transition.css">
+  <script src="assets/js/page-transition.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -53,7 +55,7 @@
   <!-- Header / Navigation -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="index.html" class="logo" aria-label="ArcadeVerse Home">
+      <a href="index.html" class="logo" aria-label="ArcadeVerse NSOC '26 Home">
         <img src="assets/public/brand-logo.webp" alt="ArcadeVerse Logo" class="brand-logo-img" width="34" height="34">
         <span class="logo-text">Arcade<span class="gradient-accent">Verse</span></span>
         <span class="nsoc-tag">NSOC '26</span>
@@ -141,7 +143,7 @@
       </div>
       <h1 class="page-hero-title">Privacy <span class="gradient-text">Policy</span></h1>
       <p class="page-hero-subtitle">
-        ArcadeVerse is committed to strict privacy standards: zero tracking cookies, zero surveillance analytics, and complete local user sovereignty.
+        ArcadeVerse is committed to strict privacy standards: browser-local preferences, optional integrations and control over your saved settings.
       </p>
       <div class="page-meta-row">
         <span class="page-meta-item"><i data-lucide="shield-check"></i> Zero Tracking Cookies</span>
@@ -181,7 +183,7 @@
             <h2 class="legal-section-title">Local Storage Usage & Data Inventory</h2>
           </div>
           <p class="legal-paragraph">
-            ArcadeVerse uses your browser's standard <strong>HTML5 LocalStorage API</strong> solely to persist your client-side preferences and gameplay state between sessions. This data never leaves your browser:
+            ArcadeVerse uses your browser's standard <strong>HTML5 LocalStorage API</strong> solely to persist your client-side preferences and gameplay state between sessions. These records normally stay in this browser. If you explicitly use GitHub Gist synchronization, selected save data is sent to GitHub. See the examples below.
           </p>
 
           <!-- LocalStorage Keys Reference Table -->
@@ -203,7 +205,7 @@
                   <td>Persistent</td>
                 </tr>
                 <tr>
-                  <td><code>arcadeverse_favorite_games</code></td>
+                  <td><code>av_favorites</code> and legacy favorites keys</td>
                   <td>Stores your bookmarked favorite game IDs</td>
                   <td>JSON Array of strings</td>
                   <td>Persistent</td>
@@ -240,7 +242,7 @@
                 </tr>
                 <tr>
                   <td><code>arcadeverse_playlists</code></td>
-                  <td>Custom user playlists containing ordered game collections</td>
+                  <td>Playlists saved by earlier versions</td>
                   <td>JSON Array of objects</td>
                   <td>Persistent</td>
                 </tr>
@@ -252,15 +254,15 @@
                 </tr>
                 <tr>
                   <td><code>arcadeverse_play_counts</code></td>
-                  <td>How many times you played each game (counted after 10 seconds in the player), used for the Most Played sort and the play count badge</td>
+                  <td>Legacy play counts from earlier releases. The hub no longer updates this record.</td>
                   <td>JSON Object (game id to number)</td>
                   <td>Persistent</td>
                 </tr>
                 <tr>
                   <td><code>arcadeverse_backup_snapshot_*</code></td>
-                  <td>Atomic rollback backup snapshots captured prior to JSON save imports</td>
+                  <td>Legacy snapshots from earlier import tools</td>
                   <td>JSON Object</td>
-                  <td>Transient (Atomic commit / rollback)</td>
+                  <td>May remain on the device</td>
                 </tr>
                 <tr>
                   <td><code>arcadeverse_game_saves_*</code></td>
@@ -277,14 +279,14 @@
             <div class="storage-manager-header">
               <div>
                 <h4 style="margin: 0 0 0.25rem; color: var(--text-primary); font-size: 1.05rem;"><i data-lucide="database" style="width: 16px; height: 16px; vertical-align: -2px; margin-right: 4px; color: var(--accent-primary);"></i> Browser Storage Manager</h4>
-                <span id="storage-status-text" style="font-size: 0.85rem; color: var(--text-secondary);">Scanning local storage...</span>
+                <span id="storage-status-text" role="status" style="font-size: 0.85rem; color: var(--text-secondary);">Scanning local storage...</span>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-all-storage" style="color: #f43f5e; border-color: rgba(244,63,94,0.3);">
-                <i data-lucide="trash-2"></i> Clear ArcadeVerse Data
+                <i data-lucide="trash-2"></i> Clear saved preferences
               </button>
             </div>
             <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0;">
-              Clicking this button removes only ArcadeVerse local keys from your browser, resetting your favorites and preferences to defaults without affecting other websites.
+              Removes favorites, ratings and the main theme, audio and accessibility preferences from this browser. Game saves, caches, history and other records remain. Close other arcade tabs first to avoid restoring older preferences.
             </p>
           </div>
         </section>
@@ -302,7 +304,7 @@
           <ul class="legal-list">
             <li><strong>GitHub REST API (<code>api.github.com</code>):</strong> Reads public contributor and commit statistics for the ArcadeVerse repository to display the Hall of Fame. These are public, unauthenticated read-only requests.</li>
             <li><strong>Google Fonts (<code>fonts.googleapis.com</code> &amp; <code>fonts.gstatic.com</code>):</strong> Delivers web fonts (<em>system-ui body font stack</em>, <em>system-ui geometric sans</em>, <em>JetBrains Mono</em>).</li>
-            <li><strong>Lucide Icons CDN (<code>unpkg.com/lucide</code>):</strong> Delivers lightweight SVG iconography for the interface.</li>
+            <li><strong>GitHub Gist</strong> receives selected data when you explicitly use the optional sync integration. The interface icon library is served locally.</li>
           </ul>
         </section>
 
@@ -314,7 +316,7 @@
             <h2 class="legal-section-title">Zero-Tracking External Font & Asset Preloading</h2>
           </div>
           <p class="legal-paragraph">
-            Legacy reward and streak entries may remain on this device. The hub no longer updates them. ArcadeVerse does not transmit telemetry, player identities, or fingerprinting tokens to external webfont CDNs or third-party style providers. When external font preloads are initiated, standard CORS and privacy headers protect client integrity.
+            Legacy reward and streak entries may remain on this device. The hub no longer updates them. External fonts and scripts send normal web requests to their providers, which may receive your IP address and browser information.
           </p>
           <p class="legal-paragraph">
             Should an external font fail to load or be blocked by browser tracking protection mechanisms, ArcadeVerse immediately transitions to local system font stacks, ensuring zero data leakage and preserving complete client privacy.
@@ -340,10 +342,10 @@
           <div class="legal-section-header">
             <span class="legal-section-number">04</span>
             <span class="legal-header-icon"><i data-lucide="cookie"></i></span>
-            <h2 class="legal-section-title">Zero Cookies Guarantee</h2>
+            <h2 class="legal-section-title">Cookies and third-party requests</h2>
           </div>
           <p class="legal-paragraph">
-            ArcadeVerse sets <strong>zero HTTP cookies</strong>. We do not use first-party or third-party cookies, tracking beacons, fingerprinting algorithms, or session recording tools (such as Hotjar or FullStory).
+            The hub uses browser storage for preferences. External services and independently developed games may have their own storage and request policies.
           </p>
         </section>
 
@@ -485,8 +487,6 @@
           <span>•</span>
           <a href="code-of-conduct.html"><i data-lucide="scale" aria-hidden="true"></i> Code of Conduct</a>
           <span>•</span>
-          <a href="index.html?open=synth-studio" id="footer-synth-studio-btn"><i data-lucide="music" aria-hidden="true"></i> Synth Studio</a>
-          <span>•</span>
           <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer"><i data-lucide="github" aria-hidden="true"></i> GitHub
             Repository</a>
         </div>
@@ -495,12 +495,7 @@
   </footer>
 
   <!-- Page Transition Circular Loader -->
-  <div id="page-transition-loader" class="page-loader-overlay" aria-hidden="true">
-    <div class="loader-spinner-wrap">
-      <div class="loader-spinner-circle"></div>
-      <span class="loader-text">Loading...</span>
-    </div>
-  </div>
+
 
   <!-- Back to Top Floating Button -->
   <button class="back-to-top-btn" id="back-to-top-btn" type="button" aria-label="Back to top" title="Back to top">
@@ -521,54 +516,41 @@
       const statusEl = document.getElementById('storage-status-text');
       const clearBtn = document.getElementById('btn-clear-all-storage');
 
-      const ARCADE_KEYS = [
-        'arcadeverse_theme_mode',
-        'arcadeverse_favorite_games',
-        'arcadeverse_daily_quest',
-        'arcadeverse_recently_played_v2',
-        'arcadeverse_sound_settings',
-        'arcadeverse_a11y_prefs',
-        'arcadeverse_game_ratings'
+      // Only preferences listed here belong to this control. Game saves, tokens,
+      // caches and other applications' records must survive a preference reset.
+      const keys = [
+        'av_favorites', 'arcadeverse_favorite_games', 'arcadeverse:preferences:favorites',
+        'arcadeverse-theme', 'arcadeverse_theme', 'arcadeverse_theme_mode',
+        'arcadeverse_theme_manual', 'arcadeverse_theme_studio_v1',
+        'av_custom_theme', 'arcadeverse_theme_custom', 'arcadeverse_active_custom_theme',
+        'arcadeverse_sound_settings', 'arcadeverse_master_volume', 'arcadeverse_muted',
+        'arcadeverse_a11y_prefs', 'arcadeverse_game_ratings'
       ];
-
+      const stored = () => keys.filter(key => localStorage.getItem(key) !== null);
       function auditStorage() {
-        let count = 0;
-        for (let i = 0; i < localStorage.length; i++) {
-          const key = localStorage.key(i);
-          if (key && (key.startsWith('arcadeverse_') || ARCADE_KEYS.includes(key))) {
-            count++;
-          }
-        }
-        if (statusEl) {
-          statusEl.textContent = count > 0 
-            ? `${count} ArcadeVerse preference/game state key(s) currently stored in your browser.` 
-            : 'No ArcadeVerse preferences or session data currently stored.';
+        try {
+          const count = stored().length;
+          statusEl.textContent = count + ' saved preference records in this browser.';
+          clearBtn.disabled = !count;
+        } catch {
+          statusEl.textContent = 'This browser is blocking access to local preferences.';
+          clearBtn.disabled = true;
         }
       }
-
       auditStorage();
-
-      if (clearBtn) {
-        clearBtn.addEventListener('click', () => {
-          if (confirm('Are you sure you want to clear all ArcadeVerse local storage data? This will reset your theme, favorites, and ratings.')) {
-            const keysToRemove = [];
-            for (let i = 0; i < localStorage.length; i++) {
-              const k = localStorage.key(i);
-              if (k && (k.startsWith('arcadeverse_') || ARCADE_KEYS.includes(k))) {
-                keysToRemove.push(k);
-              }
-            }
-            keysToRemove.forEach(k => localStorage.removeItem(k));
-            auditStorage();
-            clearBtn.innerHTML = '<i data-lucide="check"></i> Storage Cleared!';
-            if (window.lucide) lucide.createIcons();
-            setTimeout(() => {
-              clearBtn.innerHTML = '<i data-lucide="trash-2"></i> Clear ArcadeVerse Data';
-              if (window.lucide) lucide.createIcons();
-            }, 2500);
-          }
-        });
-      }
+      window.addEventListener('storage', auditStorage);
+      window.addEventListener('pageshow', auditStorage);
+      clearBtn.addEventListener('click', () => {
+        if (!confirm('Permanently clear favorites, ratings, theme, audio and accessibility preferences in this browser? Game saves and cached files will remain.')) return;
+        try {
+          for (const key of stored()) localStorage.removeItem(key);
+          if (stored().length) throw new Error('Incomplete reset');
+          clearBtn.disabled = true;
+          statusEl.textContent = 'Saved preferences cleared. Reload open tabs to apply defaults.';
+        } catch {
+          statusEl.textContent = 'Reset incomplete. Some preferences may remain. Check your browser settings and retry.';
+        }
+      });
 
       if (window.lucide) {
         lucide.createIcons();

@@ -75,13 +75,11 @@
   <link rel="stylesheet" href="features/catalog-new-batch-pill_chanchall26/feature.css">
   <link rel="stylesheet" href="features/last-visit-new-badge_arnavgoel17/feature.css">
   <link rel="stylesheet" href="features/catalog-duration-sort_chanchall26/feature.css">
-  <link rel="stylesheet" href="features/crt-page-transitions_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/apollonian-gasket-studio_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/midside-goniometer_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/delaunay-bowyer-watson_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/verlet-softbody-gas_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/search-clear-btn_pratikadamas/feature.css">
-  <link rel="stylesheet" href="features/otomata-grid-synth_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/sidechain-compressor-lab_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/phase-vocoder-lab_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/jazz-voicing-rhodes_pratikadamas/feature.css">
@@ -139,7 +137,7 @@
     })();
   </script>
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/vendor/lucide/lucide.min.js" defer></script>
   <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");r.setAttribute("data-theme",(t&&t.trim())?t.trim():"dark");var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
   <style id="av-hero-fullbleed">
     :root {
@@ -256,6 +254,11 @@
       transform: none !important;
     }
     @media (max-width: 640px) {
+      .hero-section {
+        min-height: auto !important;
+        padding: 5.5rem 1rem 1.5rem !important;
+      }
+      .hero-section .hero-scroll-indicator { display: none; }
       .hero-scrim {
         background: linear-gradient(180deg, rgba(6, 10, 22, 0.76) 0%, rgba(6, 10, 22, 0.9) 76%, var(--bg, #070a10) 100%) !important;
       }
@@ -342,6 +345,8 @@
     }
   </style>
   <link rel="stylesheet" href="assets/css/hub-navigation.css">
+  <link rel="stylesheet" href="assets/css/page-transition.css">
+  <script src="assets/js/page-transition.js" defer></script>
 </head>
 
 <body>
@@ -354,7 +359,7 @@
   <!-- Header / Navigation -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="index.html" class="logo" aria-label="ArcadeVerse Home">
+      <a href="index.html" class="logo" aria-label="ArcadeVerse NSOC '26 Home">
         <img src="assets/public/brand-logo.webp" alt="ArcadeVerse Logo" class="brand-logo-img" width="34" height="34">
         <span class="logo-text">Arcade<span class="gradient-accent">Verse</span></span>
         <span class="nsoc-tag">NSOC '26</span>
@@ -489,7 +494,7 @@
             <span><i data-lucide="play"></i> Play Live Games</span>
           </a>
           <button type="button" class="btn btn-roulette" id="hero-random-game-btn"
-            aria-label="Play a random game from current results" title="Choose from matching games">
+            aria-label="Play random game from current results" title="Choose from matching games">
             <span class="btn-roulette-inner">
               <i data-lucide="dices" class="dice-icon"></i> <span>Play random game</span>
             </span>
@@ -497,27 +502,25 @@
         </div>
 
         <div class="quick-stats">
-          <div class="stat-card" id="stat-card-games" tabindex="0" role="button" aria-haspopup="dialog"
-            aria-label="View Playable Games breakdown">
-            <span class="stat-number" id="total-games-count">124</span>
+          <div class="stat-card" id="stat-card-games" tabindex="0" role="button" aria-haspopup="dialog">
+            <span class="stat-number" id="total-games-count">—</span>
             <span class="stat-label">Playable Games</span>
           </div>
           <div class="stat-divider"></div>
-          <div class="stat-card" id="stat-card-contributors" tabindex="0" role="button" aria-haspopup="dialog"
-            aria-label="View Active Contributors summary">
-            <span class="stat-number" id="total-contributors-count">48</span>
+          <div class="stat-card" id="stat-card-contributors" tabindex="0" role="button" aria-haspopup="dialog">
+            <span class="stat-number" id="total-contributors-count">—</span>
             <span class="stat-label">Active Contributors</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-card">
             <span class="stat-number">45</span>
-            <span class="stat-label">Days Event</span>
+            <span class="stat-label">Event days</span>
           </div>
         </div>
 
         <!-- Animated Scroll Down Arrow -->
         <div class="hero-scroll-indicator">
-          <a href="#games" class="scroll-down-arrow" aria-label="Scroll down to games catalog">
+          <a href="#games" class="scroll-down-arrow" aria-label="Explore Arcade — scroll to games">
             <span class="scroll-arrow-text">Explore Arcade</span>
             <span class="scroll-arrow-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -800,7 +803,7 @@
   </main>
 
   <!-- Interactive Modal / Fullscreen Play Launcher -->
-  <div class="game-modal" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-game-title"
+  <div class="game-modal" id="game-modal" inert role="dialog" aria-modal="true" aria-labelledby="modal-game-title"
     aria-hidden="true">
     <div class="modal-overlay" id="modal-overlay"></div>
     <div class="modal-window">
@@ -985,8 +988,6 @@
           <span>•</span>
           <a href="code-of-conduct.html"><i data-lucide="scale" aria-hidden="true"></i> Code of Conduct</a>
           <span>•</span>
-          <a href="index.html?open=synth-studio" id="footer-synth-studio-btn"><i data-lucide="music" aria-hidden="true"></i> Synth Studio</a>
-          <span>•</span>
           <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer"><i data-lucide="github" aria-hidden="true"></i> GitHub
             Repository</a>
         </div>
@@ -996,7 +997,6 @@
 
   <!-- Scripts -->
   <script src="assets/js/navbar.js"></script>
-  <script src="features/crt-page-transitions_pratikadamas/feature.js"></script>
   <script src="assets/js/games-registry.js"></script>
   <script src="features/dev-asset-auditor_divyanshAgarwal123/feature.js"></script>
   <script src="features/storage-inspector-lab_divyanshAgarwal123/feature.js"></script>
@@ -1018,7 +1018,6 @@
   <script src="features/delaunay-bowyer-watson_pratikadamas/feature.js"></script>
   <script src="features/verlet-softbody-gas_pratikadamas/feature.js"></script>
   <script src="features/search-clear-btn_pratikadamas/feature.js"></script>
-  <script src="features/otomata-grid-synth_pratikadamas/feature.js"></script>
   <script src="features/sidechain-compressor-lab_pratikadamas/feature.js"></script>
   <script src="features/phase-vocoder-lab_pratikadamas/feature.js"></script>
   <script src="features/jazz-voicing-rhodes_pratikadamas/feature.js"></script>
@@ -1165,12 +1164,7 @@
   </div>
 
   <!-- Page Transition Circular Loader -->
-  <div id="page-transition-loader" class="page-loader-overlay" aria-hidden="true">
-    <div class="loader-spinner-wrap">
-      <div class="loader-spinner-circle"></div>
-      <span class="loader-text">Loading...</span>
-    </div>
-  </div>
+
   <!-- Back to Top Floating Button -->
   <button class="back-to-top-btn" id="back-to-top-btn" type="button" aria-label="Back to top" title="Back to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"

@@ -40,8 +40,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=family=Permanent+Marker&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=family=Permanent+Marker&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/theme-studio.css">
   <link rel="stylesheet" href="assets/css/theme-solarized-cyber.css">
@@ -54,14 +54,13 @@
   <link rel="stylesheet" href="assets/css/a11y-font-switcher.css">
   <link rel="stylesheet" href="features/a11y-reading-ruler_chanchall26/feature.css">
   <link rel="stylesheet" href="assets/css/pages.css">
-  <link rel="stylesheet" href="features/crt-page-transitions_pratikadamas/feature.css">
   <link rel="stylesheet" href="features/keyboard-shortcuts_Babin123456/feature.css">
   <link rel="stylesheet" href="features/trophy-card_Babin123456/feature.css">
   <link rel="stylesheet" href="assets/css/sound-engine.css">
   <link rel="stylesheet" href="assets/css/network-detector.css">
   <link rel="stylesheet" href="assets/css/leaderboard.css">
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/vendor/lucide/lucide.min.js" defer></script>
   <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
   <style id="av-leaderboard-overlap-fix">
     .page-header,
@@ -93,6 +92,8 @@
     }
   </style>
   <link rel="stylesheet" href="assets/css/hub-navigation.css">
+  <link rel="stylesheet" href="assets/css/page-transition.css">
+  <script src="assets/js/page-transition.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -103,7 +104,7 @@
   <!-- Header -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="index.html" class="logo" aria-label="ArcadeVerse Home">
+      <a href="index.html" class="logo" aria-label="ArcadeVerse NSOC '26 Home">
         <img src="assets/public/brand-logo.webp" alt="ArcadeVerse Logo" class="brand-logo-img" width="34" height="34">
         <span class="logo-text">Arcade<span class="gradient-accent">Verse</span></span>
         <span class="nsoc-tag">NSOC '26</span>
@@ -753,8 +754,6 @@
           <span>•</span>
           <a href="code-of-conduct.html"><i data-lucide="scale" aria-hidden="true"></i> Code of Conduct</a>
           <span>•</span>
-          <a href="index.html?open=synth-studio" id="footer-synth-studio-btn"><i data-lucide="music" aria-hidden="true"></i> Synth Studio</a>
-          <span>•</span>
           <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer"><i data-lucide="github" aria-hidden="true"></i> GitHub
             Repository</a>
         </div>
@@ -763,7 +762,6 @@
   </footer>
 
   <script src="assets/js/navbar.js"></script>
-  <script src="features/crt-page-transitions_pratikadamas/feature.js"></script>
   <script src="assets/js/games-registry.js"></script>
   <script src="assets/js/a11y-engine.js"></script>
   <script src="features/a11y-font-switcher_khushishah0307/feature.js"></script>
@@ -978,12 +976,7 @@
   </div>
 
   <!-- Page Transition Circular Loader -->
-  <div id="page-transition-loader" class="page-loader-overlay" aria-hidden="true">
-    <div class="loader-spinner-wrap">
-      <div class="loader-spinner-circle"></div>
-      <span class="loader-text">Loading...</span>
-    </div>
-  </div>
+
   <!-- Back to Top Floating Button -->
   <button class="back-to-top-btn" id="back-to-top-btn" type="button" aria-label="Back to top" title="Back to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

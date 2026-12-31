@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
@@ -21,9 +21,11 @@
   <link rel="stylesheet" href="features/keyboard-shortcuts_Babin123456/feature.css">
   <link rel="stylesheet" href="assets/css/network-detector.css">
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/vendor/lucide/lucide.min.js" defer></script>
   <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
   <link rel="stylesheet" href="assets/css/hub-navigation.css">
+  <link rel="stylesheet" href="assets/css/page-transition.css">
+  <script src="assets/js/page-transition.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -34,7 +36,7 @@
   <!-- Header / Navigation -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="index.html" class="logo" aria-label="ArcadeVerse Home">
+      <a href="index.html" class="logo" aria-label="ArcadeVerse NSOC '26 Home">
         <img src="assets/public/brand-logo.webp" alt="ArcadeVerse Logo" class="brand-logo-img" width="34" height="34">
         <span class="logo-text">Arcade<span class="gradient-accent">Verse</span></span>
         <span class="nsoc-tag">NSOC '26</span>
@@ -245,7 +247,7 @@
             Project administrators and maintainers retain sole discretion to accept, reject, request modifications on, or close any Pull Request or issue that fails to meet architectural guidelines, testing requirements, or community conduct standards.
           </p>
           <p class="legal-paragraph">
-            Users utilizing the platform's local backup export and restore mechanisms acknowledge that ArcadeVerse provides heuristic corrupted JSON parsing and atomic rollback transactions as a best-effort resilience feature. ArcadeVerse is not liable for data corruption originating from externally manipulated, malformed, or malicious JSON files.
+            Saved progress depends on each game and browser. Clearing site data or changing browsers can remove access to local saves. Restoration of lost or damaged data is not guaranteed.
           </p>
         </section>
         </section>
@@ -364,8 +366,6 @@
           <span>•</span>
           <a href="code-of-conduct.html"><i data-lucide="scale" aria-hidden="true"></i> Code of Conduct</a>
           <span>•</span>
-          <a href="index.html?open=synth-studio" id="footer-synth-studio-btn"><i data-lucide="music" aria-hidden="true"></i> Synth Studio</a>
-          <span>•</span>
           <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer"><i data-lucide="github" aria-hidden="true"></i> GitHub
             Repository</a>
         </div>
@@ -374,12 +374,7 @@
   </footer>
 
   <!-- Page Transition Circular Loader -->
-  <div id="page-transition-loader" class="page-loader-overlay" aria-hidden="true">
-    <div class="loader-spinner-wrap">
-      <div class="loader-spinner-circle"></div>
-      <span class="loader-text">Loading...</span>
-    </div>
-  </div>
+
 
   <!-- Back to Top Floating Button -->
   <button class="back-to-top-btn" id="back-to-top-btn" type="button" aria-label="Back to top" title="Back to top">

@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/style.css" />
@@ -41,7 +41,7 @@
     <link rel="stylesheet" href="features/keyboard-shortcuts_Babin123456/feature.css" />
     <link rel="stylesheet" href="assets/css/network-detector.css" />
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+    <script src="assets/vendor/lucide/lucide.min.js" defer></script>
     <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");if(t&&t.trim()){r.setAttribute("data-theme",t.trim());}var s=localStorage.getItem("arcadeverse_seasonal_theme")||localStorage.getItem("av_seasonal_theme");if(s&&s.trim()){r.setAttribute("data-seasonal",s.trim());}}catch(_){}})();</script>
   <style id="av-coc-contrast-fix">
     [data-theme="light"] .enforcement-levels .level-badge,
@@ -75,6 +75,8 @@
     }
   </style>
   <link rel="stylesheet" href="assets/css/hub-navigation.css">
+  <link rel="stylesheet" href="assets/css/page-transition.css">
+  <script src="assets/js/page-transition.js" defer></script>
 </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -85,7 +87,7 @@
     <!-- Header / Navigation -->
     <header class="navbar" id="navbar">
       <div class="nav-container">
-        <a href="index.html" class="logo" aria-label="ArcadeVerse Home">
+        <a href="index.html" class="logo" aria-label="ArcadeVerse NSOC '26 Home">
           <img
             src="assets/public/brand-logo.webp"
             alt="ArcadeVerse Logo"
@@ -499,7 +501,7 @@
                   <span
                     style="
                       background: rgba(34, 197, 94, 0.15);
-                      color: #22c55e;
+                      color: var(--text-primary);
                       font-weight: 700;
                       font-size: 0.75rem;
                       padding: 0.2rem 0.55rem;
@@ -550,7 +552,7 @@
                   <span
                     style="
                       background: rgba(234, 179, 8, 0.15);
-                      color: #eab308;
+                      color: var(--text-primary);
                       font-weight: 700;
                       font-size: 0.75rem;
                       padding: 0.2rem 0.55rem;
@@ -601,7 +603,7 @@
                   <span
                     style="
                       background: rgba(249, 115, 22, 0.15);
-                      color: #f97316;
+                      color: var(--text-primary);
                       font-weight: 700;
                       font-size: 0.75rem;
                       padding: 0.2rem 0.55rem;
@@ -654,7 +656,7 @@
                   <span
                     style="
                       background: rgba(239, 68, 68, 0.15);
-                      color: #ef4444;
+                      color: var(--text-primary);
                       font-weight: 700;
                       font-size: 0.75rem;
                       padding: 0.2rem 0.55rem;
@@ -851,8 +853,6 @@
           <span>•</span>
           <a href="code-of-conduct.html"><i data-lucide="scale" aria-hidden="true"></i> Code of Conduct</a>
           <span>•</span>
-          <a href="index.html?open=synth-studio" id="footer-synth-studio-btn"><i data-lucide="music" aria-hidden="true"></i> Synth Studio</a>
-          <span>•</span>
           <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer"><i data-lucide="github" aria-hidden="true"></i> GitHub
             Repository</a>
         </div>
@@ -861,16 +861,7 @@
   </footer>
 
     <!-- Page Transition Circular Loader -->
-    <div
-      id="page-transition-loader"
-      class="page-loader-overlay"
-      aria-hidden="true"
-    >
-      <div class="loader-spinner-wrap">
-        <div class="loader-spinner-circle"></div>
-        <span class="loader-text">Loading...</span>
-      </div>
-    </div>
+
 
     <!-- Back to Top Floating Button -->
     <button
