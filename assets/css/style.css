@@ -9057,17 +9057,24 @@ html {
   flex-direction: column;
   align-items: center;
   gap: 1.1rem;
+  transform: scale(0.94);
+  opacity: 0;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+}
+
+.page-loader-overlay.active .loader-spinner-wrap {
+  transform: scale(1);
+  opacity: 1;
 }
 
 .loader-spinner-circle {
-  width: 48px;
-  height: 48px;
-  border: 3.5px solid rgba(0, 245, 255, 0.15);
-  border-top-color: #00f5ff;
-  border-right-color: #38bdf8;
+  width: 46px;
+  height: 46px;
+  border: 3px solid rgba(56, 189, 248, 0.18);
+  border-top-color: #38bdf8;
   border-radius: 50%;
-  animation: pageSpin 0.7s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
-  box-shadow: 0 0 20px rgba(0, 245, 255, 0.35);
+  animation: pageSpin 0.85s linear infinite;
+  box-shadow: none;
 }
 
 @keyframes pageSpin {
