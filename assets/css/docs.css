@@ -387,6 +387,37 @@
   color: var(--text-primary, #f8fafc);
 }
 
+.docs-resource-list {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.5rem;
+}
+
+.docs-resource-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary, #f8fafc);
+  text-decoration: none;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.docs-resource-list a:hover {
+  border-color: var(--accent-primary, #38bdf8);
+}
+
+.docs-resource-list svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent-primary, #38bdf8);
+  flex-shrink: 0;
+}
+
 /* Callouts */
 .docs-callout {
   border-left: 4px solid var(--accent-primary, #38bdf8);
