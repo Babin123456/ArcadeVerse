@@ -159,8 +159,14 @@ git remote add upstream https://github.com/DebasmitaBose0/ArcadeVerse.git
 git fetch upstream main</code></pre>
         </div>
         <div class="docs-callout warning">
-          <strong>Use a local HTTP server — do not double-click index.html</strong>
-          Opening HTML files over <code>file://</code> breaks Service Worker registration, <code>fetch()</code> calls, and iframe security origins. Use VS Code Live Server or Python's built-in server:
+          <strong>Important: Use a Local HTTP Server (Do Not Double-Click <code>index.html</code>)</strong>
+          <p>
+            Opening HTML files directly via <code>file://</code> blocks Service Worker registration, <code>fetch()</code> requests, and isolated game iframe origins. Always serve the folder over HTTP using one of these options:
+          </p>
+          <ul class="docs-list" style="margin-bottom:0;">
+            <li><strong>Option A — VS Code Live Server:</strong> Right-click <code>index.html</code> and choose <em>Open with Live Server</em>.</li>
+            <li><strong>Option B — Python HTTP Server:</strong> Run the command below in the project root, then open <code>http://localhost:5500/index.html</code>.</li>
+          </ul>
         </div>
         <div class="docs-code-block">
           <div class="docs-code-header"><span>bash / powershell</span><button type="button" class="docs-copy-btn">Copy</button></div>
