@@ -156,19 +156,69 @@
       }
       ctx.restore();
 
-      // 3. Ornate Double Certificate Borders with Gold & Cyan Gradients
+      // Determine distinct certificate tier by rank (1st Gold, 2nd Silver, 3rd Bronze, 4th+ Standard)
+      const rankMatch = String(rank || '').match(/(\d+)/);
+      const numericRank = rankMatch ? parseInt(rankMatch[1], 10) : 0;
+      const tier = numericRank === 1
+        ? {
+            outer: ['#fef08a', '#fbbf24', '#f59e0b', '#d97706', '#fde047'],
+            inner: 'rgba(251, 191, 36, 0.5)',
+            cornerA: '#fde047',
+            cornerB: '#f59e0b',
+            dot: '#fef9c3',
+            glow: 'rgba(251, 191, 36, 0.55)',
+            kicker: '#fbbf24',
+            title: '1ST PLACE — CHAMPION CERTIFICATE',
+            titleStops: ['#fef9c3', '#fde047', '#f59e0b', '#fde047', '#ffffff']
+          }
+        : numericRank === 2
+        ? {
+            outer: ['#f8fafc', '#cbd5e1', '#94a3b8', '#e2e8f0', '#94a3b8'],
+            inner: 'rgba(203, 213, 225, 0.45)',
+            cornerA: '#e2e8f0',
+            cornerB: '#94a3b8',
+            dot: '#f8fafc',
+            glow: 'rgba(203, 213, 225, 0.5)',
+            kicker: '#cbd5e1',
+            title: '2ND PLACE — SILVER CERTIFICATE',
+            titleStops: ['#ffffff', '#e2e8f0', '#94a3b8', '#e2e8f0', '#ffffff']
+          }
+        : numericRank === 3
+        ? {
+            outer: ['#fed7aa', '#fb923c', '#c2410c', '#ea580c', '#fdba74'],
+            inner: 'rgba(251, 146, 60, 0.45)',
+            cornerA: '#fdba74',
+            cornerB: '#ea580c',
+            dot: '#ffedd5',
+            glow: 'rgba(234, 88, 12, 0.48)',
+            kicker: '#fb923c',
+            title: '3RD PLACE — BRONZE CERTIFICATE',
+            titleStops: ['#ffedd5', '#fdba74', '#ea580c', '#fb923c', '#ffffff']
+          }
+        : {
+            outer: ['#00f5ff', '#38bdf8', '#6366f1', '#38bdf8', '#00f5ff'],
+            inner: 'rgba(56, 189, 248, 0.35)',
+            cornerA: '#38bdf8',
+            cornerB: '#6366f1',
+            dot: '#7dd3fc',
+            glow: 'rgba(0, 245, 255, 0.35)',
+            kicker: '#38bdf8',
+            title: 'CERTIFICATE OF ACHIEVEMENT',
+            titleStops: ['#ffffff', '#38bdf8', '#7dd3fc', '#38bdf8', '#ffffff']
+          };
+
+      // 3. Ornate Double Certificate Borders (Rank-Aware)
       ctx.save();
-      // Outer Gold/Cyan Frame with Hologram Aura
       const outerGrad = ctx.createLinearGradient(0, 0, W, H);
-      outerGrad.addColorStop(0, '#00f5ff');
-      outerGrad.addColorStop(0.25, '#38bdf8');
-      outerGrad.addColorStop(0.5, '#ec4899');
-      outerGrad.addColorStop(0.75, '#f59e0b');
-      outerGrad.addColorStop(1, '#fbbf24');
+      outerGrad.addColorStop(0, tier.outer[0]);
+      outerGrad.addColorStop(0.25, tier.outer[1]);
+      outerGrad.addColorStop(0.5, tier.outer[2]);
+      outerGrad.addColorStop(0.75, tier.outer[3]);
+      outerGrad.addColorStop(1, tier.outer[4]);
       ctx.strokeStyle = outerGrad;
-      ctx.lineWidth = 4;
-      ctx.shadowColor = 'rgba(0, 245, 255, 0.45)';
-      ctx.shadowBlur = 22;
+      ctx.lineWidth = numericRank >= 1 && numericRank <= 3 ? 5 : 4;
+      ctx.shadowColor = tier.glow;
+      ctx.shadowBlur = numericRank >= 1 && numericRank <= 3 ? 26 : 18;
       ctx.strokeRect(26, 26, W - 52, H - 52);
 
       // Inner Hairline Ornate Border
@@ -177,8 +227,8 @@
       ctx.lineWidth = 1;
       ctx.strokeRect(36, 36, W - 72, H - 72);
 
-      // Inner Gold Accent Line with Micro-Dots
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+      // Inner Tier Accent Line
+      ctx.strokeStyle = tier.inner;
       ctx.strokeRect(40, 40, W - 80, H - 80);
 
       // Corner Ornaments (Filigree Certificate Brackets)
@@ -186,7 +236,7 @@
         ctx.save();
         ctx.translate(cx, cy);
         ctx.scale(flipX, flipY);
-        ctx.strokeStyle = '#f59e0b';
+        ctx.strokeStyle = tier.cornerA;
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(0, 36);
@@ -194,7 +244,7 @@
         ctx.lineTo(36, 0);
         ctx.stroke();
 
-        ctx.strokeStyle = '#00f5ff';
+        ctx.strokeStyle = tier.cornerB;
         ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.moveTo(8, 28);
@@ -203,7 +253,7 @@
         ctx.stroke();
 
         // Little diamond accent
-        ctx.fillStyle = '#fde047';
+        ctx.fillStyle = tier.dot;
         ctx.beginPath();
         ctx.arc(14, 14, 2.5, 0, Math.PI * 2);
         ctx.fill();
@@ -218,7 +268,7 @@
       // 4. Header: Platform Brand Logo & Credential Banner
       if (brandLogoImg) {
         ctx.save();
-        ctx.shadowColor = '#00f5ff';
+        ctx.shadowColor = tier.glow;
         ctx.shadowBlur = 20;
         ctx.drawImage(brandLogoImg, (W - 74) / 2, 52, 74, 74);
         ctx.restore();
@@ -228,22 +278,22 @@
       ctx.save();
       ctx.textAlign = 'center';
 
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = tier.kicker;
       ctx.font = '700 13px "JetBrains Mono", monospace';
       ctx.letterSpacing = '3.5px';
       ctx.fillText('NEXUS SPRING OF CODE 2026 | OFFICIAL OPEN SOURCE CREDENTIAL', W / 2, 150);
 
       // Main Certificate Title
       const titleGrad = ctx.createLinearGradient((W / 2) - 340, 0, (W / 2) + 340, 0);
-      titleGrad.addColorStop(0, '#ffffff');
-      titleGrad.addColorStop(0.3, '#38bdf8');
-      titleGrad.addColorStop(0.5, '#00f5ff');
-      titleGrad.addColorStop(0.7, '#fbbf24');
-      titleGrad.addColorStop(1, '#ffffff');
+      titleGrad.addColorStop(0, tier.titleStops[0]);
+      titleGrad.addColorStop(0.3, tier.titleStops[1]);
+      titleGrad.addColorStop(0.5, tier.titleStops[2]);
+      titleGrad.addColorStop(0.7, tier.titleStops[3]);
+      titleGrad.addColorStop(1, tier.titleStops[4]);
       ctx.fillStyle = titleGrad;
-      ctx.font = 'bold 38px "Space Grotesk", sans-serif';
+      ctx.font = 'bold 36px "Space Grotesk", sans-serif';
       ctx.letterSpacing = '1.5px';
-      ctx.fillText('CERTIFICATE OF ACHIEVEMENT', W / 2, 194);
+      ctx.fillText(tier.title, W / 2, 194);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
