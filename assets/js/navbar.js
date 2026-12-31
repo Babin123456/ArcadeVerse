@@ -701,7 +701,7 @@
       setTimeout(hideLoader, 1500);
       setTimeout(() => {
         window.location.assign(url);
-      }, 140);
+      }, 260);
     };
 
     const normalizeTarget = (raw) => {
