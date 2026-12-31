@@ -33,6 +33,10 @@
 }
 
 h1.av-section-heading {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
   gap: 0.7rem;
 }
 
