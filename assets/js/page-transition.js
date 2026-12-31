@@ -6,7 +6,6 @@
   let container = null;
   let resetTimer = null;
   let finishTimer;
-  let frame;
 
   function ensureBar() {
     if (container && document.body.contains(container)) return container;
@@ -27,7 +26,6 @@
   function start() {
     clearTimeout(resetTimer);
     clearTimeout(finishTimer);
-    cancelAnimationFrame(frame);
     const el = ensureBar();
     el.classList.remove("is-done");
     el.classList.add("is-active");
@@ -39,7 +37,6 @@
   }
 
   function complete() {
-    cancelAnimationFrame(frame);
     clearTimeout(finishTimer);
     clearTimeout(resetTimer);
     if (!container) return;
@@ -55,7 +52,7 @@
   document.addEventListener(
     "click",
     (e) => {
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
       if (!link) return;
       if (link.target === "_blank" || link.hasAttribute("download")) return;
@@ -68,27 +65,31 @@
         start();
       } catch (_) {}
     },
-    true
+    false
   );
 
-  // Visible smooth arrival sweep when landing on a new section page
+  // Paint on arrival even when the previous document was replaced before
+  // it could draw, or a shortcut navigated without clicking a link.
   function arrivalSweep() {
-    const el = ensureBar();
-    el.classList.remove("is-done", "is-loading");
-    el.classList.add("is-active");
-    void el.offsetWidth;
-    el.classList.add("is-loading");
-    setTimeout(complete, 240);
+    start();
+    finishTimer = setTimeout(complete, 260);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", arrivalSweep);
-  } else {
-    arrivalSweep();
-  }
-
-  window.addEventListener("pageshow", complete);
-  window.addEventListener("pagehide", complete);
+  arrivalSweep();
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) arrivalSweep();
+  });
+  window.addEventListener("pagehide", () => {
+    clearTimeout(finishTimer);
+    clearTimeout(resetTimer);
+    container?.classList.remove("is-active", "is-loading", "is-done");
+  });
+  window.navigation?.addEventListener("navigate", (event) => {
+    const target = new URL(event.destination.url);
+    if (!event.destination.sameDocument && event.downloadRequest == null &&
+        target.origin === location.origin) start();
+  });
+  window.navigation?.addEventListener("navigateerror", complete);
 
   window.triggerPageTransition = (url) => {
     if (!url) return;
