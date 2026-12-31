@@ -110,25 +110,6 @@
         a.textContent = label;
         li.appendChild(a);
         tocList.appendChild(li);
-
-        const anchor = document.createElement("button");
-        anchor.type = "button";
-        anchor.className = "docs-anchor-btn";
-        anchor.title = "Copy link to section";
-        anchor.setAttribute("aria-label", "Copy link to " + label);
-        anchor.textContent = "#";
-        anchor.addEventListener("click", async () => {
-          const url = location.origin + location.pathname + "#" + sec.id;
-          history.replaceState(null, "", "#" + sec.id);
-          try {
-            await navigator.clipboard.writeText(url);
-            if (announcer) announcer.textContent = "Section link copied";
-          } catch {
-            if (announcer) announcer.textContent = "Copy unavailable. Copy the section URL from the address bar.";
-            window.prompt("Copy this section link", url);
-          }
-        });
-        h2.appendChild(anchor);
       });
     }
 
