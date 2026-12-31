@@ -296,7 +296,7 @@
   overflow: hidden;
 }
 
-.faq-item:last-child {
+.faq-row:last-child .faq-item {
   margin-bottom: 0;
 }
 
@@ -521,3 +521,15 @@
     transition: none;
   }
 }
+
+.faq-row { position: relative; }
+.faq-row:has(.faq-item[hidden]) { display: none; }
+.faq-row .faq-summary { padding-inline-end: 3.75rem; min-height: 3.5rem; }
+.faq-row .faq-anchor-btn {
+  position: absolute;
+  inset-inline-end: .5rem;
+  top: .4rem;
+  width: 42px;
+  height: 42px;
+}
+.faq-anchor-btn svg { width: 17px; height: 17px; }

@@ -528,7 +528,7 @@
     const vectorKeyboardHtml = renderVectorKeyboardHtml(controls);
 
     return `
-      <div class="game-card-back" id="card-manual-${safeId}" role="region" aria-label="Controls Blueprint and Manual for ${escapeAttr(game.title)}" aria-hidden="true">
+      <div class="game-card-back" inert id="card-manual-${safeId}" role="region" aria-label="Controls Blueprint and Manual for ${escapeAttr(game.title)}" aria-hidden="true">
         <!-- Blueprint Header -->
         <div class="schematic-header">
           <div class="schematic-title-group">
@@ -603,9 +603,11 @@
     const cardFront = cardEl.querySelector('.game-card-front');
 
     if (cardBack) {
+      cardBack.inert = !targetState;
       cardBack.setAttribute('aria-hidden', targetState ? 'false' : 'true');
     }
     if (cardFront) {
+      cardFront.inert = targetState;
       cardFront.setAttribute('aria-hidden', targetState ? 'true' : 'false');
     }
 
@@ -616,12 +618,12 @@
       // Focus the back-return button or launch button
       const returnBtn = cardEl.querySelector('.btn-card-flip-back');
       if (returnBtn) {
-        setTimeout(function () { returnBtn.focus(); }, 120);
+        returnBtn.focus({ preventScroll: true });
       }
     } else {
       // Return focus to flip button on front
       if (flipBtn) {
-        setTimeout(function () { flipBtn.focus(); }, 120);
+        flipBtn.focus({ preventScroll: true });
       }
     }
   }

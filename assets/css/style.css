@@ -9028,83 +9028,6 @@ html {
   scroll-behavior: smooth;
 }
 
-.page-loader-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: rgba(7, 11, 20, 0.92);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.18s ease, visibility 0.18s ease;
-}
-
-.page-loader-overlay.active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: all;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-.loader-spinner-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.1rem;
-  transform: scale(0.94);
-  opacity: 0;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
-}
-
-.page-loader-overlay.active .loader-spinner-wrap {
-  transform: scale(1);
-  opacity: 1;
-}
-
-.loader-spinner-circle {
-  width: 46px;
-  height: 46px;
-  border: 3px solid rgba(56, 189, 248, 0.18);
-  border-top-color: #38bdf8;
-  border-radius: 50%;
-  animation: pageSpin 0.85s linear infinite;
-  box-shadow: none;
-}
-
-@keyframes pageSpin {
-  to { transform: rotate(360deg); }
-}
-
-.loader-text {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #38bdf8;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-[data-theme="light"] .page-loader-overlay {
-  background: rgba(255, 255, 255, 0.85);
-}
-
-[data-theme="light"] .loader-spinner-circle {
-  border-color: rgba(2, 132, 199, 0.2);
-  border-top-color: #0284c7;
-  border-right-color: #0284c7;
-  box-shadow: 0 0 16px rgba(2, 132, 199, 0.3);
-}
-
-[data-theme="light"] .loader-text {
-  color: #0284c7;
-}
-
 /* =========================================================================
    LIGHT MODE: HIGH CONTRAST ARCHITECTURE EXPLAINER & GAMES HEADER CONTROLS
    ========================================================================= */
@@ -11042,7 +10965,6 @@ html.a11y-reduced-motion .av-page-back-btn {
     display: none !important;
   }
 
-  .loader-spinner-circle,
   .btn-icon svg,
   .halloween-card-icon svg,
   .game-card-preview .game-icon,
@@ -11056,7 +10978,6 @@ html.a11y-reduced-motion .av-page-back-btn {
   }
 }
 
-html.a11y-reduced-motion .loader-spinner-circle,
 html.a11y-reduced-motion .cyber-grid,
 html.a11y-reduced-motion .pulse-dot::after,
 html.a11y-reduced-motion .gradient-text,
@@ -11081,7 +11002,6 @@ body.arcade-reduced-motion .av-reveal {
   animation: none !important;
 }
 
-html.a11y-reduced-motion .loader-spinner-circle,
 html.a11y-reduced-motion .btn-icon svg,
 html.a11y-reduced-motion .halloween-card-icon svg,
 html.a11y-reduced-motion .game-card-preview .game-icon,
@@ -15320,4 +15240,33 @@ html:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameb
   .mtf-tag-chip:is(:hover, .is-active) {
   background: var(--action-bg);
   color: var(--action-text);
+}
+
+/* Keep controls usable in the compact card layout without shrinking the icons. */
+.game-card .rate-star-btn {
+  min-inline-size: 26px;
+  min-block-size: 30px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+.game-card .game-rating-stars { gap: 0; }
+.game-card .schematic-diagram .mouse-label,
+.game-card .schematic-diagram .keycap-label { color: var(--text-primary); }
+
+@media (max-width: 600px) {
+  .hero-section .quick-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    padding: .8rem .4rem;
+    gap: .5rem;
+    margin-top: 1rem;
+  }
+  .hero-section .quick-stats .stat-divider,
+  .hero-section .quick-stats .stat-card:last-child { display: none; }
+  .hero-section .quick-stats .stat-card { padding: .2rem; min-width: 0; }
+  .hero-section .quick-stats .stat-number { font-size: 1.45rem; }
+  .hero-section .quick-stats .stat-label { font-size: .7rem; letter-spacing: .02em; }
+  .game-card .rate-star-btn { min-block-size: 36px; min-inline-size: 30px; }
 }

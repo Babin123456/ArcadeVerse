@@ -967,7 +967,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="podium-sub-stat-text" style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
-          ${item.gamesCount > 0 ? `<button type="button" class="podium-author-games-btn" data-action="open-author-drawer" data-handle="${escapeAttr(item.login)}" data-author="${escapeAttr(item.name || item.login)}" title="View ${item.gamesCount} verified game${item.gamesCount === 1 ? '' : 's'}"><i data-lucide="gamepad-2" style="width: 0.8rem; height: 0.8rem;"></i> ${item.gamesCount} Game${item.gamesCount === 1 ? '' : 's'}</button> • ` : ''}
+          ${item.gamesCount > 0 ? `<button type="button" class="podium-author-games-btn" data-action="open-author-drawer" data-handle="${escapeAttr(item.login)}" data-author="${escapeAttr(item.name || item.login)}" title="View ${item.gamesCount} game${item.gamesCount === 1 ? '' : 's'}"><i data-lucide="gamepad-2" style="width: 0.8rem; height: 0.8rem;"></i> ${item.gamesCount} Game${item.gamesCount === 1 ? '' : 's'}</button> • ` : ''}
           <span><i data-lucide="git-commit" style="width: 0.8rem; height: 0.8rem;"></i> ${item.commits} Commit${item.commits === 1 ? '' : 's'}</span>
         </div>
 
@@ -1328,7 +1328,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </td>
         <td style="text-align: center;">
           ${(item.gamesCount || 0) > 0 ? `
-            <button type="button" class="authored-games-pill games-count-pill" data-action="open-author-drawer" data-handle="${escapeAttr(item.login)}" data-author="${escapeAttr(item.name || item.login)}" aria-label="View ${item.gamesCount} verified game${item.gamesCount === 1 ? '' : 's'} authored by ${escapeAttr(item.name || item.login)}" title="Click to view and launch authored games">
+            <button type="button" class="authored-games-pill games-count-pill" data-action="open-author-drawer" data-handle="${escapeAttr(item.login)}" data-author="${escapeAttr(item.name || item.login)}" aria-label="View ${item.gamesCount} game${item.gamesCount === 1 ? '' : 's'} authored by ${escapeAttr(item.name || item.login)}" title="Click to view and launch authored games">
               <i data-lucide="gamepad-2"></i> ${item.gamesCount} ${item.gamesCount === 1 ? 'Game' : 'Games'}
             </button>
           ` : `

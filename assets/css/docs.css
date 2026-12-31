@@ -1,5 +1,10 @@
 /* ArcadeVerse Documentation Stylesheet (Theme-Safe, 3-Column, WCAG 2.2 AA) */
 
+/* Clip horizontal overflow without making body the sticky scroll container. */
+body.docs-page {
+  overflow-x: clip;
+}
+
 .docs-skip-link {
   position: absolute;
   left: -9999px;
@@ -61,6 +66,9 @@
   position: sticky;
   top: 5.25rem;
   max-height: calc(100vh - 6.5rem);
+  max-height: calc(100dvh - 6.5rem);
+  box-sizing: border-box;
+  scrollbar-width: thin;
   overflow-y: auto;
   background: var(--bg-surface, #131722);
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
@@ -650,6 +658,9 @@
 }
 
 @media (max-width: 860px) {
+  .docs-section[id] {
+    scroll-margin-top: 8.5rem;
+  }
   .docs-mobile-bar {
     display: flex;
   }

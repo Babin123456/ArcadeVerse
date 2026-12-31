@@ -21,18 +21,39 @@
     const navLinks = Array.from(document.querySelectorAll(".docs-nav-link"));
 
     // 1. Mobile drawer open/close
-    const closeDrawer = () => {
+    const narrow = window.matchMedia('(max-width: 860px)');
+    function closeDrawer(restoreFocus = true) {
       if (!sidebar) return;
-      sidebar.classList.remove("open");
-      if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
-    };
-    const openDrawer = () => {
-      if (!sidebar) return;
-      sidebar.classList.add("open");
-      if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "true");
-    };
-    if (mobileMenuBtn) mobileMenuBtn.addEventListener("click", openDrawer);
-    if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", closeDrawer);
+      const wasOpen = sidebar.classList.contains('open');
+      sidebar.classList.remove('open');
+      sidebar.inert = narrow.matches;
+      mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      if (restoreFocus && wasOpen && narrow.matches) mobileMenuBtn.focus({ preventScroll: true });
+    }
+    closeDrawer(false);
+    narrow.addEventListener('change', () => closeDrawer(false));
+    mobileMenuBtn?.addEventListener('click', () => {
+      if (sidebar.classList.contains('open')) return closeDrawer();
+      sidebar.inert = false;
+      sidebar.classList.add('open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      drawerCloseBtn?.focus({ preventScroll: true });
+    });
+    drawerCloseBtn?.addEventListener('click', () => closeDrawer());
+    document.addEventListener('keydown', event => {
+      if (!sidebar?.classList.contains('open') || event.key !== 'Escape') return;
+      if (event.defaultPrevented) return;
+      event.preventDefault();
+      closeDrawer();
+    });
+    document.addEventListener('focusin', event => {
+      if (sidebar?.classList.contains('open') && !sidebar.contains(event.target)
+          && event.target !== mobileMenuBtn) closeDrawer(false);
+    });
+    document.addEventListener('pointerdown', event => {
+      if (sidebar?.classList.contains('open') && !sidebar.contains(event.target)
+          && !mobileMenuBtn.contains(event.target)) closeDrawer(false);
+    });
 
     // 2. Collapsible sidebar groups
     document.querySelectorAll(".docs-nav-group-btn").forEach((btn) => {
@@ -63,8 +84,9 @@
             ta.style.left = "-9999px";
             document.body.appendChild(ta);
             ta.select();
-            document.execCommand("copy");
-            ta.remove();
+            try {
+              if (!document.execCommand("copy")) throw new Error("Copy failed");
+            } finally { ta.remove(); }
           }
           btn.textContent = "Copied";
           if (announcer) announcer.textContent = "Code copied to clipboard";
@@ -99,11 +121,12 @@
           const url = location.origin + location.pathname + "#" + sec.id;
           history.replaceState(null, "", "#" + sec.id);
           try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(url);
-            }
-          } catch (_) {}
-          if (announcer) announcer.textContent = "Section link copied";
+            await navigator.clipboard.writeText(url);
+            if (announcer) announcer.textContent = "Section link copied";
+          } catch {
+            if (announcer) announcer.textContent = "Copy unavailable. Copy the section URL from the address bar.";
+            window.prompt("Copy this section link", url);
+          }
         });
         h2.appendChild(anchor);
       });
@@ -111,21 +134,51 @@
 
     const tocLinks = Array.from(document.querySelectorAll(".docs-toc-link"));
 
-    // 5. Scroll-spy via IntersectionObserver
-    const setActive = (id) => {
-      navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
-      tocLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
-    };
-
-    if ("IntersectionObserver" in window && sections.length) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          const vis = entries.find((e) => e.isIntersecting);
-          if (vis) setActive(vis.target.id);
-        },
-        { rootMargin: "-18% 0px -65% 0px" }
-      );
-      sections.forEach((sec) => io.observe(sec));
+    // Follow the heading below the sticky header, including after large scroll jumps.
+    const links = [...navLinks, ...tocLinks];
+    let currentId;
+    let pending = false;
+    function followSection() {
+      pending = false;
+      const offset = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 2;
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > offset) break;
+        current = section;
+      }
+      if (current.id === currentId) return;
+      currentId = current.id;
+      for (const link of links) {
+        const active = link.hash === "#" + currentId;
+        link.classList.toggle("active", active);
+        if (!active) {
+          link.removeAttribute("aria-current");
+          continue;
+        }
+        link.setAttribute("aria-current", "location");
+        const panel = link.closest(".docs-sidebar, .docs-toc");
+        if (!panel || !link.offsetHeight || panel.matches(":focus-within")) continue;
+        // Only move the panel, never the document or the reader's focus.
+        const bounds = panel.getBoundingClientRect();
+        const item = link.getBoundingClientRect();
+        if (item.top < bounds.top || item.bottom > bounds.bottom) {
+          panel.scrollTop += item.top - bounds.top - (bounds.height - item.height) / 2;
+        }
+      }
+    }
+    function queueUpdate() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(followSection);
+    }
+    if (sections.length) {
+      window.addEventListener("scroll", queueUpdate, { passive: true });
+      window.addEventListener("resize", () => {
+        currentId = null;
+        queueUpdate();
+      });
+      window.addEventListener("load", queueUpdate);
+      queueUpdate();
     }
 
     // Close mobile drawer when a nav link is selected
@@ -209,9 +262,10 @@
     if (searchInput) {
       searchInput.addEventListener("input", (e) => renderResults(e.target.value));
       searchInput.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
+        if (e.key === "Escape" && searchInput.value) {
+          e.preventDefault();
           clearSearch();
-          searchInput.blur();
+          searchInput.focus();
         }
       });
     }

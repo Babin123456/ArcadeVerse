@@ -58,12 +58,14 @@
         id: 'dock-leaderboard',
         icon: 'trophy',
         label: 'Leaderboard',
+        shortLabel: 'Leaders',
         action: () => location.assign('leaderboard.html')
       },
       {
         id: 'dock-theme',
         icon: 'sun',
         label: 'Theme Studio',
+        shortLabel: 'Themes',
         action: () => {
           if (window.ArcadeThemeStudio && typeof window.ArcadeThemeStudio.openModal === 'function') {
             window.ArcadeThemeStudio.openModal();
@@ -98,9 +100,9 @@
       dock.setAttribute('aria-label', 'Mobile Quick Actions');
 
       const html = this.buttons.map(b => `
-        <button type="button" class="dock-btn" id="${b.id}" aria-label="${b.label}" title="${b.label}">
+        <button type="button" class="dock-btn" id="${b.id}" aria-label="${b.shortLabel || b.label}" title="${b.label}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><i data-lucide="${b.icon}"></i></svg>
-          <span class="dock-label">${b.label}</span>
+          <span class="dock-label">${b.shortLabel || b.label}</span>
         </button>
       `).join('');
 
