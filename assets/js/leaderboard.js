@@ -847,18 +847,16 @@ document.addEventListener("DOMContentLoaded", () => {
     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
   }
 
-  // Calculate contributor next-tier progress & multiplier (#578)
+  // Calculate contributor next-tier progress
   function getTierProgress(score) {
     const milestones = [
-      { name: "Apprentice", min: 1, next: 25, multiplier: "1.0x" },
-      { name: "Active", min: 25, next: 100, multiplier: "1.1x" },
-      { name: "Rising", min: 100, next: 250, multiplier: "1.2x" },
-      { name: "Platform", min: 250, next: 500, multiplier: "1.35x" },
-      { name: "Distinguished", min: 500, next: 1000, multiplier: "1.5x" },
-      { name: "Elite", min: 1000, next: 1800, multiplier: "1.75x" },
-      { name: "Senior", min: 1800, next: 3000, multiplier: "2.0x" },
-      { name: "Principal", min: 3000, next: 5000, multiplier: "2.5x" },
-      { name: "Distinguished Fellow", min: 5000, next: 5000, multiplier: "3.0x" }
+      { name: "Apprentice", min: 1, next: 25 },
+      { name: "Active", min: 25, next: 100 },
+      { name: "Rising", min: 100, next: 250 },
+      { name: "Platform", min: 250, next: 500 },
+      { name: "Distinguished", min: 500, next: 1000 },
+      { name: "Elite", min: 1000, next: 1800 },
+      { name: "Senior", min: 1800, next: 1800 }
     ];
 
     for (let i = 0; i < milestones.length; i++) {
@@ -870,17 +868,15 @@ document.addEventListener("DOMContentLoaded", () => {
           currentTier: m.name,
           nextTier: milestones[i + 1] ? milestones[i + 1].name : "Max Tier",
           progressPct: progress,
-          needed: m.next - score,
-          multiplier: m.multiplier
+          needed: m.next - score
         };
       }
     }
     return {
-      currentTier: "Distinguished Fellow",
+      currentTier: "Senior",
       nextTier: "Max Rank",
       progressPct: 100,
-      needed: 0,
-      multiplier: "3.0x"
+      needed: 0
     };
   }
 
@@ -953,7 +949,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="podium-score-pill">
-          <strong>${score}</strong> pts <span class="podium-multiplier-tag" title="Tier Multiplier">${escapeHTML(tierInfo.multiplier)}</span>
+          <strong>${score}</strong> pts
         </div>
 
         <div class="podium-milestone-wrap" title="${tierInfo.needed > 0 ? tierInfo.needed + ' pts to ' + escapeAttr(tierInfo.nextTier) : 'Max Tier Reached'}">
