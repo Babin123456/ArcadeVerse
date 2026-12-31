@@ -214,15 +214,11 @@
               <li><a href="#a11y-audio-beacon" class="docs-nav-link"><i data-lucide="radio"></i> Spatial Audio Beacon</a></li>
               <li><a href="#trophy-engine" class="docs-nav-link"><i data-lucide="award"></i> Trophy Certificate Canvas</a></li>
               <li><a href="#shortcuts-engine" class="docs-nav-link"><i data-lucide="keyboard"></i> Keyboard Shortcuts</a></li>
-              <li><a href="#hardware-bridge" class="docs-nav-link"><i data-lucide="cpu"></i> DIY Hardware Bridge (Serial/BLE)</a></li>
-              <li><a href="#recently-played" class="docs-nav-link"><i data-lucide="clock"></i> Quick Resume Engine</a></li>
               <li><a href="#scoring-engine" class="docs-nav-link"><i data-lucide="cpu"></i> Scoring & Leaderboard</a></li>
-              <li><a href="#storage-manager" class="docs-nav-link"><i data-lucide="hard-drive"></i> Save Data Vault & Manager</a></li>
               <li><a href="#snapshot-studio" class="docs-nav-link"><i data-lucide="camera"></i> Retro Snapshot Studio</a></li>
               <li><a href="#ascii-terminal-studio" class="docs-nav-link"><i data-lucide="terminal"></i> Retro ASCII / ANSI Converter</a></li>
               <li><a href="#theme-studio" class="docs-nav-link"><i data-lucide="palette"></i> Solarized Cyber & Theme Studio</a></li>
               <li><a href="#slot-reel" class="docs-nav-link"><i data-lucide="dices"></i> Slot Reel Roulette Picker</a></li>
-              <li><a href="#playlist-system" class="docs-nav-link"><i data-lucide="list-music"></i> Custom Playlist Engine</a></li>
               <li><a href="#az-jump-bar" class="docs-nav-link"><i data-lucide="arrow-down-a-z"></i> A-Z Catalog Jump Bar</a></li>
               <li><a href="#inverse-kinematics-lab" class="docs-nav-link"><i data-lucide="git-branch"></i> Inverse Kinematics Lab</a></li>
               <li><a href="#split-depth-studio" class="docs-nav-link"><i data-lucide="layers"></i> Split-Depth Cover Studio</a></li>
@@ -974,10 +970,7 @@ arcadeverse.requestPause();
           </script>
         </section>
 
-        <section class="docs-section" id="storage-inspector">
-          <h2 class="docs-section-title">Developer storage inspector</h2>
-          <p class="docs-paragraph"><a href="index.html?debug=storage">Open the catalog with the storage lab enabled</a>. Take a snapshot, close the drawer, play a game and close its modal to inspect created, modified and deleted <code>arcadeverse_*</code> keys. Expand JSON values or search keys and values. Valid plain settings are preserved. Resetting a known malformed JSON key requires confirmation and refuses a value that changed since inspection; it does not recover lost data. Close other tabs before resetting. End the developer session to discard its in-memory snapshots. Inspection is bounded and partial reads cannot produce a diff.</p>
-        </section>
+        
 
         <!-- 9c. Interactive ArcadeVerse SDK Sandbox Playground (#726) -->
         <section class="docs-section" id="sdk-sandbox">
@@ -1165,28 +1158,10 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
         </section>
 
         <!-- DIY Hardware Controller Bridge -->
-        <section class="docs-section" id="hardware-bridge">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Web Serial &amp; Web Bluetooth DIY Hardware Bridge</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>features/hardware-arcade-bridge_pratikadamas/feature.js</code>, this gateway lets hardware builders connect custom Arduino, ESP32, and Raspberry Pi Pico arcade controllers directly to ArcadeVerse in Chrome/Edge without OS-level drivers:
-          </p>
-          <ul>
-            <li><strong>Web Serial &amp; Web Bluetooth:</strong> Supports USB/UART serial streams (<code>9600</code> to <code>921600</code> baud, default <code>115200</code>) via <code>navigator.serial.requestPort()</code> and wireless BLE GATT notifications via <code>navigator.bluetooth.requestDevice()</code>.</li>
-            <li><strong>Dual Line Protocols:</strong> Parses newline-delimited JSON packets (e.g. <code>{"btnA":1,"joyX":-128}</code>) and single-byte binary bitmasks (<code>0x00..0xFF</code>).</li>
-            <li><strong>Zero-Latency Input Routing:</strong> Emits synthetic <code>KeyboardEvent</code>s directly into <code>#game-iframe</code> and maintains a W3C-compatible virtual Gamepad state snapshot.</li>
-            <li><strong>Graceful Browser Fallback:</strong> Detects unsupported browsers (Safari, Firefox) and displays a clear compatibility notice alongside a built-in Packet Simulator.</li>
-          </ul>
-        </section>
+        
 
         <!-- 13. Recently Played -->
-        <section class="docs-section" id="recently-played">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Quick Resume & Recently Played Engine </h2>
-          <p class="docs-paragraph">
-            Implemented in <code>features/recently-played_Babin123456/feature.js</code>, this subsystem maintains a FIFO queue of recently launched titles in LocalStorage (key: <code>arcadeverse_recently_played_v2</code>). It displays recent game chips with time-ago metrics and a one-click history clearing option.
-          </p>
-        </section>
+        
 
         <!-- 14b. Storage Resilience & Quota Engine -->
         <section class="docs-section" id="storage-resilience">
@@ -1223,35 +1198,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
         </section>
 
         <!-- 15b. Storage Manager Subsystem -->
-        <section class="docs-section" id="storage-manager">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Save Data Vault & Storage Manager Subsystem</h2>
-          <p class="docs-paragraph">
-            Engineered in <code>assets/js/storage-manager.js</code>, the Storage Manager gives players full control, transparency, and portability over all client-side data generated across <span data-av-registry-count="games">612+</span> arcade games.
-          </p>
-          <div class="arch-grid-cards">
-            <div class="arch-card">
-              <div class="arch-card-icon"><i data-lucide="hard-drive"></i></div>
-              <h3 class="arch-card-title">Storage Quota Audit</h3>
-              <p class="arch-card-desc">Real-time breakdown of bytes consumed by game saves, favorites, playlists, and settings.</p>
-            </div>
-            <div class="arch-card">
-              <div class="arch-card-icon"><i data-lucide="download"></i></div>
-              <h3 class="arch-card-title">JSON Backup & Export</h3>
-              <p class="arch-card-desc">Export namespaced save data into timestamped JSON files for offline archiving or machine migration.</p>
-            </div>
-            <div class="arch-card">
-              <div class="arch-card-icon"><i data-lucide="upload"></i></div>
-              <h3 class="arch-card-title">Safe Save Import</h3>
-              <p class="arch-card-desc">Schema validation prevents malicious payload injection when restoring game progression.</p>
-            </div>
-            <div class="arch-card">
-              <div class="arch-card-icon"><i data-lucide="cloud"></i></div>
-              <h3 class="arch-card-title">GitHub Gist Cloud Sync</h3>
-              <p class="arch-card-desc">Direct client-side synchronization with GitHub Gist API (<code>features/gist-cloud-sync_PratikGiri/feature.js</code>). Backup and restore game progress across devices using private Gists.</p>
-            </div>
-          </div>
-        </section>
+        
 
         <!-- 15c. Retro Snapshot Studio -->
         <section class="docs-section" id="snapshot-studio">
@@ -1346,19 +1293,7 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
         </section>
 
         <!-- 15e. Custom Playlists System -->
-        <section class="docs-section" id="playlist-system">
-          <span class="docs-section-tag">04 / Platform Subsystems</span>
-          <h2 class="docs-section-title">Custom Game Playlists & Shareable Codes</h2>
-          <p class="docs-paragraph">
-            Implemented in <code>features/playlist-manager_Babin123456/feature.js</code>, players can assemble personalized gaming mixtapes (e.g. "Cyberpunk Favorites", "Quick Lunch Breaks", "Retro Shooters").
-          </p>
-          <p class="docs-paragraph">
-            Playlists are serializable into compact Base64/UTF-8 URL strings that can be shared with friends or imported across browsers with 1-click clipboard integration.
-          </p>
-          <p class="docs-paragraph">
-            Additionally, <code>features/playlist-share-engine_pratikadamas/feature.js</code> provides URL hash serialization (<code>#playlist=...</code>), boot-time <code>GAMES_REGISTRY</code> validation with an interactive Importer prompt, and a zero-dependency Vanilla JS QR Code matrix generator for crisp SVG previews and downloadable PNG QR cards.
-          </p>
-        </section>
+        
 
         <!-- 15f. A-Z Catalog Jump Bar Navigation -->
         <section class="docs-section" id="az-jump-bar">
