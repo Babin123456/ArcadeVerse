@@ -11,6 +11,51 @@
   const THEME_ALT_KEY = "arcadeverse_theme";
   const THEME_MANUAL_KEY = "arcadeverse_theme_manual";
 
+  // The sequencer and its audio code are optional. Share in-flight loads
+  // between the deep link and the Settings action, and retry failed assets.
+  const studioAssets = new Map();
+  function loadStudioAsset(extension) {
+    if (studioAssets.has(extension)) return studioAssets.get(extension);
+    const url = 'features/otomata-grid-synth_pratikadamas/feature.' + extension;
+    const task = new Promise((resolve, reject) => {
+      const node = document.createElement(extension === 'css' ? 'link' : 'script');
+      if (extension === 'css') {
+        node.rel = 'stylesheet';
+        node.href = url;
+      } else node.src = url;
+      node.onload = resolve;
+      node.onerror = () => {
+        node.remove();
+        studioAssets.delete(extension);
+        reject(new Error('Unable to load ' + url));
+      };
+      document.head.append(node);
+    });
+    studioAssets.set(extension, task);
+    return task;
+  }
+
+  let openingStudio = false;
+  async function openStudio() {
+    if (openingStudio) return;
+    openingStudio = true;
+    try {
+      await loadStudioAsset('css');
+      await loadStudioAsset('js');
+      window.ArcadeOtomataGridSynth.openModal();
+    } catch {
+      document.getElementById('studio-load-error')?.remove();
+      const notice = document.createElement('p');
+      notice.id = 'studio-load-error';
+      notice.setAttribute('role', 'alert');
+      notice.textContent = 'Synth Studio could not load. Check your connection and retry in Settings.';
+      document.querySelector('main')?.prepend(notice);
+      setTimeout(() => notice.remove(), 8000);
+    } finally {
+      openingStudio = false;
+    }
+  }
+
   function getSystemTheme() {
     return "dark";
   }
@@ -69,6 +114,19 @@
       }
     }));
   }
+
+  // Re-sync theme when returning to a page via browser Back/Forward cache (bfcache)
+  window.addEventListener("pageshow", () => {
+    try {
+      const stored =
+        localStorage.getItem("arcadeverse-theme") ||
+        localStorage.getItem(THEME_KEY) ||
+        localStorage.getItem(THEME_ALT_KEY);
+      if (stored && stored.trim()) {
+        applyThemeMode(stored.trim(), false);
+      }
+    } catch (_) {}
+  });
 
   function toggleThemeMode() {
     const root = document.documentElement;
@@ -207,6 +265,7 @@
       }
 
       function openMobileMenu() {
+        mobileDrawer.inert = false;
         menuBtn.classList.add("active");
         menuBtn.setAttribute("aria-expanded", "true");
         mobileDrawer.classList.add("open");
@@ -225,6 +284,7 @@
       }
 
       function closeMobileMenu(restoreFocus = true) {
+        mobileDrawer.inert = true;
         menuBtn.classList.remove("active");
         menuBtn.setAttribute("aria-expanded", "false");
         mobileDrawer.classList.remove("open");
@@ -562,85 +622,13 @@
       }
     });
 
-    // Footer action buttons: Synth Studio & Storage cross-page bridge
-    const footerSynthBtn = document.getElementById("footer-synth-studio-btn");
-    if (footerSynthBtn) {
-      footerSynthBtn.addEventListener("click", (e) => {
-        if (window.ArcadeOtomataGridSynth && typeof window.ArcadeOtomataGridSynth.openModal === "function") {
-          e.preventDefault();
-          e.stopPropagation();
-          window.ArcadeOtomataGridSynth.openModal();
-          return;
-        }
-        const otmTrigger = document.getElementById("otm-trigger-btn");
-        if (otmTrigger) {
-          e.preventDefault();
-          e.stopPropagation();
-          otmTrigger.click();
-          return;
-        }
-        // Fallback from subpages: redirect cleanly to index.html?open=synth-studio
-        if (pageName !== "index.html") {
-          e.preventDefault();
-          window.location.assign("index.html?open=synth-studio");
-        }
-      });
-    }
-
-    const footerStorageBtn = document.getElementById("footer-storage-manager-btn");
-    if (footerStorageBtn) {
-      footerStorageBtn.addEventListener("click", (e) => {
-        setTimeout(() => {
-          const modal = document.getElementById("storage-manager-modal");
-          if (!modal && pageName !== "index.html") {
-            window.location.assign("index.html?open=storage-manager");
-          }
-        }, 40);
-      });
-    }
-
-    if (pageName === "index.html") {
-      try {
-        const params = new URLSearchParams(window.location.search || "");
-        const openParam = params.get("open");
-        const pollOpen = (fn, attempts = 12) => {
-          if (fn() || attempts <= 0) return;
-          setTimeout(() => pollOpen(fn, attempts - 1), 120);
-        };
-        if (openParam === "synth-studio") {
-          const tryOpenSynth = () => {
-            if (window.ArcadeOtomataGridSynth && typeof window.ArcadeOtomataGridSynth.openModal === "function") {
-              window.ArcadeOtomataGridSynth.openModal();
-              return true;
-            }
-            const t = document.getElementById("otm-trigger-btn");
-            if (t) { t.click(); return true; }
-            return false;
-          };
-          pollOpen(tryOpenSynth);
-          if (window.history && window.history.replaceState) {
-            params.delete("open");
-            const qs = params.toString();
-            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
-          }
-        } else if (openParam === "storage-manager") {
-          const tryOpenStorage = () => {
-            const btn = document.getElementById("footer-storage-manager-btn");
-            const modal = document.getElementById("storage-manager-modal");
-            if (btn && modal) {
-              btn.click();
-              return !modal.classList.contains("hidden");
-            }
-            return false;
-          };
-          pollOpen(tryOpenStorage);
-          if (window.history && window.history.replaceState) {
-            params.delete("open");
-            const qs = params.toString();
-            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
-          }
-        }
-      } catch (_) {}
+    if (pageName === 'index.html') {
+      const url = new URL(location.href);
+      if (url.searchParams.get('open') === 'synth-studio') {
+        url.searchParams.delete('open');
+        history.replaceState(history.state, '', url);
+        openStudio();
+      }
     }
 
     // The homepage uses native fragment navigation with a live fixed-header offset.
@@ -682,63 +670,6 @@
       });
     });
   });
-
-  // Page Transition Circular Loader Engine
-  function bindPageTransitionLoader() {
-    let loader = document.getElementById('page-transition-loader');
-    if (!loader) {
-      loader = document.createElement('div');
-      loader.id = 'page-transition-loader';
-      loader.className = 'page-loader-overlay';
-      loader.setAttribute('aria-hidden', 'true');
-      loader.innerHTML = '<div class="loader-spinner-wrap"><div class="loader-spinner-circle"></div><span class="loader-text">Loading...</span></div>';
-      document.body.appendChild(loader);
-    }
-
-    // Smooth hide on page load & back-forward navigation cache restore
-    const hideLoader = () => loader.classList.remove('active');
-    hideLoader();
-    window.addEventListener('pageshow', hideLoader);
-    window.addEventListener('pagehide', hideLoader);
-
-    // Global helper to trigger page transition programmatically
-    window.triggerPageTransition = function (url) {
-      if (!url) return;
-      loader.classList.add('active');
-      setTimeout(hideLoader, 2000);
-      setTimeout(() => {
-        window.location.assign(url);
-      }, 280);
-    };
-
-    const normalizeTarget = (raw) => {
-      const seg = String(raw || '').split('#')[0].split('?')[0].replace(/^\.\//, '').replace(/^\/+/, '').split('/').pop() || 'index.html';
-      return seg.includes('.') ? seg : seg + '.html';
-    };
-
-    const platformPages = [
-      'index.html', 'leaderboard.html', 'docs.html', 'faqs.html',
-      'contributing.html', 'code-of-conduct.html', 'terms.html', 'privacy.html', '404.html'
-    ];
-
-    // Capture-phase delegation so footer & dynamic links always show the smooth loader
-    document.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!link) return;
-      const href = link.getAttribute('href');
-      if (!href || link.target === '_blank' || link.id === 'footer-synth-studio-btn') return;
-      if (href.startsWith('#') || /^(?:https?:|mailto:|tel:|javascript:)/i.test(href)) return;
-
-      const currentFile = normalizeTarget(window.location.pathname || 'index.html');
-      const targetFile = normalizeTarget(href);
-
-      if (platformPages.includes(targetFile) && targetFile !== currentFile) {
-        e.preventDefault();
-        window.triggerPageTransition(href);
-      }
-    }, true);
-  }
 
   // Keep the original controls and listeners, including late feature mounts.
   function initNavActionsOrganizer() {
@@ -823,7 +754,7 @@
     hubAction(appearance, 'Theme Studio', 'themes', routes.themes);
     option(developers, 'Documentation', () => location.assign('docs.html'));
     option(developers, 'Synth Studio', () => {
-      if (hub && byId('footer-synth-studio-btn')) byId('footer-synth-studio-btn').click();
+      if (hub) openStudio();
       else location.assign('index.html?open=synth-studio');
     });
     if (hub) {
@@ -862,6 +793,10 @@
     function organize() {
       for (const item of Array.from(actions.children)) {
         if (retained.has(item.id) || !item.matches('button, a')) continue;
+        if (item.id === 'otm-trigger-btn') {
+          item.remove(); // Developer tools already has a permanent launcher.
+          continue;
+        }
         if (item.id === 'gamepad-indicator-btn') continue;
         if (item.id === 'hero-marathon-btn' || item.id === 'theme-studio-trigger-btn' ||
             item.id === 'backup-restore-trigger-btn' || item.id === 'hardware-bridge-trigger-btn') {
@@ -885,7 +820,6 @@
     organize();
   }
 
-  document.addEventListener('DOMContentLoaded', bindPageTransitionLoader);
   document.addEventListener('DOMContentLoaded', initNavActionsOrganizer);
 
   // Non-intrusive Service Worker Registration for PWA & Offline Shell Support
