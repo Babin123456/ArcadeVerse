@@ -20,6 +20,7 @@
 .av-section-heading {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
 }
 
@@ -29,6 +30,16 @@
   height: clamp(20px, 2.2vw, 26px);
   color: var(--accent-primary, #3b82f6);
   flex-shrink: 0;
+}
+
+h1.av-section-heading {
+  gap: 0.7rem;
+}
+
+h1.av-section-heading > svg,
+h1.av-section-heading > [data-lucide] {
+  width: clamp(28px, 3.2vw, 40px);
+  height: clamp(28px, 3.2vw, 40px);
 }
 
 @media (prefers-reduced-motion: reduce) {
