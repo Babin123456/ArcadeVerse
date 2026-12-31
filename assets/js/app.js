@@ -1246,8 +1246,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function hydrateStatsTelemetry() {
     try {
-      const gCount = (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) ? GAMES_REGISTRY.length : 124;
-      const cCount = (typeof CONTRIBUTORS_REGISTRY !== "undefined" && Array.isArray(CONTRIBUTORS_REGISTRY)) ? CONTRIBUTORS_REGISTRY.length : 48;
+      const gCount = (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) ? GAMES_REGISTRY.length : 0;
+      const cCount = (typeof CONTRIBUTORS_REGISTRY !== "undefined" && Array.isArray(CONTRIBUTORS_REGISTRY)) ? CONTRIBUTORS_REGISTRY.length : 0;
+      if (gCount <= 0 && cCount <= 0) return;
 
       const statsContainer = document.querySelector(".quick-stats");
       if (statsContainer && "IntersectionObserver" in window) {
@@ -1256,20 +1257,20 @@ document.addEventListener("DOMContentLoaded", () => {
           entries.forEach((entry) => {
             if (entry.isIntersecting && !hasAnimated) {
               hasAnimated = true;
-              if (totalGamesCount) animateCountUp(totalGamesCount, gCount);
-              if (totalContributorsCount) animateCountUp(totalContributorsCount, cCount);
+              if (totalGamesCount && gCount > 0) animateCountUp(totalGamesCount, gCount);
+              if (totalContributorsCount && cCount > 0) animateCountUp(totalContributorsCount, cCount);
               observer.disconnect();
             }
           });
         }, { threshold: 0.2 });
         observer.observe(statsContainer);
       } else {
-        if (totalGamesCount) totalGamesCount.textContent = gCount;
-        if (totalContributorsCount) totalContributorsCount.textContent = cCount;
+        if (totalGamesCount && gCount > 0) totalGamesCount.textContent = gCount;
+        if (totalContributorsCount && cCount > 0) totalContributorsCount.textContent = cCount;
       }
     } catch (_) {
-      if (totalGamesCount) totalGamesCount.textContent = "124";
-      if (totalContributorsCount) totalContributorsCount.textContent = "48";
+      if (totalGamesCount) totalGamesCount.textContent = "—";
+      if (totalContributorsCount) totalContributorsCount.textContent = "—";
     }
   }
 
@@ -1590,7 +1591,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <div class="contributor-meta">
                 <div class="contributor-avatar">${escapeHTML((game.author || game.github || "A").charAt(0).toUpperCase())}</div>
                 <div class="contributor-name">
-                  <button type="button" class="author-filter-btn" data-author="${safeAuthorAttr}" title="Filter games by ${safeAuthorAttr}" aria-label="Filter games by author ${safeAuthorAttr}">by @${safeGithub}</button>
+                  <button type="button" class="author-filter-btn" data-author="${safeAuthorAttr}" title="Filter games by ${safeAuthorAttr}" aria-label="by @${safeGithub} — filter games">by @${safeGithub}</button>
                 </div>
               </div>
               <button class="btn-play-trigger" data-id="${safeGameId}">${actionText}</button>
@@ -3053,7 +3054,6 @@ document.addEventListener("DOMContentLoaded", () => {
     loadScratchpadGame(game);
     isGameSessionActive = true;
     isGameActive = false;
-    gameSessionStartTime = Date.now();
     isConfirmingQuit = false;
 
     // LRU Game Cache Manager record play touch (#556)
@@ -3138,6 +3138,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 350);
 
     gameModal.classList.add("active");
+    gameModal.inert = false;
     gameModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     document.body.style.overscrollBehavior = "contain";
@@ -3392,12 +3393,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof resetActiveMutatorSession === "function") {
       resetActiveMutatorSession();
     }
+    // Snapshot the session before clearing it. Event listeners and focus
+    // restoration must refer to this game even after the iframe is detached.
+    const closedGame = activeGame;
+    const closedGameId = closedGame?.id;
+    const elementToRestore = lastFocusedElement;
+    lastFocusedElement = null;
     activeGame = null;
     isGameSessionActive = false;
     isGameActive = false;
     // Stop the 15s load timer so a game closed mid load does not raise the error screen later
     resetIframeBoundary();
     gameModal.classList.remove("active");
+    gameModal.inert = true;
     gameModal.setAttribute("aria-hidden", "true");
     window.dispatchEvent(new CustomEvent("arcadeverse:game-closed", { detail: closedGame }));
     if (newTabBtn) {
@@ -3529,7 +3537,6 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (_) {}
     }, 100);
 
-    cancelPlayTimer();
     if (window.ArcadeAudioBeacon && typeof window.ArcadeAudioBeacon.stopRadar === 'function') {
       window.ArcadeAudioBeacon.stopRadar();
     }
@@ -3546,29 +3553,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.fullscreenElement || document.webkitFullscreenElement) {
       if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
     }
-    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-      lastFocusedElement.focus();
+    // The virtual grid may already have recycled the launching card.
+    if (elementToRestore?.isConnected) elementToRestore.focus();
+    if (document.activeElement === document.body && closedGameId) {
+      const card = document.querySelector('.game-card[data-game-id="' + CSS.escape(closedGameId) + '"]');
+      (card?.querySelector('.btn-play-trigger') || searchInput)?.focus();
     }
-    // Restore focus to triggering card or cached activeElement upon closing (#736)
-    const restoreFocus = () => {
-      if (elementToRestore && typeof elementToRestore.focus === "function" && document.body.contains(elementToRestore)) {
-        try {
-          elementToRestore.focus();
-          return;
-        } catch (_) {}
-      }
-      if (closedGameId) {
-        const fallbackEl = document.querySelector(`.game-card[data-game-id="${closedGameId}"] .btn-play-trigger`) ||
-                           document.querySelector(`.game-card[data-game-id="${closedGameId}"]`);
-        if (fallbackEl && typeof fallbackEl.focus === "function") {
-          try {
-            fallbackEl.focus();
-          } catch (_) {}
-        }
-      }
-    };
-    restoreFocus();
-    setTimeout(restoreFocus, 50);
 
     if (isFromPopState) {
       modalPushedHistory = false;
@@ -5176,7 +5166,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function launchRandomGame() {
     if (!randomPool.length) {
-      if (!randomPool.length) searchInput?.focus();
+      searchInput?.focus();
       return;
     }
     const picked = randomPool[Math.floor(Math.random() * randomPool.length)];
@@ -7531,15 +7521,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Let the browser activate a waiting update after the last controlled tab
-  // closes. Do not prompt, force activation or reload a running game.
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch((err) => {
-        console.warn('[ArcadeVerse:PWA] Service Worker registration failed', err);
-      });
-    }, { once: true });
-  }
+  // Shared navbar registers the offline shell once per page.
 
 // ========================================================
 // GAME SESSION SAVE-STATE BACKUP & RESTORE HANDLER (#747)
