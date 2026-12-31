@@ -12,9 +12,6 @@
   const THEME_MANUAL_KEY = "arcadeverse_theme_manual";
 
   function getSystemTheme() {
-    if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-      return "light";
-    }
     return "dark";
   }
 
