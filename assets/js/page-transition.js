@@ -31,8 +31,9 @@
     const el = ensureBar();
     el.classList.remove("is-done");
     el.classList.add("is-active");
-    // Next frame triggers transform transition without blocking navigation
-    frame = requestAnimationFrame(() => el.classList.add("is-loading"));
+    // Force reflow so the bar paints immediately before navigation begins
+    void el.offsetWidth;
+    el.classList.add("is-loading");
     // Safety fallback so an interrupted navigation never leaves the bar stuck
     resetTimer = setTimeout(complete, 6000);
   }
@@ -54,7 +55,7 @@
   document.addEventListener(
     "click",
     (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
       if (!link) return;
       if (link.target === "_blank" || link.hasAttribute("download")) return;
@@ -67,7 +68,7 @@
         start();
       } catch (_) {}
     },
-    false
+    true
   );
 
   window.addEventListener("load", complete);
