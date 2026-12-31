@@ -86,31 +86,45 @@
       // Reset
       ctx.clearRect(0, 0, W, H);
 
-      // Resolve Direct CORS-Enabled Avatar URL
+      // Resolve Direct CORS-Enabled Avatar URL for any verified contributor
       let resolvedAvatar = avatarUrl;
       const cleanHandle = userHandle.replace('@', '').trim();
+      const isAdminUser = cleanHandle.toLowerCase() === 'debasmitabose0';
 
-      // Specifically resolve DebasmitaBose0 (Project Admin) to direct GitHub CDN avatar with CORS
       if (!resolvedAvatar || resolvedAvatar.includes('github.com/')) {
-        if (cleanHandle.toLowerCase() === 'debasmitabose0' || (playerName && playerName.toLowerCase().includes('debasmita'))) {
+        if (isAdminUser) {
           resolvedAvatar = 'https://avatars.githubusercontent.com/u/144198639?v=4';
-        } else {
-          // Check if an avatar img for this user already exists in the DOM
-          const domAvatar = document.querySelector(`img[src*="${cleanHandle}"], a[href*="${cleanHandle}"] img, .podium-card img[alt*="${playerName}"], .admin-avatar-img`);
+        } else if (cleanHandle) {
+          // Match only this user's own DOM avatar (never fall back to the admin avatar)
+          const domAvatar = document.querySelector(
+            `img[src*="avatars.githubusercontent.com"][alt*="${cleanHandle}" i], a[href$="/${cleanHandle}" i] img, a[href*="/${cleanHandle}?" i] img`
+          );
           if (domAvatar && domAvatar.src && domAvatar.src.includes('avatars.githubusercontent.com')) {
             resolvedAvatar = domAvatar.src;
+          } else {
+            resolvedAvatar = `https://github.com/${encodeURIComponent(cleanHandle)}.png?size=200`;
           }
         }
       }
 
-      if (!resolvedAvatar && cleanHandle.toLowerCase() === 'debasmitabose0') {
-        resolvedAvatar = 'https://avatars.githubusercontent.com/u/144198639?v=4';
-      }
+      // Preload Brand Logo and User Profile Avatar (with CORS fallback to GitHub avatar endpoint)
+      const loadUserAvatar = async () => {
+        if (resolvedAvatar) {
+          const primary = await loadImage(resolvedAvatar);
+          if (primary) return primary;
+        }
+        if (isAdminUser) {
+          return loadImage('https://avatars.githubusercontent.com/u/144198639?v=4');
+        }
+        if (cleanHandle) {
+          return loadImage(`https://avatars.githubusercontent.com/${encodeURIComponent(cleanHandle)}?size=200`);
+        }
+        return null;
+      };
 
-      // Preload Brand Logo and User Profile Avatar
       const [brandLogoImg, userAvatarImg] = await Promise.all([
         loadImage('assets/public/brand-logo.webp').then(res => res || loadImage('assets/public/brand-logo.png')),
-        resolvedAvatar ? loadImage(resolvedAvatar) : (cleanHandle.toLowerCase() === 'debasmitabose0' ? loadImage('https://avatars.githubusercontent.com/u/144198639?v=4') : null)
+        loadUserAvatar()
       ]);
 
       // 1. Deep Cyber Luxury Background with Ambient Radial Glow Orbs
