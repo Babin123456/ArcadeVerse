@@ -1,0 +1,40 @@
+/* ArcadeVerse Unified Icon Design Tokens (Lucide SVG System) */
+:root {
+  --av-icon-xs: 14px;
+  --av-icon-sm: 16px;
+  --av-icon-md: 20px;
+  --av-icon-lg: 24px;
+  --av-icon-xl: 32px;
+  --av-icon-hero: 40px;
+}
+
+.lucide,
+[data-lucide] {
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.av-section-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.av-section-heading > svg,
+.av-section-heading > [data-lucide] {
+  width: clamp(20px, 2.2vw, 26px);
+  height: clamp(20px, 2.2vw, 26px);
+  color: var(--accent-primary, #3b82f6);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lucide,
+  [data-lucide] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
