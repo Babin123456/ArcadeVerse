@@ -28,8 +28,6 @@
   <link rel="stylesheet" href="features/keyboard-shortcuts_Babin123456/feature.css">
   <link rel="stylesheet" href="assets/css/network-detector.css">
   <link rel="stylesheet" href="features/trophy-card_Babin123456/feature.css">
-  <link rel="stylesheet" href="assets/css/inverse-kinematics-lab.css">
-  <link rel="stylesheet" href="assets/css/split-depth-studio.css">
   <link rel="stylesheet" href="features/arcade-wallpaper-generator_divyanshAgarwal123/feature.css">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
@@ -220,8 +218,6 @@
               <li><a href="#theme-studio" class="docs-nav-link"><i data-lucide="palette"></i> Solarized Cyber & Theme Studio</a></li>
               <li><a href="#slot-reel" class="docs-nav-link"><i data-lucide="dices"></i> Slot Reel Roulette Picker</a></li>
               <li><a href="#az-jump-bar" class="docs-nav-link"><i data-lucide="arrow-down-a-z"></i> A-Z Catalog Jump Bar</a></li>
-              <li><a href="#inverse-kinematics-lab" class="docs-nav-link"><i data-lucide="git-branch"></i> Inverse Kinematics Lab</a></li>
-              <li><a href="#split-depth-studio" class="docs-nav-link"><i data-lucide="layers"></i> Split-Depth Cover Studio</a></li>
               <li><a href="#theme-sync" class="docs-nav-link"><i data-lucide="sun-moon"></i> Theme Sync & UI Guidelines</a></li>
               <li><a href="#bug-report-helper" class="docs-nav-link"><i data-lucide="bug"></i> Game Bug Report Diagnostic</a></li>
               <li><a href="#card-flip-manual" class="docs-nav-link"><i data-lucide="layers"></i> 3D Flip Card &amp; Quick Manual</a></li>
@@ -1627,47 +1623,9 @@ function updateCategoryPillCounts() {
           </div>
         </section>
 
-        <section class="docs-section" id="split-depth-studio">
-          <span class="docs-section-tag">04 / Platform Subsystems</span><h2 class="docs-section-title">Split-Depth Cover Studio</h2>
-          <p class="docs-paragraph">Put animated foreground artwork in front of white occlusion bars while the background stays behind. Move the pointer, drag on touch, or focus the canvas and use arrow keys for parallax; Home centers the view.</p>
-          <div class="depth-studio" data-depth-studio>
-            <canvas data-depth-canvas width="800" height="450" tabindex="0" role="img" aria-label="Split-depth arcade cover preview. Pointer or arrow keys change parallax."></canvas>
-            <div class="depth-controls">
-              <label>Bar direction<select data-depth-axis><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option></select></label>
-              <label>Quality<select data-depth-quality><option value="auto">Auto</option><option value="full">Full split depth</option><option value="flat">Flat 2D</option></select></label>
-              <label>Occlusion bars<input data-depth-bars type="range" min="2" max="6" step="1" value="2"></label>
-              <label>Bar thickness<input data-depth-thickness type="range" min="4" max="60" step="1" value="22"></label>
-              <label>Local background PNG<input data-depth-background type="file" accept="image/png"></label>
-              <label>Local foreground PNG<input data-depth-foreground type="file" accept="image/png"></label>
-            </div>
-            <p class="docs-paragraph">Use a transparent foreground for the clearest pop-out effect. Each PNG may be up to 4 MiB and 2048 × 2048 pixels. Images stay in your browser.</p>
-            <div class="depth-actions"><button data-depth-play class="btn btn-primary" type="button" aria-pressed="false">Animate preview</button><button data-depth-download class="btn btn-secondary" type="button">Download still PNG</button><button data-depth-reset class="btn btn-secondary" type="button">Reset demo</button></div>
-            <p data-depth-metrics></p><p data-depth-status role="status" aria-live="polite"></p>
-          </div>
-          <p class="docs-paragraph">Auto uses a static flat preview for low-power hints or sustained slow frame cadence. Full mode keeps the layered effect; Flat 2D removes the bars and motion. Reduced-motion settings pause animation. Downloads pause the preview and export its current 800 × 450 frame.</p>
-          <pre class="code-pre"><code>// Load the SDK, then features/split-depth-3d_divyanshAgarwal123/feature.js.
-const renderer = new ArcadeVerse.effects.SplitDepthRenderer(canvas);
-renderer.configure({ axis: 'horizontal', count: 2, quality: 'full' });
-renderer.start(); // Stop on your game lifecycle; dispose when unmounting.</code></pre>
-          <p class="docs-paragraph"><code>renderSplitDepthFrame(ctx, options, layers)</code> supports a caller-owned 2D context. <code>setLayerImage</code> takes ownership of an ImageBitmap and closes it when replaced or disposed. The studio cleans up frames, images, listeners and download URLs on normal exit; cached page transitions can resume.</p>
-        </section>
+        
 
-        <section class="docs-section" id="inverse-kinematics-lab">
-          <span class="docs-section-tag">04 / Platform Subsystems</span><h2 class="docs-section-title">Inverse Kinematics Lab</h2>
-          <p class="docs-paragraph">Build anchored mechanical arms, articulated limbs and multi-tentacle poses with the bounded FABRIK point solver. Each call makes at most five passes and reports its remaining target error.</p>
-          <div class="ik-lab" data-ik-lab>
-            <label for="ik-preset">Rig preset</label><select id="ik-preset"><option value="arm">Mechanical arm</option><option value="limb">Constrained limb</option><option value="tentacles">Three tentacles</option></select>
-            <canvas width="800" height="420" tabindex="0" role="img" aria-label="Interactive inverse kinematics canvas. Move the pointer or use arrow keys to change the target."></canvas>
-            <p class="docs-paragraph">Move the pointer or drag on touch. Focus the canvas and use arrow keys (Shift for larger steps), or Home to reset the target.</p>
-            <p data-ik-reading></p><p data-ik-status role="status" aria-live="polite"></p>
-          </div>
-          <p class="docs-paragraph">Load the SDK before <code>features/inverse-kinematics-physics_divyanshAgarwal123/feature.js</code>. Joint count includes the fixed root. Angles are radians relative to the parent link; the first link is relative to the root heading. Limits default to the full circle. A target inside total reach can still be blocked by angular limits; inspect <code>converged</code> and <code>error</code>.</p>
-          <pre class="code-pre"><code>const chain = ArcadeVerse.physics.createIKChain(8, 20);
-chain.setRoot({ x: 100, y: 150 });
-const result = chain.solve({ x: 180, y: 200 }, { iterations: 5 });
-const joints = chain.getPoints(); // independent snapshot for your renderer</code></pre>
-          <p class="docs-paragraph">Use <code>createIKPreset('arm' | 'limb' | 'tentacles')</code> for ready-made constrained chains. The helper owns no game loop; call solve from your game’s existing lifecycle. The lab draws only after input and bounded settling, and releases listeners and queued frames on page exit. <a href="https://www.andreasaristidou.com/publications/papers/FABRIK.pdf">FABRIK reference</a>.</p>
-        </section>
+        
 
       </article>
 
@@ -1782,8 +1740,6 @@ const joints = chain.getPoints(); // independent snapshot for your renderer</cod
   <script src="assets/js/network-detector.js"></script>
   <script src="features/arcade-audio_Babin123456/feature.js"></script>
   <script src="assets/js/arcadeverse-sdk.js"></script>
-  <script src="features/inverse-kinematics-physics_divyanshAgarwal123/feature.js"></script>
-  <script src="features/split-depth-3d_divyanshAgarwal123/feature.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // Copy code snippet buttons
