@@ -511,6 +511,10 @@ body.docs-page {
 }
 
 .docs-copy-btn {
+  position: static;
+  top: auto;
+  right: auto;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
