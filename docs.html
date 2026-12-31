@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Developer Documentation | ArcadeVerse (NSOC '26)</title>
-  <meta name="description" content="Official ArcadeVerse documentation covering platform architecture, 4-file game specification, theme system, accessibility, keyboard shortcuts, and registry automation.">
+  <title>Documentation | ArcadeVerse (NSOC '26)</title>
+  <meta name="description" content="Official ArcadeVerse documentation: architecture, getting started, game and feature contribution workflows, registry automation, validation, themes, accessibility, and troubleshooting.">
   <link rel="icon" type="image/x-icon" href="assets/public/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/public/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/public/favicon-192x192.png">
@@ -24,246 +24,14 @@
   <link rel="stylesheet" href="assets/css/theme-amber-terminal.css">
   <link rel="stylesheet" href="assets/css/a11y-engine.css">
   <link rel="stylesheet" href="assets/css/sound-engine.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
   <link rel="stylesheet" href="features/keyboard-shortcuts_Babin123456/feature.css">
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
   <script>(function(){try{var r=document.documentElement;var t=localStorage.getItem("arcadeverse-theme")||localStorage.getItem("arcadeverse_theme")||localStorage.getItem("arcadeverse_theme_mode");r.setAttribute("data-theme",(t&&t.trim())?t.trim():"dark");}catch(_){}})();</script>
-  <style>
-    .docs-shell {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 5.5rem 1.25rem 4rem;
-      display: grid;
-      grid-template-columns: 270px minmax(0, 1fr);
-      gap: 2rem;
-      align-items: start;
-    }
-    .docs-sidebar {
-      position: sticky;
-      top: 5.25rem;
-      background: var(--bg-surface, #131722);
-      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
-      border-radius: 14px;
-      padding: 1.15rem;
-      max-height: calc(100vh - 6.5rem);
-      overflow-y: auto;
-    }
-    .docs-sidebar-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.9rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
-    }
-    .docs-sidebar-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-secondary, #94a3b8);
-    }
-    .docs-nav-group {
-      margin-bottom: 1.1rem;
-    }
-    .docs-nav-group:last-child {
-      margin-bottom: 0;
-    }
-    .docs-nav-group-title {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-primary, #38bdf8);
-      margin-bottom: 0.45rem;
-    }
-    .docs-nav-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.25rem;
-    }
-    .docs-nav-link {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.42rem 0.65rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      color: var(--text-secondary, #94a3b8);
-      text-decoration: none;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .docs-nav-link:hover,
-    .docs-nav-link.active {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--text-primary, #f8fafc);
-    }
-    .docs-nav-link svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-    .docs-content {
-      display: grid;
-      gap: 1.5rem;
-      min-width: 0;
-    }
-    .docs-hero {
-      background: var(--bg-surface, #131722);
-      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
-      border-radius: 16px;
-      padding: 2rem;
-    }
-    .page-hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      padding: 0.28rem 0.75rem;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      margin-bottom: 0.85rem;
-    }
-    [data-theme="light"] .page-hero-badge,
-    [data-theme="solarized-light"] .page-hero-badge {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-    }
-    .docs-hero h1 {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      margin: 0 0 0.65rem;
-      color: var(--text-primary, #f8fafc);
-    }
-    .docs-hero p {
-      margin: 0;
-      color: var(--text-secondary, #94a3b8);
-      line-height: 1.6;
-      max-width: 68ch;
-    }
-    .docs-section {
-      background: var(--bg-surface, #131722);
-      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
-      border-radius: 16px;
-      padding: 1.75rem;
-      scroll-margin-top: 5.5rem;
-    }
-    .docs-section-tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-primary, #38bdf8);
-      margin-bottom: 0.35rem;
-    }
-    .docs-section-title {
-      font-size: 1.35rem;
-      margin: 0 0 0.75rem;
-      color: var(--text-primary, #f8fafc);
-    }
-    .docs-paragraph {
-      color: var(--text-secondary, #94a3b8);
-      line-height: 1.65;
-      margin: 0 0 0.85rem;
-    }
-    .docs-list {
-      margin: 0.5rem 0 0;
-      padding-left: 1.25rem;
-      color: var(--text-secondary, #94a3b8);
-      line-height: 1.7;
-    }
-    .docs-list li {
-      margin-bottom: 0.35rem;
-    }
-    .docs-list strong {
-      color: var(--text-primary, #f8fafc);
-    }
-    .code-pre {
-      background: #070b14;
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-      overflow-x: auto;
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-      font-size: 0.84rem;
-      line-height: 1.55;
-      margin: 0.85rem 0 0;
-    }
-    .docs-back-row {
-      margin-bottom: 0.9rem;
-    }
-    .docs-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.16));
-      background: var(--bg-surface-elevated, #1a1f2e);
-      color: var(--text-primary, #f8fafc);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      min-height: 40px;
-    }
-    .docs-back-btn:hover {
-      border-color: var(--accent-primary, #38bdf8);
-    }
-    .docs-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.9rem;
-      margin-top: 0.75rem;
-    }
-    .docs-mini-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
-      border-radius: 10px;
-      padding: 0.95rem;
-    }
-    .docs-mini-card h3 {
-      font-size: 0.95rem;
-      margin: 0 0 0.35rem;
-      color: var(--text-primary, #f8fafc);
-    }
-    .docs-mini-card p {
-      font-size: 0.84rem;
-      margin: 0;
-      color: var(--text-secondary, #94a3b8);
-      line-height: 1.5;
-    }
-    .footer-bottom-links a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-    .footer-bottom-links a svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-    @media (max-width: 900px) {
-      .docs-shell {
-        grid-template-columns: 1fr;
-        padding-top: 4.5rem;
-      }
-      .docs-sidebar {
-        position: static;
-        max-height: none;
-      }
-    }
-  </style>
 </head>
 <body>
+  <a href="#docs-main-content" class="docs-skip-link">Skip to documentation content</a>
+
   <nav class="navbar" id="navbar" aria-label="Main Navigation">
     <div class="nav-container">
       <a href="index.html" class="nav-logo" aria-label="ArcadeVerse Home">
@@ -284,256 +52,351 @@
     </div>
   </nav>
 
-  <main class="docs-shell">
-    <aside class="docs-sidebar" aria-label="Documentation Table of Contents">
-      <div class="docs-sidebar-header">
-        <span class="docs-sidebar-title">Table of Contents</span>
+  <div class="docs-mobile-bar">
+    <button type="button" class="docs-mobile-menu-btn" id="docs-mobile-menu-btn" aria-expanded="false" aria-controls="docs-sidebar">
+      <i data-lucide="menu" aria-hidden="true"></i> Contents
+    </button>
+    <a href="index.html" class="docs-mobile-menu-btn" style="text-decoration:none;">
+      <i data-lucide="arrow-left" aria-hidden="true"></i> Back
+    </a>
+  </div>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation Navigation">
+      <div class="docs-sidebar-top">
+        <span class="docs-sidebar-label">Documentation</span>
+        <button type="button" class="docs-drawer-close" id="docs-drawer-close" aria-label="Close documentation menu">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
       </div>
 
+      <div class="docs-search-wrap">
+        <input type="search" id="docs-search-input" class="docs-search-input" placeholder="Search docs..." aria-label="Search documentation">
+        <button type="button" id="docs-search-clear" class="docs-search-clear" aria-label="Clear search">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="docs-search-results" class="docs-search-results" role="region" aria-label="Search results" aria-live="polite"></div>
+
       <div class="docs-nav-group">
-        <span class="docs-nav-group-title">1. Overview</span>
+        <button type="button" class="docs-nav-group-btn" aria-expanded="true">Getting Started <span>&#9662;</span></button>
         <ul class="docs-nav-list">
-          <li><a href="#platform-overview" class="docs-nav-link"><i data-lucide="compass"></i> Platform Overview</a></li>
-          <li><a href="#project-structure" class="docs-nav-link"><i data-lucide="folder-tree"></i> Project Structure</a></li>
+          <li><a href="#introduction" class="docs-nav-link"><i data-lucide="compass"></i> Introduction</a></li>
+          <li><a href="#getting-started" class="docs-nav-link"><i data-lucide="play-circle"></i> Local Setup</a></li>
+          <li><a href="#repository-structure" class="docs-nav-link"><i data-lucide="folder-tree"></i> Repository Structure</a></li>
+          <li><a href="#how-it-works" class="docs-nav-link"><i data-lucide="cpu"></i> How It Works</a></li>
         </ul>
       </div>
 
       <div class="docs-nav-group">
-        <span class="docs-nav-group-title">2. Building Games</span>
+        <button type="button" class="docs-nav-group-btn" aria-expanded="true">Contributing <span>&#9662;</span></button>
         <ul class="docs-nav-list">
-          <li><a href="#game-spec" class="docs-nav-link"><i data-lucide="file-code-2"></i> 4-File Game Spec</a></li>
-          <li><a href="#game-json" class="docs-nav-link"><i data-lucide="braces"></i> game.json Schema</a></li>
-          <li><a href="#isolation" class="docs-nav-link"><i data-lucide="shield"></i> Iframe Isolation</a></li>
+          <li><a href="#game-workflow" class="docs-nav-link"><i data-lucide="gamepad-2"></i> Game Workflow</a></li>
+          <li><a href="#feature-workflow" class="docs-nav-link"><i data-lucide="puzzle"></i> Feature Workflow</a></li>
+          <li><a href="#core-contributions" class="docs-nav-link"><i data-lucide="wrench"></i> Core Contributions</a></li>
+          <li><a href="#registry-automation" class="docs-nav-link"><i data-lucide="git-merge"></i> Registry Automation</a></li>
+          <li><a href="#git-workflow" class="docs-nav-link"><i data-lucide="git-branch"></i> Git &amp; GitHub Flow</a></li>
         </ul>
       </div>
 
       <div class="docs-nav-group">
-        <span class="docs-nav-group-title">3. Tooling &amp; Automation</span>
+        <button type="button" class="docs-nav-group-btn" aria-expanded="true">Quality &amp; Rules <span>&#9662;</span></button>
         <ul class="docs-nav-list">
-          <li><a href="#core-scripts" class="docs-nav-link"><i data-lucide="terminal"></i> Core Scripts</a></li>
-          <li><a href="#registry-workflow" class="docs-nav-link"><i data-lucide="git-merge"></i> Registry Automation</a></li>
+          <li><a href="#validation-testing" class="docs-nav-link"><i data-lucide="check-circle-2"></i> Validation &amp; Testing</a></li>
+          <li><a href="#pr-guidelines" class="docs-nav-link"><i data-lucide="git-pull-request"></i> Pull Request Guide</a></li>
+          <li><a href="#nsoc-guidelines" class="docs-nav-link"><i data-lucide="award"></i> NSoC 2026 Rules</a></li>
         </ul>
       </div>
 
       <div class="docs-nav-group">
-        <span class="docs-nav-group-title">4. Platform Subsystems</span>
+        <button type="button" class="docs-nav-group-btn" aria-expanded="true">Platform &amp; Help <span>&#9662;</span></button>
         <ul class="docs-nav-list">
-          <li><a href="#theme-system" class="docs-nav-link"><i data-lucide="palette"></i> Theme System</a></li>
-          <li><a href="#vector-green-theme" class="docs-nav-link"><i data-lucide="monitor"></i> Vector Green Theme</a></li>
-          <li><a href="#page-transitions" class="docs-nav-link"><i data-lucide="loader"></i> Smooth Page Loader</a></li>
-          <li><a href="#service-worker" class="docs-nav-link"><i data-lucide="wifi"></i> Caching &amp; sw.js</a></li>
-          <li><a href="#accessibility" class="docs-nav-link"><i data-lucide="accessibility"></i> Accessibility Hub</a></li>
-          <li><a href="#shortcuts-engine" class="docs-nav-link"><i data-lucide="keyboard"></i> Keyboard Shortcuts</a></li>
-        </ul>
-      </div>
-
-      <div class="docs-nav-group">
-        <span class="docs-nav-group-title">5. Standards</span>
-        <ul class="docs-nav-list">
-          <li><a href="#coding-standards" class="docs-nav-link"><i data-lucide="check-circle-2"></i> Coding Standards</a></li>
-          <li><a href="#asset-licensing" class="docs-nav-link"><i data-lucide="scale"></i> Asset Licensing</a></li>
+          <li><a href="#user-guide" class="docs-nav-link"><i data-lucide="book-open"></i> User Guide</a></li>
+          <li><a href="#themes-accessibility" class="docs-nav-link"><i data-lucide="palette"></i> Themes &amp; Accessibility</a></li>
+          <li><a href="#troubleshooting" class="docs-nav-link"><i data-lucide="life-buoy"></i> Troubleshooting</a></li>
+          <li><a href="#faq" class="docs-nav-link"><i data-lucide="help-circle"></i> Quick FAQ</a></li>
+          <li><a href="#resources" class="docs-nav-link"><i data-lucide="external-link"></i> Resources</a></li>
         </ul>
       </div>
     </aside>
 
-    <div class="docs-content">
-      <div class="docs-back-row">
-        <a href="index.html" class="docs-back-btn"><i data-lucide="arrow-left"></i> Back to Arcade</a>
-      </div>
-
+    <main class="docs-main" id="docs-main-content">
       <header class="docs-hero">
-        <span class="page-hero-badge">Official Reference</span>
+        <span class="page-hero-badge">Official Reference · Zero Bundlers</span>
         <h1>ArcadeVerse Documentation</h1>
         <p>
-          Complete technical reference for the live ArcadeVerse platform—built with pure HTML5, CSS3, and Vanilla JavaScript with zero bundlers or framework overhead. Every link, path, and workflow below reflects the current repository layout.
+          The complete, verified technical guide for players, contributors, and maintainers of ArcadeVerse—an open-source community arcade built with pure HTML5, CSS3, and Vanilla JavaScript for Nexus Spring of Code (Winter Edition 2026).
         </p>
+        <div class="docs-hero-actions">
+          <a href="index.html#games" class="docs-btn docs-btn-primary"><i data-lucide="play" aria-hidden="true"></i> Explore Games</a>
+          <a href="#game-workflow" class="docs-btn"><i data-lucide="rocket" aria-hidden="true"></i> Start Contributing</a>
+          <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer" class="docs-btn"><i data-lucide="github" aria-hidden="true"></i> View GitHub Repository</a>
+        </div>
       </header>
 
-      <section class="docs-section" id="platform-overview">
-        <span class="docs-section-tag">01 / Overview</span>
-        <h2 class="docs-section-title">Platform Overview</h2>
-        <p class="docs-paragraph">
-          ArcadeVerse is a zero-build static web arcade hosted via Vercel. Games live in isolated directories under <code>games/</code> and launch inside a distraction-free modal player iframe. Platform pages share a single theme system, navigation bar, and smooth loader overlay.
+      <section class="docs-section" id="introduction">
+        <span class="docs-section-tag">3.1 / Introduction</span>
+        <h2>Introduction</h2>
+        <p>
+          ArcadeVerse is a browser-based community arcade station hosting isolated HTML5 Canvas and DOM games with no build step, no framework lock-in, and zero required user authentication. Every game runs inside a clean modal iframe player launched from the homepage catalog.
         </p>
-        <div class="docs-grid-2">
-          <div class="docs-mini-card">
-            <h3>Zero Bundlers</h3>
-            <p>Pure HTML5, CSS3, and Vanilla ES6+ JavaScript. Open and serve directly with any static server.</p>
-          </div>
-          <div class="docs-mini-card">
-            <h3>Isolated Games</h3>
-            <p>Every game lives inside its own directory so additions never cause conflicts across the catalog.</p>
-          </div>
-          <div class="docs-mini-card">
-            <h3>Dark-First Themes</h3>
-            <p>Defaults to Dark mode with persistent <code>localStorage</code> theme switching across all pages.</p>
-          </div>
+        <ul class="docs-list">
+          <li><strong>Stack:</strong> Pure HTML5, CSS3, and Vanilla ES6+ JavaScript.</li>
+          <li><strong>Hosting:</strong> Static deployment on Vercel via <code>vercel.json</code>.</li>
+          <li><strong>Offline Support:</strong> Network-first Service Worker (<code>sw.js</code>) for fresh updates online with offline cache fallback.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="getting-started">
+        <span class="docs-section-tag">3.2 / Getting Started</span>
+        <h2>Getting Started Locally</h2>
+        <p>You need <strong>Git</strong>, a modern browser (Chrome, Edge, Firefox, or Safari), and optionally <strong>Node.js 18+</strong> for running validation and registry scripts.</p>
+        <div class="docs-code-block">
+          <div class="docs-code-header"><span>bash / powershell</span><button type="button" class="docs-copy-btn">Copy</button></div>
+          <pre><code>git clone https://github.com/&lt;your-username&gt;/ArcadeVerse.git
+cd ArcadeVerse
+git remote add upstream https://github.com/DebasmitaBose0/ArcadeVerse.git
+git fetch upstream main</code></pre>
+        </div>
+        <div class="docs-callout warning">
+          <strong>Use a local HTTP server — do not double-click index.html</strong>
+          Opening HTML files over <code>file://</code> breaks Service Worker registration, <code>fetch()</code> calls, and iframe security origins. Use VS Code Live Server or Python's built-in server:
+        </div>
+        <div class="docs-code-block">
+          <div class="docs-code-header"><span>bash / powershell</span><button type="button" class="docs-copy-btn">Copy</button></div>
+          <pre><code>python -m http.server 5500</code></pre>
+        </div>
+        <p>Then visit <code>http://localhost:5500/index.html</code> and open DevTools (<code>F12</code>) to inspect console logs and responsive layouts.</p>
+      </section>
+
+      <section class="docs-section" id="repository-structure">
+        <span class="docs-section-tag">3.3 / Repository Structure</span>
+        <h2>Repository Structure</h2>
+        <div class="docs-code-block">
+          <div class="docs-code-header"><span>tree</span><button type="button" class="docs-copy-btn">Copy</button></div>
+          <pre><code>ArcadeVerse/
+├── index.html, leaderboard.html, docs.html, faqs.html
+├── contributing.html, code-of-conduct.html, privacy.html, terms.html
+├── embed.html, 404.html, manifest.webmanifest, sw.js
+├── vercel.json, package.json, LICENSE, .gitattributes
+├── assets/
+│   ├── css/           # Shared styles, themes, docs.css, hub-navigation.css
+│   ├── js/            # navbar.js, app.js, games-registry.js (generated), a11y
+│   └── img/           # Active hero banner artwork
+├── games/             # Contributor-owned isolated game directories
+├── features/          # Modular platform feature enhancements
+├── schemas/           # game.schema.json (manifest validation)
+├── scripts/           # Core Node.js registry &amp; validation tools
+└── .github/
+    ├── ISSUE_TEMPLATE/
+    └── workflows/build-registry.yml</code></pre>
+        </div>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead><tr><th>Area</th><th>Ownership</th><th>Contributor Rule</th></tr></thead>
+            <tbody>
+              <tr><td><code>games/&lt;slug&gt;_&lt;handle&gt;/</code></td><td>Contributor</td><td>Safe to add new isolated game folders.</td></tr>
+              <tr><td><code>features/&lt;slug&gt;_&lt;handle&gt;/</code></td><td>Contributor</td><td>Safe to add new isolated feature folders.</td></tr>
+              <tr><td><code>assets/js/games-registry.js</code></td><td>Generated</td><td>Updated automatically by <code>build-registry.yml</code>.</td></tr>
+              <tr><td><code>assets/css/</code>, <code>assets/js/</code>, root HTML</td><td>Shared Core</td><td>Modify only when fixing a confirmed platform issue.</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <section class="docs-section" id="project-structure">
-        <span class="docs-section-tag">01 / Overview</span>
-        <h2 class="docs-section-title">Project Structure</h2>
-        <pre class="code-pre"><code>ArcadeVerse/
-├── index.html                 # Homepage &amp; catalog launcher
-├── leaderboard.html           # Hall of Fame &amp; contributor stats
-├── docs.html                  # Developer documentation (this page)
-├── faqs.html                  # Frequently asked questions
-├── contributing.html          # Contributor guidelines page
-├── code-of-conduct.html       # Community conduct policies
-├── privacy.html / terms.html  # Legal pages
-├── embed.html / 404.html      # Embed frame &amp; fallback page
-├── sw.js                      # Network-first Service Worker
-├── manifest.webmanifest       # PWA manifest
-├── vercel.json / package.json # Deployment &amp; tooling config
-├── assets/
-│   ├── css/                   # Core &amp; theme stylesheets
-│   ├── js/                    # Navbar, registry, modal, theme, a11y
-│   └── img/                   # Active hero banner artwork
-├── games/                     # Isolated game directories
-├── features/                  # Modular feature enhancements
-├── schemas/                   # JSON Schema validation files
-├── scripts/                   # Core build &amp; validation CLI tools
-└── .github/
-    ├── ISSUE_TEMPLATE/        # Issue templates
-    └── workflows/
-        └── build-registry.yml # Automated games-registry.js builder</code></pre>
+      <section class="docs-section" id="how-it-works">
+        <span class="docs-section-tag">3.4 / How the Application Works</span>
+        <h2>How the Application Works</h2>
+        <ol class="docs-list">
+          <li><strong>Pre-paint theme init:</strong> A tiny inline script in <code>&lt;head&gt;</code> reads <code>localStorage</code> and applies <code>data-theme</code> immediately, defaulting to <code>"dark"</code>.</li>
+          <li><strong>Registry &amp; catalog render:</strong> <code>index.html</code> loads <code>assets/js/games-registry.js</code> and renders cards via <code>assets/js/virtual-grid.js</code> and <code>assets/js/app.js</code>.</li>
+          <li><strong>Search &amp; filtering:</strong> Category pills, search input, sorting, and favorites filter the catalog client-side with zero backend calls.</li>
+          <li><strong>Game modal launch:</strong> Clicking <em>Play Now</em> opens <code>#game-modal</code>, loads the game's <code>index.html</code> inside an isolated <code>&lt;iframe&gt;</code>, and restores page scroll cleanly on close.</li>
+          <li><strong>Smooth navigation loader:</strong> <code>assets/js/navbar.js</code> intercepts platform page links in capture phase and displays the crisp non-blur <code>#page-transition-loader</code> spinner before navigating.</li>
+          <li><strong>Service Worker:</strong> <code>sw.js</code> serves HTML/CSS/JS/JSON via Network-First with <code>{ cache: 'no-store' }</code> so the latest version always appears online.</li>
+        </ol>
       </section>
 
-      <section class="docs-section" id="game-spec">
-        <span class="docs-section-tag">02 / Building Games</span>
-        <h2 class="docs-section-title">Mandatory 4-File Game Specification</h2>
-        <p class="docs-paragraph">
-          Every new game belongs inside <code>games/&lt;game-slug&gt;_&lt;github-handle&gt;/</code> and contains exactly four core files:
-        </p>
-        <ul class="docs-list">
-          <li><strong><code>index.html</code></strong> — Semantic game shell, HUD bar (score, best, level/lives), Start/Pause/Game Over overlays, and accessible controls.</li>
-          <li><strong><code>style.css</code></strong> — Responsive desktop &amp; mobile layout, crisp typography, theme-safe contrast, and <code>prefers-reduced-motion</code> fallbacks.</li>
-          <li><strong><code>game.js</code></strong> — Game loop (<code>requestAnimationFrame</code>), keyboard + pointer/touch input, escalating difficulty, <code>localStorage</code> best score, and clean restart.</li>
-          <li><strong><code>game.json</code></strong> — Metadata descriptor matching <code>schemas/game.schema.json</code>.</li>
-        </ul>
-      </section>
-
-      <section class="docs-section" id="game-json">
-        <span class="docs-section-tag">02 / Building Games</span>
-        <h2 class="docs-section-title">game.json Schema</h2>
-        <pre class="code-pre"><code>{
-  "id": "prism-echo-breaker_yourhandle",
+      <section class="docs-section" id="game-workflow">
+        <span class="docs-section-tag">3.5 / Game Contribution Workflow</span>
+        <h2>Game Contribution Workflow</h2>
+        <p>Create every new game inside an isolated directory: <code>games/&lt;game-slug&gt;_&lt;github-handle&gt;/</code> with 4 files: <code>index.html</code>, <code>style.css</code>, <code>game.js</code>, and <code>game.json</code>.</p>
+        <h3>Verified <code>game.json</code> Schema (<code>schemas/game.schema.json</code>)</h3>
+        <div class="docs-code-block">
+          <div class="docs-code-header"><span>json</span><button type="button" class="docs-copy-btn">Copy</button></div>
+          <pre><code>{
   "title": "Prism Echo Breaker",
-  "description": "Aim photon beams through rotating prisms to shatter crystal nodes.",
-  "author": "yourhandle",
   "category": "Puzzle",
-  "entry": "index.html",
-  "controls": "Arrow keys / mouse to aim, Space or click to fire, P to pause, R to restart",
-  "tags": ["puzzle", "arcade", "canvas"]
+  "lucideIcon": "sparkles",
+  "description": "Aim photon beams through rotating prisms to shatter crystal nodes.",
+  "author": "Your Name",
+  "github": "your-github-handle",
+  "role": "Contributor",
+  "tags": ["puzzle", "arcade", "canvas"],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-31"
 }</code></pre>
+        </div>
+        <div class="docs-callout">
+          <strong>Strict schema validation (<code>additionalProperties: false</code>)</strong>
+          All 12 properties above are required by <code>schemas/game.schema.json</code>. <code>tags</code> must be unique strings, <code>stars</code> must be a non-negative integer, <code>featured</code> must be a boolean, and <code>releaseDate</code> must use <code>YYYY-MM-DD</code> format.
+        </div>
       </section>
 
-      <section class="docs-section" id="isolation">
-        <span class="docs-section-tag">02 / Building Games</span>
-        <h2 class="docs-section-title">Iframe Isolation &amp; Sandbox Standards</h2>
-        <p class="docs-paragraph">
-          Games render inside the hub's modal player <code>&lt;iframe&gt;</code>. Keep all styles, scripts, and state strictly inside your game folder, avoid mutating parent DOM globals, and prefix any <code>localStorage</code> keys with your game ID (for example, <code>arcadeverse_&lt;slug&gt;_best</code>).
-        </p>
-      </section>
-
-      <section class="docs-section" id="core-scripts">
-        <span class="docs-section-tag">03 / Tooling &amp; Automation</span>
-        <h2 class="docs-section-title">Core Scripts</h2>
-        <p class="docs-paragraph">Only the essential Node.js maintenance tools are kept in <code>scripts/</code>:</p>
+      <section class="docs-section" id="feature-workflow">
+        <span class="docs-section-tag">3.6 / Feature Contribution Workflow</span>
+        <h2>Feature Contribution Workflow</h2>
+        <p>Platform features enhance ArcadeVerse itself (UI helpers, accessibility tools, themes) rather than adding a playable game. Place isolated features inside <code>features/&lt;feature-slug&gt;_&lt;github-handle&gt;/</code> with <code>feature.json</code>, <code>feature.js</code>, and optional <code>feature.css</code>.</p>
         <ul class="docs-list">
-          <li><strong><code>scripts/build-registry.js</code></strong> — Compiles <code>assets/js/games-registry.js</code> from all game manifests.</li>
-          <li><strong><code>scripts/contributor-overrides.json</code></strong> — Optional display-name and profile overrides for the registry builder.</li>
-          <li><strong><code>scripts/validate-games.js</code></strong> — Validates game folders and <code>game.json</code> files against <code>schemas/game.schema.json</code>.</li>
-          <li><strong><code>scripts/validate-features.js</code></strong> — Validates modular directories under <code>features/</code>.</li>
-          <li><strong><code>scripts/create-game.js</code></strong> — Scaffolds a clean 4-file game directory.</li>
-          <li><strong><code>scripts/verify-registry-integrity.js</code></strong> &amp; <strong><code>scripts/verify-catalog-syntax.js</code></strong> — Quick integrity and syntax checks.</li>
-        </ul>
-      </section>
-
-      <section class="docs-section" id="registry-workflow">
-        <span class="docs-section-tag">03 / Tooling &amp; Automation</span>
-        <h2 class="docs-section-title">Registry Automation</h2>
-        <p class="docs-paragraph">
-          Do not hand-edit <code>assets/js/games-registry.js</code> when adding a game. The GitHub Actions workflow <code>.github/workflows/build-registry.yml</code> runs <code>scripts/build-registry.js</code> to regenerate the registry cleanly and avoid merge conflicts.
-        </p>
-      </section>
-
-      <section class="docs-section" id="theme-system">
-        <span class="docs-section-tag">04 / Platform Subsystems</span>
-        <h2 class="docs-section-title">Theme System &amp; Persistence</h2>
-        <p class="docs-paragraph">
-          ArcadeVerse defaults to <strong>Dark mode</strong> (<code>data-theme="dark"</code>) on initial load before any preference is saved. Switching themes via the Settings modal or Theme Studio writes the active theme ID to <code>localStorage</code> under <code>arcadeverse-theme</code>, <code>arcadeverse_theme</code>, and <code>arcadeverse_theme_mode</code>, and a lightweight pre-paint script in the <code>&lt;head&gt;</code> of every page restores it immediately without flashing.
-        </p>
-      </section>
-
-      <section class="docs-section" id="vector-green-theme">
-        <span class="docs-section-tag">04 / Platform Subsystems</span>
-        <h2 class="docs-section-title">Vector Green Wireframe Theme</h2>
-        <p class="docs-paragraph">
-          Implemented in <code>assets/css/theme-vector-green.css</code>, this retro CRT theme recreates classic 1982 monochromatic vector arcade monitors using phosphor green (<code>#00ff66</code>), high-beam highlights (<code>#55ff99</code>), and deep electron black (<code>#020d05</code>) with crisp 1px wireframe borders.
-        </p>
-      </section>
-
-      <section class="docs-section" id="page-transitions">
-        <span class="docs-section-tag">04 / Platform Subsystems</span>
-        <h2 class="docs-section-title">Smooth Page Loader</h2>
-        <p class="docs-paragraph">
-          Handled by <code>bindPageTransitionLoader()</code> in <code>assets/js/navbar.js</code> using capture-phase click delegation. Navigating between any platform pages (Home, Leaderboard, Docs, FAQs, Contributing, Code of Conduct, Privacy, Terms) displays a crisp, non-blur circular spinner overlay (<code>#page-transition-loader</code>) before transitioning. The loader auto-creates itself if a subpage omits the markup.
-        </p>
-      </section>
-
-      <section class="docs-section" id="service-worker">
-        <span class="docs-section-tag">04 / Platform Subsystems</span>
-        <h2 class="docs-section-title">Caching &amp; Service Worker (sw.js)</h2>
-        <p class="docs-paragraph">
-          <code>sw.js</code> uses a <strong>Network-First</strong> strategy with <code>{ cache: 'no-store' }</code> for HTML, CSS, JS, JSON, and webmanifest requests so updates appear immediately while online, falling back to the cached shell only when offline.
-        </p>
-      </section>
-
-      <section class="docs-section" id="accessibility">
-        <span class="docs-section-tag">04 / Platform Subsystems</span>
-        <h2 class="docs-section-title">Accessibility Hub</h2>
-        <p class="docs-paragraph">
-          Managed by <code>assets/js/a11y-engine.js</code> and <code>assets/css/a11y-engine.css</code>, providing reduced-motion support, keyboard focus visibility, and accessible controls from the Settings modal. Backdrop blur is disabled while the drawer is closed to keep rendering sharp.
-        </p>
-      </section>
-
-      <section class="docs-section" id="shortcuts-engine">
-        <span class="docs-section-tag">04 / Platform Subsystems</span>
-        <h2 class="docs-section-title">Keyboard Shortcuts</h2>
-        <p class="docs-paragraph">Implemented in <code>features/keyboard-shortcuts_Babin123456/feature.js</code>:</p>
-        <ul class="docs-list">
-          <li><strong><kbd>?</kbd> / <kbd>Shift</kbd>+<kbd>/</kbd></strong> — Toggle shortcuts cheatsheet modal</li>
-          <li><strong><kbd>/</kbd></strong> — Focus the game search bar</li>
-          <li><strong><kbd>H</kbd> / <kbd>L</kbd> / <kbd>D</kbd> / <kbd>Q</kbd></strong> — Navigate to Home, Leaderboard, Docs, or FAQs</li>
-          <li><strong><kbd>T</kbd></strong> — Toggle Dark/Light theme (or Theater Mode while a game is open)</li>
-          <li><strong><kbd>M</kbd></strong> — Mute/unmute audio</li>
-          <li><strong><kbd>Esc</kbd></strong> — Close active modal, cheatsheet, or Accessibility Hub</li>
-        </ul>
-      </section>
-
-      <section class="docs-section" id="coding-standards">
-        <span class="docs-section-tag">05 / Standards</span>
-        <h2 class="docs-section-title">Coding Standards</h2>
-        <ul class="docs-list">
-          <li>Zero external bundlers or framework build steps—ship pure HTML, CSS, and Vanilla JS.</li>
-          <li>Support both desktop and mobile viewports with clean keyboard and touch controls.</li>
+          <li>Scope all CSS selectors to your feature's class prefix to prevent global collisions.</li>
+          <li>Wrap JS inside an IIFE (<code>(() =&gt; { 'use strict'; ... })();</code>) and prefix <code>localStorage</code> keys with your feature name.</li>
           <li>Respect <code>prefers-reduced-motion</code> and keep background audio <strong>off by default</strong>.</li>
-          <li>Keep modal/drawer overlays free of inactive <code>backdrop-filter</code> blur.</li>
-          <li>Avoid modifying unrelated games or shared platform files when adding a new game.</li>
         </ul>
       </section>
 
-      <section class="docs-section" id="asset-licensing">
-        <span class="docs-section-tag">05 / Standards</span>
-        <h2 class="docs-section-title">Asset Licensing</h2>
-        <p class="docs-paragraph">
-          Use original vector/canvas graphics, procedural Web Audio synthesis, or properly licensed open-source assets (such as Lucide icons) in every game and platform module. Do not commit copyrighted sprites, fonts, or audio tracks without explicit permission.
-        </p>
+      <section class="docs-section" id="core-contributions">
+        <span class="docs-section-tag">3.7 / Core Application Contributions</span>
+        <h2>Core Application Contributions</h2>
+        <p>Bug fixes, theme fixes, accessibility upgrades, and navigation improvements belong directly in the relevant shared files (<code>index.html</code>, <code>docs.html</code>, <code>assets/css/</code>, <code>assets/js/</code>). Never try to resolve a platform-wide bug by adding an unrelated standalone game.</p>
       </section>
-    </div>
-  </main>
+
+      <section class="docs-section" id="registry-automation">
+        <span class="docs-section-tag">3.8 / Registry Generation &amp; Automation</span>
+        <h2>Registry Generation &amp; Automation</h2>
+        <p><code>assets/js/games-registry.js</code> is generated automatically by <code>scripts/build-registry.js</code> (using optional overrides from <code>scripts/contributor-overrides.json</code>) and kept up to date by <code>.github/workflows/build-registry.yml</code>.</p>
+        <div class="docs-code-block">
+          <div class="docs-code-header"><span>bash / powershell</span><button type="button" class="docs-copy-btn">Copy</button></div>
+          <pre><code>node scripts/build-registry.js
+node scripts/build-registry.js --check</code></pre>
+        </div>
+      </section>
+
+      <section class="docs-section" id="git-workflow">
+        <span class="docs-section-tag">3.9 / Git &amp; GitHub Workflow</span>
+        <h2>Git &amp; GitHub Workflow</h2>
+        <div class="docs-code-block">
+          <div class="docs-code-header"><span>bash / powershell</span><button type="button" class="docs-copy-btn">Copy</button></div>
+          <pre><code>git fetch upstream main
+git checkout -b feat/my-change upstream/main
+git add games/my-game_handle/
+git commit -m "Add My Game"
+git push origin feat/my-change</code></pre>
+        </div>
+        <p>Always create one independent branch per issue so pull requests stay focused, conflict-free, and easy to review. Never commit unrelated edits onto <code>main</code>.</p>
+      </section>
+
+      <section class="docs-section" id="validation-testing">
+        <span class="docs-section-tag">3.10 / Validation &amp; Testing</span>
+        <h2>Validation &amp; Testing</h2>
+        <div class="docs-code-block">
+          <div class="docs-code-header"><span>bash / powershell</span><button type="button" class="docs-copy-btn">Copy</button></div>
+          <pre><code>node scripts/validate-games.js
+node scripts/validate-features.js
+node scripts/verify-registry-integrity.js
+node scripts/verify-catalog-syntax.js</code></pre>
+        </div>
+        <div class="docs-callout warning">
+          <strong>Note on legacy <code>scripts/tests/</code></strong>
+          Unused one-off test scripts and generated JSON reports were removed from the repository to keep maintenance lean. Use the 4 core CLI validators above to verify new games and features.
+        </div>
+      </section>
+
+      <section class="docs-section" id="pr-guidelines">
+        <span class="docs-section-tag">3.11 / Pull Request Guidelines</span>
+        <h2>Pull Request Guidelines</h2>
+        <ul class="docs-list">
+          <li>Use a clear title such as <code>[NSoC_2026] Add &lt;Game or Feature Name&gt;</code>.</li>
+          <li>Include <code>Closes #&lt;issue-number&gt;</code> in the PR description so GitHub links and closes the issue on merge.</li>
+          <li>List changed files, summarize testing done, and attach screenshots for UI changes.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="nsoc-guidelines">
+        <span class="docs-section-tag">3.12 / NSoC 2026 Guidelines</span>
+        <h2>NSoC 2026 Contribution Guidelines</h2>
+        <ul class="docs-list">
+          <li>Wait to be assigned to an issue before opening a PR to prevent duplicate work.</li>
+          <li>PRs carry <code>nsoc26</code> plus the matching difficulty label (<code>level1</code>, <code>level2</code>, or <code>level3</code>) from the linked issue.</li>
+          <li>Focus on original, meaningful, playable code—avoid redundant bloat or artificial LOC padding.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="user-guide">
+        <span class="docs-section-tag">3.13 / Application User Guide</span>
+        <h2>Application User Guide</h2>
+        <p>ArcadeVerse requires <strong>no login or account</strong>. All preferences and individual game high scores are stored locally in your browser's <code>localStorage</code>.</p>
+        <ul class="docs-list">
+          <li><strong>Browse &amp; Filter:</strong> Search games by keyword, filter by category, duration, or control scheme, and mark favorites.</li>
+          <li><strong>Launch &amp; Play:</strong> Click <em>Play Now</em> to open any game in the modal iframe player with fullscreen and mute controls.</li>
+          <li><strong>Settings Modal:</strong> Switch between Dark and Light mode, open Theme Studio, adjust audio volume, view keyboard shortcuts, or open the Accessibility Hub.</li>
+          <li><strong>Hall of Fame:</strong> View community contributor rankings on <a href="leaderboard.html">leaderboard.html</a>.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="themes-accessibility">
+        <span class="docs-section-tag">3.14 / Theme &amp; Accessibility Guide</span>
+        <h2>Theme &amp; Accessibility Guide</h2>
+        <p>ArcadeVerse defaults to <strong>Dark mode</strong> (<code>data-theme="dark"</code>) and persists selections in <code>localStorage</code> across all pages using <code>arcadeverse-theme</code>, <code>arcadeverse_theme</code>, and <code>arcadeverse_theme_mode</code>.</p>
+        <ul class="docs-list">
+          <li><strong>Available Themes:</strong> Dark, Light, Solarized Dark, Solarized Light, Vector Green, Synthwave Outrun, Game Boy DMG, and Amber Terminal.</li>
+          <li><strong>Keyboard Shortcuts:</strong> <code>?</code> (cheatsheet), <code>/</code> (focus search), <code>H/L/D/Q</code> (navigate), <code>T</code> (toggle theme), <code>M</code> (mute), <code>Esc</code> (close modal).</li>
+          <li><strong>Accessibility:</strong> Reduced-motion compliance, high-contrast focus outlines, skip-to-content links, and background audio off by default.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="troubleshooting">
+        <span class="docs-section-tag">3.15 / Troubleshooting</span>
+        <h2>Troubleshooting</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead><tr><th>Issue</th><th>Likely Cause</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Stale UI after update</td><td>Cached browser assets</td><td>Hard reload (<code>Ctrl+Shift+R</code>); <code>sw.js</code> uses Network-First online.</td></tr>
+              <tr><td>Game won't load</td><td>Opened via <code>file://</code></td><td>Serve via <code>python -m http.server 5500</code> or Live Server.</td></tr>
+              <tr><td>Full-screen dark blur</td><td>Stale Theater Mode flag</td><td>Updated <code>theater-mode</code> never auto-activates on load; hard reload.</td></tr>
+              <tr><td>Theme resets on page switch</td><td>Old cached <code>navbar.js</code></td><td>Hard reload to pick up unified <code>localStorage</code> theme keys.</td></tr>
+              <tr><td>PR merge conflicts</td><td>Outdated feature branch</td><td>Rebase onto <code>upstream/main</code> and re-push your branch.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="docs-section" id="faq">
+        <span class="docs-section-tag">3.16 / Frequently Asked Questions</span>
+        <h2>Quick FAQ</h2>
+        <ul class="docs-list">
+          <li><strong>Do I need npm install to run the site?</strong> No—the site runs as pure static HTML/CSS/JS.</li>
+          <li><strong>Should I edit <code>games-registry.js</code> manually?</strong> No—let <code>scripts/build-registry.js</code> or the GitHub Actions workflow update it.</li>
+          <li><strong>Need more answers?</strong> Visit the full <a href="faqs.html">FAQs page</a>.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="resources">
+        <span class="docs-section-tag">3.17 / Resources &amp; Community</span>
+        <h2>Resources &amp; Community</h2>
+        <ul class="docs-list">
+          <li><a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+          <li><a href="https://github.com/DebasmitaBose0/ArcadeVerse/issues" target="_blank" rel="noopener noreferrer">Open Issues</a></li>
+          <li><a href="https://github.com/DebasmitaBose0/ArcadeVerse/pulls" target="_blank" rel="noopener noreferrer">Pull Requests</a></li>
+          <li><a href="contributing.html">Contributor Guidelines</a> · <a href="code-of-conduct.html">Code of Conduct</a></li>
+          <li><a href="leaderboard.html">Leaderboard</a> · <a href="faqs.html">FAQs</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></li>
+        </ul>
+      </section>
+
+      <nav class="docs-pager" aria-label="Documentation pagination">
+        <a href="index.html"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to Arcade</a>
+        <a href="faqs.html">Next: FAQs <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </nav>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <span class="docs-toc-title">On this page</span>
+      <ul class="docs-toc-list" id="docs-toc-list"></ul>
+      <button type="button" class="docs-top-btn" id="docs-top-btn">Back to top</button>
+    </aside>
+  </div>
 
   <footer class="footer">
     <div class="footer-container">
@@ -564,30 +427,13 @@
       <span class="loader-text">Loading...</span>
     </div>
   </div>
+  <div id="docs-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="assets/js/navbar.js"></script>
   <script src="assets/js/theme-customizer.js"></script>
   <script src="assets/js/theme-studio.js"></script>
   <script src="assets/js/a11y-engine.js"></script>
   <script src="features/keyboard-shortcuts_Babin123456/feature.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      }
-      const links = Array.from(document.querySelectorAll('.docs-nav-link'));
-      const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-      const setActive = (id) => {
-        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
-      };
-      if ('IntersectionObserver' in window && sections.length) {
-        const io = new IntersectionObserver((entries) => {
-          const visible = entries.find(e => e.isIntersecting);
-          if (visible) setActive(visible.target.id);
-        }, { rootMargin: '-20% 0px -65% 0px' });
-        sections.forEach(s => io.observe(s));
-      }
-    });
-  </script>
+  <script src="assets/js/docs.js"></script>
 </body>
 </html>
