@@ -685,8 +685,15 @@
 
   // Page Transition Circular Loader Engine
   function bindPageTransitionLoader() {
-    const loader = document.getElementById('page-transition-loader');
-    if (!loader) return;
+    let loader = document.getElementById('page-transition-loader');
+    if (!loader) {
+      loader = document.createElement('div');
+      loader.id = 'page-transition-loader';
+      loader.className = 'page-loader-overlay';
+      loader.setAttribute('aria-hidden', 'true');
+      loader.innerHTML = '<div class="loader-spinner-wrap"><div class="loader-spinner-circle"></div><span class="loader-text">Loading...</span></div>';
+      document.body.appendChild(loader);
+    }
 
     // Smooth hide on page load & back-forward navigation cache restore
     const hideLoader = () => loader.classList.remove('active');
@@ -698,10 +705,10 @@
     window.triggerPageTransition = function (url) {
       if (!url) return;
       loader.classList.add('active');
-      setTimeout(hideLoader, 1500);
+      setTimeout(hideLoader, 2000);
       setTimeout(() => {
         window.location.assign(url);
-      }, 260);
+      }, 280);
     };
 
     const normalizeTarget = (raw) => {
@@ -709,32 +716,28 @@
       return seg.includes('.') ? seg : seg + '.html';
     };
 
-    // Intercept clicks on links specifically moving from ONE PAGE TO ANOTHER
-    document.querySelectorAll('a[href]').forEach((link) => {
-      const href = link.getAttribute('href');
-      if (!href) return;
-      if (link.target === '_blank' || link.id === 'footer-synth-studio-btn') return;
+    const platformPages = [
+      'index.html', 'leaderboard.html', 'docs.html', 'faqs.html',
+      'contributing.html', 'code-of-conduct.html', 'terms.html', 'privacy.html', '404.html'
+    ];
 
-      // Never show loader for in-page anchors / subsections
+    // Capture-phase delegation so footer & dynamic links always show the smooth loader
+    document.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (!href || link.target === '_blank' || link.id === 'footer-synth-studio-btn') return;
       if (href.startsWith('#') || /^(?:https?:|mailto:|tel:|javascript:)/i.test(href)) return;
 
       const currentFile = normalizeTarget(window.location.pathname || 'index.html');
       const targetFile = normalizeTarget(href);
 
-      const platformPages = [
-        'index.html', 'leaderboard.html', 'docs.html', 'faqs.html',
-        'contributing.html', 'code-of-conduct.html', 'terms.html', 'privacy.html', '404.html'
-      ];
-
-      // Only trigger loader when genuinely navigating to a DIFFERENT platform page
       if (platformPages.includes(targetFile) && targetFile !== currentFile) {
-        link.addEventListener('click', (e) => {
-          if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          e.preventDefault();
-          window.triggerPageTransition(href);
-        });
+        e.preventDefault();
+        window.triggerPageTransition(href);
       }
-    });
+    }, true);
   }
 
   // Keep the original controls and listeners, including late feature mounts.
