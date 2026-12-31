@@ -952,16 +952,6 @@ document.addEventListener("DOMContentLoaded", () => {
           <strong>${score}</strong> pts
         </div>
 
-        <div class="podium-milestone-wrap" title="${tierInfo.needed > 0 ? tierInfo.needed + ' pts to ' + escapeAttr(tierInfo.nextTier) : 'Max Tier Reached'}">
-          <div class="podium-milestone-labels">
-            <span>${escapeHTML(tierInfo.currentTier)}</span>
-            <span>${tierInfo.progressPct}%</span>
-          </div>
-          <div class="podium-milestone-track">
-            <div class="podium-milestone-fill" style="width: ${tierInfo.progressPct}%;"></div>
-          </div>
-        </div>
-
         <div class="podium-sub-stat-text" style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
           ${item.gamesCount > 0 ? `<button type="button" class="podium-author-games-btn" data-action="open-author-drawer" data-handle="${escapeAttr(item.login)}" data-author="${escapeAttr(item.name || item.login)}" title="View ${item.gamesCount} game${item.gamesCount === 1 ? '' : 's'}"><i data-lucide="gamepad-2" style="width: 0.8rem; height: 0.8rem;"></i> ${item.gamesCount} Game${item.gamesCount === 1 ? '' : 's'}</button> • ` : ''}
           <span><i data-lucide="git-commit" style="width: 0.8rem; height: 0.8rem;"></i> ${item.commits} Commit${item.commits === 1 ? '' : 's'}</span>
