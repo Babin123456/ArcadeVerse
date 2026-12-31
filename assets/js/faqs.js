@@ -163,15 +163,19 @@
       });
     }
 
-    // Smooth single-open accordion behavior
+    // Smooth single-open accordion behavior on user summary click
+    // (does not interfere with Expand All / Collapse All)
     items.forEach((item) => {
-      item.addEventListener("toggle", () => {
-        if (!item.open) return;
-        items.forEach((other) => {
-          if (other !== item && other.open) {
-            other.open = false;
-          }
-        });
+      const summary = item.querySelector(".faq-summary");
+      if (!summary) return;
+      summary.addEventListener("click", () => {
+        if (!item.open) {
+          items.forEach((other) => {
+            if (other !== item && other.open) {
+              other.open = false;
+            }
+          });
+        }
       });
     });
 
@@ -180,18 +184,17 @@
       btn.addEventListener("click", async (e) => {
         e.preventDefault();
         e.stopPropagation();
-        const item = btn.closest(".faq-item");
+        const item = btn.previousElementSibling;
         if (!item || !item.id) return;
         const url = location.origin + location.pathname + "#" + item.id;
         try {
           if (history.replaceState) history.replaceState(null, "", "#" + item.id);
           await navigator.clipboard.writeText(url);
-        } catch (_) {}
-        const prev = btn.textContent;
-        btn.textContent = "✓";
-        setTimeout(() => {
-          btn.textContent = prev || "#";
-        }, 1200);
+          statusEl.textContent = 'Question link copied.';
+        } catch {
+          statusEl.textContent = 'Copy unavailable. Copy the question URL from the address bar.';
+          window.prompt('Copy this question link', url);
+        }
       });
     });
 
