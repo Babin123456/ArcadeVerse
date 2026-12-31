@@ -4127,6 +4127,27 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
   border-color: #cbd5e1;
 }
 
+[data-theme="light"] :is(.podium-1, .podium-gold):hover,
+:is([data-theme="solarized-light"], [data-theme="gameboy-dmg"]) :is(.podium-1, .podium-gold):hover {
+  border-color: #f59e0b;
+  box-shadow: 0 12px 32px rgba(245, 158, 11, 0.32), 0 0 0 2px rgba(251, 191, 36, 0.45);
+  background: linear-gradient(180deg, rgba(254, 243, 199, 0.55) 0%, #ffffff 65%);
+}
+
+[data-theme="light"] :is(.podium-2, .podium-silver):hover,
+:is([data-theme="solarized-light"], [data-theme="gameboy-dmg"]) :is(.podium-2, .podium-silver):hover {
+  border-color: #64748b;
+  box-shadow: 0 12px 28px rgba(100, 116, 139, 0.28), 0 0 0 2px rgba(148, 163, 184, 0.45);
+  background: linear-gradient(180deg, rgba(226, 232, 240, 0.55) 0%, #ffffff 65%);
+}
+
+[data-theme="light"] :is(.podium-3, .podium-bronze):hover,
+:is([data-theme="solarized-light"], [data-theme="gameboy-dmg"]) :is(.podium-3, .podium-bronze):hover {
+  border-color: #c2410c;
+  box-shadow: 0 12px 28px rgba(217, 119, 6, 0.26), 0 0 0 2px rgba(251, 146, 60, 0.42);
+  background: linear-gradient(180deg, rgba(255, 237, 213, 0.55) 0%, #ffffff 65%);
+}
+
 @media (max-width: 640px) {
   .podium-container {
     grid-template-columns: 1fr;
