@@ -420,14 +420,18 @@
 
 /* Callouts */
 .docs-callout {
+  display: block;
   border-left: 4px solid var(--accent-primary, #38bdf8);
   background: rgba(56, 189, 248, 0.08);
   border-radius: 0 10px 10px 0;
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1.1rem;
   margin: 0.9rem 0;
   font-size: 0.9rem;
   color: var(--text-primary, #f8fafc);
-  line-height: 1.55;
+  line-height: 1.6;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
 }
 
 .docs-callout.warning {
