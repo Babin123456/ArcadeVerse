@@ -71,7 +71,22 @@
     true
   );
 
-  window.addEventListener("load", complete);
+  // Visible smooth arrival sweep when landing on a new section page
+  function arrivalSweep() {
+    const el = ensureBar();
+    el.classList.remove("is-done", "is-loading");
+    el.classList.add("is-active");
+    void el.offsetWidth;
+    el.classList.add("is-loading");
+    setTimeout(complete, 240);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", arrivalSweep);
+  } else {
+    arrivalSweep();
+  }
+
   window.addEventListener("pageshow", complete);
   window.addEventListener("pagehide", complete);
 
