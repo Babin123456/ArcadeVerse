@@ -13,8 +13,8 @@
 }
 
 .crt-transition-overlay.is-active {
-  display: flex;
-  pointer-events: all;
+  display: none;
+  pointer-events: none;
 }
 
 /* Subtle CRT scanline texture */
